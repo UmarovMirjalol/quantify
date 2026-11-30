@@ -69,29 +69,65 @@ def dose_response(sample: pd.DataFrame) -> dict:
     return {"vs_bottom": rows, "means": means}
 
 
+def _scale_x(name: str, xv: np.ndarray) -> np.ndarray:
+    if name == "technology_disruption_index" or name.endswith("_score"):
+        return xv / config.INDEX_SCALE_FOR_REGRESSION
+    # rd_assets_10pp already scaled; log counts stay as-is
+    return xv
+
+
+def _pct_label(name: str, coef: float):
+    if name in {"rd_assets", "rd_assets_w", "rd_assets_10pp"}:
+        return pct(coef)  # still an approx % effect on Q for a +1 unit move
+    if name.startswith("log_"):
+        return None
+    return pct(coef)
+
+
 def horse_race(sample: pd.DataFrame) -> list:
-    """Multiple regressors residualised on ln(assets) + SIC2×year; report each coef."""
+    """Multiple regressors residualised on ln(assets) + SIC2×year; report each coef.
+
+    Nested R&D comparisons use the same firm-years (listwise deletion on the union
+    of columns) so TDI-alone, R&D-alone, and both are comparable.
+    """
     specs = [
         ("patent_vs_startup", ["patent_score", "startup_score"]),
         ("quality_focus_startup", ["quality_score", "tech_focus_score", "startup_score"]),
         ("quality_focus_breadth_startup",
          ["quality_score", "tech_focus_score", "tech_breadth_score", "startup_score"]),
-        ("with_rd", ["technology_disruption_index", "rd_assets"]),
+        # Nested vs R&D (winsorized, per 10pp): same sample for all three
+        ("rd_only", ["rd_assets_10pp"]),
+        ("tdi_only_rd_sample", ["technology_disruption_index"]),
+        ("tdi_and_rd", ["technology_disruption_index", "rd_assets_10pp"]),
+        ("quality_and_rd", ["quality_score", "rd_assets_10pp"]),
+        ("log_cites_and_rd", ["log_citation_count", "rd_assets_10pp"]),
     ]
+    # Force nested R&D specs onto one common sample
+    rd_cols = ["ln_q_lead1", "ln_assets", "sic2", "company_id", "year",
+               "technology_disruption_index", "rd_assets_10pp", "quality_score",
+               "log_citation_count"]
+    rd_sample = sample[rd_cols].replace([np.inf, -np.inf], np.nan).dropna(
+        subset=["ln_q_lead1", "ln_assets", "sic2", "technology_disruption_index",
+                "rd_assets_10pp"])
+    nested = {"rd_only", "tdi_only_rd_sample", "tdi_and_rd"}
+
     out = []
     for name, regs in specs:
-        cols = ["ln_q_lead1", "ln_assets", "sic2", "company_id", "year"] + regs
-        d = sample[cols].replace([np.inf, -np.inf], np.nan).dropna()
-        if name == "with_rd":
-            # rd_assets already in prepare; drop non-positive assets already handled
-            pass
+        if name in nested:
+            d = rd_sample.copy()
+        elif name == "quality_and_rd":
+            d = rd_sample.dropna(subset=["quality_score"]).copy()
+        elif name == "log_cites_and_rd":
+            d = rd_sample.dropna(subset=["log_citation_count"]).copy()
+        else:
+            cols = ["ln_q_lead1", "ln_assets", "sic2", "company_id", "year"] + regs
+            d = sample[cols].replace([np.inf, -np.inf], np.nan).dropna()
         if len(d) < 200 or d["company_id"].nunique() < 40:
             out.append({"spec": name, "note": "insufficient sample", "n_obs": int(len(d))})
             continue
         codes = _sic2xyear_codes(d)
         y = d["ln_q_lead1"].to_numpy(float)
         z = d["ln_assets"].to_numpy(float)
-        # residualise y and each x on z + FE, then multivariate OLS on residuals
         from src.research.extra_tests import demean
         yd = demean(y, codes)
         zd = demean(z, codes)
@@ -99,14 +135,10 @@ def horse_race(sample: pd.DataFrame) -> list:
         yr = yd - (yd @ zd / zz) * zd
         Xr = []
         for r in regs:
-            xv = d[r].to_numpy(float)
-            if r == "technology_disruption_index" or r.endswith("_score"):
-                xv = xv / config.INDEX_SCALE_FOR_REGRESSION
-            # rd_assets stays in natural units
+            xv = _scale_x(r, d[r].to_numpy(float))
             xd = demean(xv, codes)
             Xr.append(xd - (xd @ zd / zz) * zd)
         X = np.column_stack(Xr)
-        # OLS: β = (X'X)^{-1} X'y
         try:
             beta = np.linalg.lstsq(X, yr, rcond=None)[0]
         except np.linalg.LinAlgError:
@@ -117,14 +149,13 @@ def horse_race(sample: pd.DataFrame) -> list:
         n_groups = int(codes.max()) + 1
         coefs = []
         for j, r in enumerate(regs):
-            # cluster SE for each column via score xr_j * e
             xr = X[:, j]
             se = cluster_se(xr, e, cl, n_groups)
             coef = float(beta[j])
             coefs.append({
                 "regressor": r, "coef": coef, "se": float(se),
                 "ci_low": float(coef - 1.96 * se), "ci_high": float(coef + 1.96 * se),
-                "pct": pct(coef) if r != "rd_assets" else None,
+                "pct": _pct_label(r, coef),
             })
         out.append({"spec": name, "coefs": coefs, "n_obs": int(len(d)),
                     "n_firms": int(d["company_id"].nunique())})
@@ -313,6 +344,11 @@ def write_md(out: dict) -> None:
             f"| {r['decile']} | {r['coef']:.4f} | [{r['ci_low']:.4f}, {r['ci_high']:.4f}] "
             f"| {r['pct']:+.1f}% | {r['n_obs']:,} | {r.get('tdi_mean', float('nan')):.1f} |")
     lines += ["", "## Horse races", ""]
+    lines += [
+        "Nested R&D specs (`rd_only`, `tdi_only_rd_sample`, `tdi_and_rd`) share one sample. "
+        "`rd_assets_10pp` is winsorized R&D/assets × 10 (per +10 percentage points).",
+        "",
+    ]
     for spec in out["horse_race"]:
         if "coefs" not in spec:
             lines.append(f"- `{spec['spec']}`: {spec.get('note', 'n/a')} (N={spec.get('n_obs', 0):,})")
@@ -358,11 +394,15 @@ def write_md(out: dict) -> None:
 
 
 def main() -> None:
-    sample = prepare(pd.read_csv(config.FINAL_PANEL))
-    if "rd_assets" not in sample.columns:
-        sample["rd_assets"] = sample["rd"] / sample["assets"].where(sample["assets"] > 0)
+    sample = prepare(pd.read_csv(config.FINAL_PANEL, low_memory=False))
+    if "rd_assets_10pp" not in sample.columns:
+        if "rd_assets_w" not in sample.columns:
+            sample["rd_assets"] = sample["rd"] / sample["assets"].where(sample["assets"] > 0)
+            sample["rd_assets_w"] = sample.groupby("year")["rd_assets"].transform(
+                lambda s: s.clip(s.quantile(0.01), s.quantile(0.99)))
+        sample["rd_assets_10pp"] = sample["rd_assets_w"] * 10.0
     for col in ("tech_breadth_score", "quality_score", "tech_focus_score",
-                "patent_score", "startup_score"):
+                "patent_score", "startup_score", "log_citation_count"):
         if col not in sample.columns:
             sample[col] = np.nan
     out = {

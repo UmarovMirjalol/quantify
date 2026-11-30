@@ -312,8 +312,8 @@ svg text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 <div class="card"><h3 style="margin:0 0 4px">Dose–response by decile</h3>
 <p class="muted small" style="margin:0 0 10px">Next-year Tobin’s Q for each within-year TDI decile versus the bottom decile (industry×year FE, size control). A monotone pattern is a stronger description than a single slope.</p>
 <div id="dose"></div><p class="small" id="dosecap"></p></div>
-<div class="card"><h3 style="margin:0 0 4px">Horse race of components</h3>
-<p class="muted small" style="margin:0 0 10px">Patent quality, CPC tech-focus, CPC breadth, and startup exposure entered together. Which signal survives when they compete?</p>
+<div class="card"><h3 style="margin:0 0 4px">Horse race vs R&D</h3>
+<p class="muted small" style="margin:0 0 10px">Same firm-years: R&D alone, TDI alone, then both (winsorized R&D/assets). If TDI dies next to R&D, it was just research spending in disguise.</p>
 <div id="horse"></div></div>
 </div>
 <div class="g2 lab" style="margin-top:20px">
@@ -375,8 +375,8 @@ svg text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 
 <section id="about"><div class="kicker">Data</div><h2>Open and reproducible</h2>
 <p class="sub">The full pipeline — data collection, scoring, validation and regressions — runs with one command. The index is a measurable proxy for technology exposure, not an objective measure of “true” disruption.</p>
-<div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Download the data</h3><p class="muted small" style="margin:4px 0 0">Latest scores for all 13,825 companies and the full regression results (CSV).</p></div>
-<div><a class="btn p" href="data/company_technology_index_latest.csv" download>Index scores (CSV)</a><a class="btn s" href="data/regression_results.csv" download>Regression results</a><a class="btn s" href="data/extra_tests.json" download>Stress tests (JSON)</a></div></div></section>
+<div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Download the data</h3><p class="muted small" style="margin:4px 0 0">Latest scores for all 13,825 companies, regressions, and the research memo (PDF). Firm fixed effects ≈ 0: the index ranks firms, it does not move them.</p></div>
+<div><a class="btn p" href="data/company_technology_index_latest.csv" download>Index scores (CSV)</a><a class="btn s" href="data/regression_results.csv" download>Regression results</a><a class="btn s" href="data/tdi_research_memo.pdf" download>Research memo (PDF)</a><a class="btn s" href="data/extra_tests.json" download>Stress tests (JSON)</a></div></div></section>
 </div>
 <footer><div class="foot">
 <div><a class="logo" href="#"><img src="/favicon.svg" alt="" width="28" height="28">Technology Disruption Index</a>
@@ -389,7 +389,7 @@ svg text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 <div class="pal" id="pal" hidden><div class="pal-box" role="dialog" aria-label="Search companies"><input id="pq" placeholder="Search 13,702 companies by name or ticker…" autocomplete="off"><div class="palhint" id="palhint"></div><div id="pl"></div></div></div>
 <div class="tour" id="tour" hidden><p id="tourtxt"></p><button type="button" id="tourx">Skip</button></div>
 <script>
-fetch("/data/site.json?v=e300abc4f4").then(r => r.json()).then(D => {
+fetch("/data/site.json?v=33901c2d24").then(r => r.json()).then(D => {
   const F = D.fields;
   const C = D.companies.map(r => Object.fromEntries(F.map((f, i) => [f, r[i]])));
   const byId = Object.fromEntries(C.map(c => [c.id, c]));
@@ -1131,16 +1131,26 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       if (spec && spec.coefs) {
         const labels = { quality_score: "Patent quality", tech_focus_score: "CPC tech-focus",
           tech_breadth_score: "CPC breadth", startup_score: "Startup exposure",
-          patent_score: "Patents", technology_disruption_index: "TDI", rd_assets: "R&D / assets" };
-        $("horse").innerHTML = "<table><tr><th>Signal</th><th class=\"r\">Coef</th><th class=\"r\">%</th><th class=\"r\">N</th></tr>" +
-          spec.coefs.map(c => {
-            const pctV = c.pct != null ? c.pct : (c.coef != null ? toPct(c.coef) : null);
-            const sig = c.ci_low > 0 || c.ci_high < 0;
-            return `<tr><td>${labels[c.regressor] || c.regressor}</td>
-              <td class="r ${sig ? "sig" : ""}">${c.coef.toFixed(3)}</td>
-              <td class="r">${pctV == null ? "–" : ((pctV >= 0 ? "+" : "") + pctV.toFixed(1) + "%")}</td>
-              <td class="r muted small">${spec.n_obs.toLocaleString()}</td></tr>`;
-          }).join("") + "</table>";
+          patent_score: "Patents", technology_disruption_index: "TDI",
+          rd_assets: "R&D / assets", rd_assets_10pp: "R&D / assets (per 10pp)",
+          log_citation_count: "log citations" };
+        const nested = ["rd_only", "tdi_only_rd_sample", "tdi_and_rd"]
+          .map(name => Dd.horse_race.find(s => s.spec === name && s.coefs))
+          .filter(Boolean);
+        const show = nested.length ? nested : [spec];
+        let html = "";
+        show.forEach(sp => {
+          html += `<p class="muted small" style="margin:8px 0 4px"><code>${esc(sp.spec)}</code> · N ${sp.n_obs.toLocaleString()}</p>`;
+          html += "<table><tr><th>Signal</th><th class=\"r\">Coef</th><th class=\"r\">%</th></tr>" +
+            sp.coefs.map(c => {
+              const pctV = c.pct != null ? c.pct : null;
+              const sig = c.ci_low > 0 || c.ci_high < 0;
+              return `<tr><td>${labels[c.regressor] || c.regressor}</td>
+                <td class="r ${sig ? "sig" : ""}">${c.coef.toFixed(3)}</td>
+                <td class="r">${pctV == null ? "–" : ((pctV >= 0 ? "+" : "") + pctV.toFixed(1) + "%")}</td></tr>`;
+            }).join("") + "</table>";
+        });
+        $("horse").innerHTML = html;
       }
     }
     if ($("longjump")) {
@@ -1490,7 +1500,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       if (P) return;
       P = {};
       $("rstat").textContent = "Loading the research sample…";
-      fetch("/data/panel.json?v=e300abc4f4").then(r => r.json()).then(j => { P = j; init(); })
+      fetch("/data/panel.json?v=33901c2d24").then(r => r.json()).then(j => { P = j; init(); })
         .catch(() => { P = null; $("rstat").textContent = "Could not load the panel."; });
     }
     if ("IntersectionObserver" in window) {
@@ -1546,7 +1556,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     setYear(Y.length - 1, false);
     document.querySelector(".finding").scrollIntoView({ behavior: "smooth", block: "center" });
     document.querySelector(".finding").classList.add("pulse");
-    show("1 / 6  The result: +4.2% next-year Tobin’s Q vs industry peers (+5.8% public float; +4.7% market-to-book). Same firm over time: ~0%.");
+    show("1 / 6  +4.2% next-year Tobin’s Q vs industry peers — but firm FE ≈ 0: the index ranks firms, it does not move them.");
     await sleep(3800); if (!touring) return;
     document.querySelector(".finding").classList.remove("pulse");
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;

@@ -70,6 +70,10 @@ def prepare(panel: pd.DataFrame) -> pd.DataFrame:
     df["ln_rev"] = np.log(df["revenue"].where(df["revenue"] > 0))
     df["rd_assets"] = df["rd"] / pos_assets
     df["capex_assets"] = df["capex"] / pos_assets
+    # Winsorize R&D intensity per year: raw ratio has extreme outliers when assets ≈ 0.
+    df["rd_assets_w"] = df.groupby("year")["rd_assets"].transform(winsorize)
+    # Scaled so a coefficient is "per 10 percentage points of R&D/assets".
+    df["rd_assets_10pp"] = df["rd_assets_w"] * 10.0
     g = df.groupby("company_id")
     df["rev_growth"] = df["ln_rev"] - g["ln_rev"].shift(1)
     df["log_patent_count"] = np.log1p(df["patent_count"])

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this index or the predictive tests, please cite this work and Ma (2025) for the patent–firm link."
+title: "Technology Disruption Index"
+authors:
+  - family-names: Umarov
+    given-names: Mirjalol
+type: software
+url: "https://quantify.vercel.app"
+repository-code: "https://github.com/UmarovMirjalol/quantify"
+abstract: >
+  An open, reproducible company-year proxy of technology-disruption exposure for
+  SEC registrants, combining patent grants and startup-ecosystem activity, with
+  predictive panel tests for Tobin's Q and related valuations. Associations are
+  not causal; firm fixed effects are approximately zero.
+keywords:
+  - technological disruption
+  - patents
+  - Tobin's Q
+  - startups
+  - SEC
+license: MIT
+# After publishing the Zenodo archive, uncomment and fill:
+# doi: 10.5281/zenodo.XXXXXXX
+references:
+  - type: article
+    authors:
+      - family-names: Ma
+        given-names: Song
+    title: "Technological Obsolescence"
+    year: 2025
+    journal: "Review of Financial Studies"

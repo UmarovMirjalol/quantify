@@ -18,6 +18,8 @@ Pre-specified dose–response, horse races, long differences, jump events, match
 
 ## Horse races
 
+Nested R&D specs (`rd_only`, `tdi_only_rd_sample`, `tdi_and_rd`) share one sample. `rd_assets_10pp` is winsorized R&D/assets × 10 (per +10 percentage points).
+
 ### `patent_vs_startup` (N=26,845)
 - patent_score: 0.0776 [0.0625, 0.0927] (+8.1%)
 - startup_score: 0.0043 [-0.0137, 0.0224] (+0.4%)
@@ -33,9 +35,23 @@ Pre-specified dose–response, horse races, long differences, jump events, match
 - tech_breadth_score: 0.0141 [-0.0147, 0.0430] (+1.4%)
 - startup_score: 0.0078 [-0.0169, 0.0325] (+0.8%)
 
-### `with_rd` (N=22,932)
-- technology_disruption_index: 0.0499 [0.0269, 0.0729] (+5.1%)
-- rd_assets: 0.0000 [-0.0001, 0.0001] (—)
+### `rd_only` (N=22,932)
+- rd_assets_10pp: 0.0354 [0.0304, 0.0404] (+3.6%)
+
+### `tdi_only_rd_sample` (N=22,932)
+- technology_disruption_index: 0.0499 [0.0270, 0.0729] (+5.1%)
+
+### `tdi_and_rd` (N=22,932)
+- technology_disruption_index: 0.0411 [0.0192, 0.0631] (+4.2%)
+- rd_assets_10pp: 0.0348 [0.0298, 0.0398] (+3.5%)
+
+### `quality_and_rd` (N=18,403)
+- quality_score: 0.0818 [0.0633, 0.1003] (+8.5%)
+- rd_assets_10pp: 0.0343 [0.0269, 0.0417] (+3.5%)
+
+### `log_cites_and_rd` (N=18,403)
+- log_citation_count: 0.0755 [0.0585, 0.0926] (—)
+- rd_assets_10pp: 0.0343 [0.0269, 0.0417] (+3.5%)
 
 ## Long difference
 

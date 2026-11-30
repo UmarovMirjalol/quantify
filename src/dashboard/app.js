@@ -740,16 +740,26 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       if (spec && spec.coefs) {
         const labels = { quality_score: "Patent quality", tech_focus_score: "CPC tech-focus",
           tech_breadth_score: "CPC breadth", startup_score: "Startup exposure",
-          patent_score: "Patents", technology_disruption_index: "TDI", rd_assets: "R&D / assets" };
-        $("horse").innerHTML = "<table><tr><th>Signal</th><th class=\"r\">Coef</th><th class=\"r\">%</th><th class=\"r\">N</th></tr>" +
-          spec.coefs.map(c => {
-            const pctV = c.pct != null ? c.pct : (c.coef != null ? toPct(c.coef) : null);
-            const sig = c.ci_low > 0 || c.ci_high < 0;
-            return `<tr><td>${labels[c.regressor] || c.regressor}</td>
-              <td class="r ${sig ? "sig" : ""}">${c.coef.toFixed(3)}</td>
-              <td class="r">${pctV == null ? "–" : ((pctV >= 0 ? "+" : "") + pctV.toFixed(1) + "%")}</td>
-              <td class="r muted small">${spec.n_obs.toLocaleString()}</td></tr>`;
-          }).join("") + "</table>";
+          patent_score: "Patents", technology_disruption_index: "TDI",
+          rd_assets: "R&D / assets", rd_assets_10pp: "R&D / assets (per 10pp)",
+          log_citation_count: "log citations" };
+        const nested = ["rd_only", "tdi_only_rd_sample", "tdi_and_rd"]
+          .map(name => Dd.horse_race.find(s => s.spec === name && s.coefs))
+          .filter(Boolean);
+        const show = nested.length ? nested : [spec];
+        let html = "";
+        show.forEach(sp => {
+          html += `<p class="muted small" style="margin:8px 0 4px"><code>${esc(sp.spec)}</code> · N ${sp.n_obs.toLocaleString()}</p>`;
+          html += "<table><tr><th>Signal</th><th class=\"r\">Coef</th><th class=\"r\">%</th></tr>" +
+            sp.coefs.map(c => {
+              const pctV = c.pct != null ? c.pct : null;
+              const sig = c.ci_low > 0 || c.ci_high < 0;
+              return `<tr><td>${labels[c.regressor] || c.regressor}</td>
+                <td class="r ${sig ? "sig" : ""}">${c.coef.toFixed(3)}</td>
+                <td class="r">${pctV == null ? "–" : ((pctV >= 0 ? "+" : "") + pctV.toFixed(1) + "%")}</td></tr>`;
+            }).join("") + "</table>";
+        });
+        $("horse").innerHTML = html;
       }
     }
     if ($("longjump")) {
@@ -1155,7 +1165,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     setYear(Y.length - 1, false);
     document.querySelector(".finding").scrollIntoView({ behavior: "smooth", block: "center" });
     document.querySelector(".finding").classList.add("pulse");
-    show("1 / 6  The result: +4.2% next-year Tobin’s Q vs industry peers (+5.8% public float; +4.7% market-to-book). Same firm over time: ~0%.");
+    show("1 / 6  +4.2% next-year Tobin’s Q vs industry peers — but firm FE ≈ 0: the index ranks firms, it does not move them.");
     await sleep(3800); if (!touring) return;
     document.querySelector(".finding").classList.remove("pulse");
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;

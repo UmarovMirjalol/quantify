@@ -46,6 +46,7 @@ STEPS = [
     ("research_deepest", "src.research.deepest_tests", "10d. dose-response, horse race, long-diff, matched peers", True, False, []),
     ("dashboard", "src.dashboard.build_dashboard", "11. interactive dashboard (docs/index.html)", True, False, []),
     ("paper", "src.research.write_paper", "12. research paper draft (paper/)", True, False, []),
+    ("memo_pdf", "src.research.build_memo_pdf", "12b. graduate research memo PDF", True, False, []),
 ]
 
 

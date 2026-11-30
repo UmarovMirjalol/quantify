@@ -251,8 +251,8 @@ __CSS__
 <div class="card"><h3 style="margin:0 0 4px">Dose–response by decile</h3>
 <p class="muted small" style="margin:0 0 10px">Next-year Tobin’s Q for each within-year TDI decile versus the bottom decile (industry×year FE, size control). A monotone pattern is a stronger description than a single slope.</p>
 <div id="dose"></div><p class="small" id="dosecap"></p></div>
-<div class="card"><h3 style="margin:0 0 4px">Horse race of components</h3>
-<p class="muted small" style="margin:0 0 10px">Patent quality, CPC tech-focus, CPC breadth, and startup exposure entered together. Which signal survives when they compete?</p>
+<div class="card"><h3 style="margin:0 0 4px">Horse race vs R&D</h3>
+<p class="muted small" style="margin:0 0 10px">Same firm-years: R&D alone, TDI alone, then both (winsorized R&D/assets). If TDI dies next to R&D, it was just research spending in disguise.</p>
 <div id="horse"></div></div>
 </div>
 <div class="g2 lab" style="margin-top:20px">
@@ -314,8 +314,8 @@ __CSS__
 
 <section id="about"><div class="kicker">Data</div><h2>Open and reproducible</h2>
 <p class="sub">The full pipeline — data collection, scoring, validation and regressions — runs with one command. The index is a measurable proxy for technology exposure, not an objective measure of “true” disruption.</p>
-<div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Download the data</h3><p class="muted small" style="margin:4px 0 0">Latest scores for all __NCOMP__ companies and the full regression results (CSV).</p></div>
-<div><a class="btn p" href="data/company_technology_index_latest.csv" download>Index scores (CSV)</a><a class="btn s" href="data/regression_results.csv" download>Regression results</a><a class="btn s" href="data/extra_tests.json" download>Stress tests (JSON)</a></div></div></section>
+<div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Download the data</h3><p class="muted small" style="margin:4px 0 0">Latest scores for all __NCOMP__ companies, regressions, and the research memo (PDF). Firm fixed effects ≈ 0: the index ranks firms, it does not move them.</p></div>
+<div><a class="btn p" href="data/company_technology_index_latest.csv" download>Index scores (CSV)</a><a class="btn s" href="data/regression_results.csv" download>Regression results</a><a class="btn s" href="data/tdi_research_memo.pdf" download>Research memo (PDF)</a><a class="btn s" href="data/extra_tests.json" download>Stress tests (JSON)</a></div></div></section>
 </div>
 <footer><div class="foot">
 <div><a class="logo" href="#"><img src="/favicon.svg" alt="" width="28" height="28">Technology Disruption Index</a>
@@ -425,6 +425,9 @@ def main() -> None:
         shutil.copy(config.DEEPER_TESTS_JSON, OUT_DIR / "data" / "deeper_tests.json")
     if config.DEEPEST_TESTS_JSON.exists():
         shutil.copy(config.DEEPEST_TESTS_JSON, OUT_DIR / "data" / "deepest_tests.json")
+    memo_pdf = config.ROOT / "paper" / "tdi_research_memo.pdf"
+    if memo_pdf.exists():
+        shutil.copy(memo_pdf, OUT_DIR / "data" / "tdi_research_memo.pdf")
     if config.REPLICATION_PANEL.exists():
         shutil.copy(config.REPLICATION_PANEL, OUT_DIR / "data" / "panel.json")
     (OUT_DIR / "data" / "site.json").write_text(data, encoding="utf-8")

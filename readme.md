@@ -277,14 +277,24 @@ Optional additional source for firms not covered by the linkage (credentialed Bi
    `data/raw/patents/assignee_year_counts.csv.gz` (or `.csv`).
 3. Then `python run_pipeline.py --from patents_process`.
 
-### Dashboard and paper
+### Dashboard, memo, admissions, Zenodo
 
-* `docs/index.html` - self-contained interactive dashboard (search any company, score history,
-  index distribution, industry averages, regression summary). No external libraries; open it
-  locally or publish it with GitHub Pages (Settings -> Pages -> branch `main`, folder `/docs`).
-* `paper/technology_disruption_index.md` - research paper draft. Every number and every
-  qualitative statement about result patterns is generated from the pipeline outputs, so the
-  paper updates automatically after a re-run (e.g. once full patent coverage is added).
+* `docs/index.html` — interactive dashboard (GitHub Pages / Vercel). Includes placebo,
+  replication lab, dose–response, and nested horse race vs R&D.
+* `paper/tdi_research_memo.pdf` — short graduate-style research memo (also `.md`). Rebuild:
+  `python -m src.research.build_memo_pdf`.
+* `admissions/` — Common App activity paste + research statement that leads with the firm-FE null.
+* Zenodo-ready zip (no 1GB raw Ma dump): `python scripts/pack_zenodo_archive.py` →
+  `dist/tdi_research_archive.zip`. Upload at zenodo.org, then put the DOI in `CITATION.cff`.
+
+**One-command reproduce (caches only):**
+
+```bash
+python run_pipeline.py --offline
+```
+
+**Honest claim in one line:** +10 TDI points ≈ +4.2% next-year Tobin’s Q vs industry peers;
+firm + year FE ≈ 0 — the index ranks firms, it does not move them.
 
 ## 14. Layout
 

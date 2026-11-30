@@ -7,3 +7,4 @@ linearmodels>=5.0
 # google-cloud-bigquery>=3.0
 # db-dtypes>=1.0
 pyreadr>=0.5        # gvkey-CIK crosswalk (.rda) for the PatentsView patent linkage
+fpdf2>=2.7          # research memo PDF (paper/tdi_research_memo.pdf)
