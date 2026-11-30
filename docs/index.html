@@ -70,6 +70,18 @@ h1 em{font-style:italic;color:var(--ink2)}
 .vfig.pos{color:var(--good)}.vfig.zero{color:#94a3b8;transform:scale(.92)}
 .vcap{font-size:18px;max-width:40ch;margin:0 0 10px;min-height:3.2em}
 .vsrc{font-size:12px;color:var(--muted);font-family:var(--mono);margin:0}
+.spoth{font-size:clamp(22px,2.4vw,28px);margin:8px 0 6px}
+.spotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spotcard{text-align:left;font:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 16px 14px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.spotcard:hover{border-color:var(--ink);transform:translateY(-2px)}
+.spotcard .st{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.spotcard .sn{font-family:var(--display);font-size:22px;margin:4px 0 2px;line-height:1.1}
+.spotcard .sg{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums;color:var(--good)}
+.spotcard .sg.neg{color:var(--bad)}.spotcard .sg.flat{color:#94a3b8}
+.spotcard .sd{font-size:13px;color:var(--muted);margin:0}
+.spotcard .sb{height:4px;background:#e2e8f0;border-radius:99px;margin:12px 0 0;overflow:hidden}
+.spotcard .sb i{display:block;height:100%;background:var(--amber);border-radius:99px}
+@media(max-width:900px){.spotgrid{grid-template-columns:1fr}}
 .yearbar{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin:0 0 18px}
 .yearbar b{font-family:var(--display);font-size:28px;display:block;line-height:1}
 .yearbar input[type=range]{flex:1;min-width:180px;accent-color:var(--amber)}
@@ -266,6 +278,12 @@ svg text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 <p class="vcap" id="vcap">Higher next-year approximate Tobin’s Q per +10 index points, industry×year FE. Markets appear to price <i>which</i> firms look exposed.</p>
 <p class="vsrc" id="vsrc">M1q · industry×year FE · 54,051 firm-years · clustered SEs · predictive, not causal · public float stands in for market equity</p>
 </div>
+<div class="spot reveal" id="spot">
+<div class="kicker" style="margin-top:36px">Peer spotlight</div>
+<h3 class="spoth">Names you know — score vs their industry, and the associated Q gap</h3>
+<p class="sub" style="margin-bottom:14px">Gap = firm index − industry mean. Associated Tobin’s Q uses the published peer β (predictive, not causal). Click a name to open the firm.</p>
+<div class="spotgrid" id="spotgrid"></div>
+</div>
 </section>
 <section id="explore"><div class="kicker">Explore</div><h2>Highest-scoring companies</h2>
 <p class="sub">Index on a 0–100 scale. Drag the year or hit Play decade — the ranking is the real historical index, not a forecast. Cards are listed companies scored on both patents and startup activity.</p>
@@ -308,7 +326,7 @@ svg text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 <span>Page <input id="pno" type="number" min="1" value="1"> of <b id="pmax">1</b></span>
 <button id="next" title="Next page">→</button><button id="last" title="Last page">»</button></div></div>
 
-<div class="card" style="margin-top:20px"><h3 style="margin:0 0 6px">Score distribution</h3><div id="hist"></div><p class="small muted">Amber bar: industries not linked to any tracked technology category (score 0). Open a company from the table for its profile, industry rank, and history.</p></div>
+<div class="card" style="margin-top:20px"><h3 style="margin:0 0 6px">Score distribution</h3><div id="hist"></div><p class="small muted">Teal-muted bar: industries not linked to any tracked technology category (score 0). Open a company from the table for its profile, industry rank, and history.</p></div>
 </section>
 
 <section id="research" class="reveal"><div class="kicker">Research</div><h2>Do markets price technology exposure before fundamentals?</h2>
@@ -360,7 +378,7 @@ svg text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 <div id="loo"></div></div>
 </div>
 <div class="card" style="margin-top:20px"><h3 style="margin:0 0 4px">Specification curve: every model we ran</h3>
-<p class="muted small" style="margin:0 0 10px">All estimated specifications for each outcome, sorted by estimate, with 95% intervals: fixed-effect variants, alternative weights, longer horizons, single components, sub-samples. Green intervals exclude zero; amber is the headline model. Hover a point for the specification. The log-patent-count model is left out here because its regressor is not on the 0–100 scale; it is in the CSV.</p>
+<p class="muted small" style="margin:0 0 10px">All estimated specifications for each outcome, sorted by estimate, with 95% intervals: fixed-effect variants, alternative weights, longer horizons, single components, sub-samples. Green intervals exclude zero; teal mark is the headline model. Hover a point for the specification. The log-patent-count model is left out here because its regressor is not on the 0–100 scale; it is in the CSV.</p>
 <div class="chips" id="sctabs"></div><div id="scurve"></div><p class="small muted" id="sctip">&nbsp;</p></div>
 <div class="g2 lab" style="margin-top:20px">
 <div class="card"><h3 style="margin:0 0 4px">Quintiles of Tobin’s Q</h3>
@@ -969,7 +987,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
   $("pq").placeholder = `Search ${cv.total_companies.toLocaleString()} companies by name or ticker…`;
 
   const LANE = [
-    ["NVDA", "#0f172a"], ["INTC", "#d97706"], ["AMD", "#047857"], ["AAPL", "#1d4ed8"],
+    ["NVDA", "#0f172a"], ["INTC", "#0f766e"], ["AMD", "#047857"], ["AAPL", "#1d4ed8"],
     ["MSFT", "#7c3aed"], ["GOOGL", "#0e7490"], ["META", "#b45309"], ["TSLA", "#b91c1c"]
   ];
   function paintLanes() {
@@ -1653,22 +1671,22 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     await sleep(2200); if (!touring) return;
     if (vbox) vbox.classList.remove("pulse");
     if (peerBtn) peerBtn.click();
+    if ($("spot")) $("spot").scrollIntoView({ behavior: "smooth", block: "center" });
+    show("2 / 6  Peer spotlight: NVIDIA’s associated Q gap vs its industry — then open the firm.");
+    await sleep(2800); if (!touring) return;
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;
-    show("2 / 6  NVIDIA — score vs its manufacturing peers, and the associated valuation gap.");
+    show("3 / 6  NVIDIA — score vs manufacturing peers, and the associated valuation gap.");
     if (nv) openCompany(nv.id);
     await sleep(4200); if (!touring) return;
-    show("3 / 6  NVIDIA vs Intel. Same industry, different patent momentum.");
+    show("4 / 6  NVIDIA vs Intel. Same industry, different patent momentum.");
     if (nv && intel) openCompare(nv, intel);
     await sleep(4500); if (!touring) return;
     closeOv();
-    show("4 / 6  Time machine: the top-ten list from 2015 to 2024.");
+    show("5 / 6  Time machine: the top-ten list from 2015 to 2024.");
     $("explore").scrollIntoView({ behavior: "smooth" });
     await playYears(); if (!touring) return;
-    show("5 / 6  The forest plot: only the within-firm test collapses to zero.");
-    $("research").scrollIntoView({ behavior: "smooth" });
-    await sleep(4200); if (!touring) return;
+    show("6 / 6  Stress test: 1,000 shuffled fake indexes. None comes close to the real one.");
     if ($("lab") && !$("lab").hidden) {
-      show("6 / 6  Stress test: 1,000 shuffled fake indexes. None comes close to the real one.");
       $("lab").scrollIntoView({ behavior: "smooth" });
       await sleep(4800);
     }
@@ -1782,6 +1800,34 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
     nodes.forEach(n => io.observe(n));
+  })();
+
+  (function paintSpot() {
+    const grid = $("spotgrid");
+    if (!grid) return;
+    const picks = ["NVDA", "INTC", "AMD", "AAPL", "MSFT", "TSLA"]
+      .map(t => tickIndex[t]).filter(c => c && c.tdi != null && indRank(c));
+    if (!picks.length) { grid.innerHTML = ""; return; }
+    grid.innerHTML = picks.map(c => {
+      const ir = indRank(c);
+      const d = c.tdi - ir.avg;
+      const pq = assocQ(d);
+      const cls = Math.abs(pq) < 0.15 ? "flat" : (pq < 0 ? "neg" : "");
+      const sign = pq >= 0 ? "+" : "";
+      return `<button type="button" class="spotcard" data-id="${c.id}">
+        <div class="st">${esc(c.ticker)} · ${esc(c.industry)}</div>
+        <div class="sn">${esc(c.name)}</div>
+        <div class="sg ${cls}">${sign}${pq.toFixed(1)}%</div>
+        <p class="sd">Associated Tobin’s Q · index ${c.tdi.toFixed(1)} vs industry ${ir.avg.toFixed(1)} (${d >= 0 ? "+" : ""}${d.toFixed(1)} pts) · #${ir.rank}/${ir.n}</p>
+        <div class="sb"><i style="width:${Math.max(4, Math.min(100, c.tdi))}%"></i></div>
+      </button>`;
+    }).join("");
+    grid.querySelectorAll(".spotcard").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = +btn.dataset.id;
+        if (byId[id]) openCompany(id);
+      });
+    });
   })();
 
   paintTop();

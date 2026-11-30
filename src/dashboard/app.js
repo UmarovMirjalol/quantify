@@ -500,7 +500,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
   $("pq").placeholder = `Search ${cv.total_companies.toLocaleString()} companies by name or ticker…`;
 
   const LANE = [
-    ["NVDA", "#0f172a"], ["INTC", "#d97706"], ["AMD", "#047857"], ["AAPL", "#1d4ed8"],
+    ["NVDA", "#0f172a"], ["INTC", "#0f766e"], ["AMD", "#047857"], ["AAPL", "#1d4ed8"],
     ["MSFT", "#7c3aed"], ["GOOGL", "#0e7490"], ["META", "#b45309"], ["TSLA", "#b91c1c"]
   ];
   function paintLanes() {
@@ -1184,22 +1184,22 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     await sleep(2200); if (!touring) return;
     if (vbox) vbox.classList.remove("pulse");
     if (peerBtn) peerBtn.click();
+    if ($("spot")) $("spot").scrollIntoView({ behavior: "smooth", block: "center" });
+    show("2 / 6  Peer spotlight: NVIDIA’s associated Q gap vs its industry — then open the firm.");
+    await sleep(2800); if (!touring) return;
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;
-    show("2 / 6  NVIDIA — score vs its manufacturing peers, and the associated valuation gap.");
+    show("3 / 6  NVIDIA — score vs manufacturing peers, and the associated valuation gap.");
     if (nv) openCompany(nv.id);
     await sleep(4200); if (!touring) return;
-    show("3 / 6  NVIDIA vs Intel. Same industry, different patent momentum.");
+    show("4 / 6  NVIDIA vs Intel. Same industry, different patent momentum.");
     if (nv && intel) openCompare(nv, intel);
     await sleep(4500); if (!touring) return;
     closeOv();
-    show("4 / 6  Time machine: the top-ten list from 2015 to 2024.");
+    show("5 / 6  Time machine: the top-ten list from 2015 to 2024.");
     $("explore").scrollIntoView({ behavior: "smooth" });
     await playYears(); if (!touring) return;
-    show("5 / 6  The forest plot: only the within-firm test collapses to zero.");
-    $("research").scrollIntoView({ behavior: "smooth" });
-    await sleep(4200); if (!touring) return;
+    show("6 / 6  Stress test: 1,000 shuffled fake indexes. None comes close to the real one.");
     if ($("lab") && !$("lab").hidden) {
-      show("6 / 6  Stress test: 1,000 shuffled fake indexes. None comes close to the real one.");
       $("lab").scrollIntoView({ behavior: "smooth" });
       await sleep(4800);
     }
@@ -1313,6 +1313,34 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
     nodes.forEach(n => io.observe(n));
+  })();
+
+  (function paintSpot() {
+    const grid = $("spotgrid");
+    if (!grid) return;
+    const picks = ["NVDA", "INTC", "AMD", "AAPL", "MSFT", "TSLA"]
+      .map(t => tickIndex[t]).filter(c => c && c.tdi != null && indRank(c));
+    if (!picks.length) { grid.innerHTML = ""; return; }
+    grid.innerHTML = picks.map(c => {
+      const ir = indRank(c);
+      const d = c.tdi - ir.avg;
+      const pq = assocQ(d);
+      const cls = Math.abs(pq) < 0.15 ? "flat" : (pq < 0 ? "neg" : "");
+      const sign = pq >= 0 ? "+" : "";
+      return `<button type="button" class="spotcard" data-id="${c.id}">
+        <div class="st">${esc(c.ticker)} · ${esc(c.industry)}</div>
+        <div class="sn">${esc(c.name)}</div>
+        <div class="sg ${cls}">${sign}${pq.toFixed(1)}%</div>
+        <p class="sd">Associated Tobin’s Q · index ${c.tdi.toFixed(1)} vs industry ${ir.avg.toFixed(1)} (${d >= 0 ? "+" : ""}${d.toFixed(1)} pts) · #${ir.rank}/${ir.n}</p>
+        <div class="sb"><i style="width:${Math.max(4, Math.min(100, c.tdi))}%"></i></div>
+      </button>`;
+    }).join("");
+    grid.querySelectorAll(".spotcard").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = +btn.dataset.id;
+        if (byId[id]) openCompany(id);
+      });
+    });
   })();
 
   paintTop();

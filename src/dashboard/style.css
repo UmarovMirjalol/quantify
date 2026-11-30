@@ -44,6 +44,18 @@ h1 em{font-style:italic;color:var(--ink2)}
 .vfig.pos{color:var(--good)}.vfig.zero{color:#94a3b8;transform:scale(.92)}
 .vcap{font-size:18px;max-width:40ch;margin:0 0 10px;min-height:3.2em}
 .vsrc{font-size:12px;color:var(--muted);font-family:var(--mono);margin:0}
+.spoth{font-size:clamp(22px,2.4vw,28px);margin:8px 0 6px}
+.spotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spotcard{text-align:left;font:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 16px 14px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.spotcard:hover{border-color:var(--ink);transform:translateY(-2px)}
+.spotcard .st{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.spotcard .sn{font-family:var(--display);font-size:22px;margin:4px 0 2px;line-height:1.1}
+.spotcard .sg{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums;color:var(--good)}
+.spotcard .sg.neg{color:var(--bad)}.spotcard .sg.flat{color:#94a3b8}
+.spotcard .sd{font-size:13px;color:var(--muted);margin:0}
+.spotcard .sb{height:4px;background:#e2e8f0;border-radius:99px;margin:12px 0 0;overflow:hidden}
+.spotcard .sb i{display:block;height:100%;background:var(--amber);border-radius:99px}
+@media(max-width:900px){.spotgrid{grid-template-columns:1fr}}
 .yearbar{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin:0 0 18px}
 .yearbar b{font-family:var(--display);font-size:28px;display:block;line-height:1}
 .yearbar input[type=range]{flex:1;min-width:180px;accent-color:var(--amber)}

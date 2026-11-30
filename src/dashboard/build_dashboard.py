@@ -177,6 +177,12 @@ __CSS__
 <p class="vcap" id="vcap">Higher next-year approximate Tobin’s Q per +10 index points, industry×year FE. Markets appear to price <i>which</i> firms look exposed.</p>
 <p class="vsrc" id="vsrc">M1q · industry×year FE · __NQ__ firm-years · clustered SEs · predictive, not causal · public float stands in for market equity</p>
 </div>
+<div class="spot reveal" id="spot">
+<div class="kicker" style="margin-top:36px">Peer spotlight</div>
+<h3 class="spoth">Names you know — score vs their industry, and the associated Q gap</h3>
+<p class="sub" style="margin-bottom:14px">Gap = firm index − industry mean. Associated Tobin’s Q uses the published peer β (predictive, not causal). Click a name to open the firm.</p>
+<div class="spotgrid" id="spotgrid"></div>
+</div>
 </section>
 <section id="explore"><div class="kicker">Explore</div><h2>Highest-scoring companies</h2>
 <p class="sub">Index on a 0–100 scale. Drag the year or hit Play decade — the ranking is the real historical index, not a forecast. Cards are listed companies scored on both patents and startup activity.</p>
@@ -219,7 +225,7 @@ __CSS__
 <span>Page <input id="pno" type="number" min="1" value="1"> of <b id="pmax">1</b></span>
 <button id="next" title="Next page">→</button><button id="last" title="Last page">»</button></div></div>
 
-<div class="card" style="margin-top:20px"><h3 style="margin:0 0 6px">Score distribution</h3><div id="hist"></div><p class="small muted">Amber bar: industries not linked to any tracked technology category (score 0). Open a company from the table for its profile, industry rank, and history.</p></div>
+<div class="card" style="margin-top:20px"><h3 style="margin:0 0 6px">Score distribution</h3><div id="hist"></div><p class="small muted">Teal-muted bar: industries not linked to any tracked technology category (score 0). Open a company from the table for its profile, industry rank, and history.</p></div>
 </section>
 
 <section id="research" class="reveal"><div class="kicker">Research</div><h2>Do markets price technology exposure before fundamentals?</h2>
@@ -271,7 +277,7 @@ __CSS__
 <div id="loo"></div></div>
 </div>
 <div class="card" style="margin-top:20px"><h3 style="margin:0 0 4px">Specification curve: every model we ran</h3>
-<p class="muted small" style="margin:0 0 10px">All estimated specifications for each outcome, sorted by estimate, with 95% intervals: fixed-effect variants, alternative weights, longer horizons, single components, sub-samples. Green intervals exclude zero; amber is the headline model. Hover a point for the specification. The log-patent-count model is left out here because its regressor is not on the 0–100 scale; it is in the CSV.</p>
+<p class="muted small" style="margin:0 0 10px">All estimated specifications for each outcome, sorted by estimate, with 95% intervals: fixed-effect variants, alternative weights, longer horizons, single components, sub-samples. Green intervals exclude zero; teal mark is the headline model. Hover a point for the specification. The log-patent-count model is left out here because its regressor is not on the 0–100 scale; it is in the CSV.</p>
 <div class="chips" id="sctabs"></div><div id="scurve"></div><p class="small muted" id="sctip">&nbsp;</p></div>
 <div class="g2 lab" style="margin-top:20px">
 <div class="card"><h3 style="margin:0 0 4px">Quintiles of Tobin’s Q</h3>

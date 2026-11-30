@@ -1,8 +1,14 @@
 # Technology Disruption Index
 
+**Live site:** [quantify-three-zeta.vercel.app](https://quantify-three-zeta.vercel.app) ·
+**Code:** [github.com/UmarovMirjalol/quantify](https://github.com/UmarovMirjalol/quantify)
+
 A reproducible, company-year **proxy signal** of technology-disruption exposure for the
 universe of SEC-registered public companies, and a research panel that tests whether that
 signal predicts market valuation before it predicts traditional fundamentals.
+
+**Honest one-liner:** +10 index points ≈ **+4.2%** next-year approximate Tobin’s Q vs industry peers;
+with firm + year FE the association is **≈ 0** (p ≈ 0.10) — the index ranks firms, it does not move them.
 
 > The index does **not** measure "true technological disruption". It combines two
 > observable, imperfect signals: patenting activity and the intensity of startup activity
