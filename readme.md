@@ -219,7 +219,7 @@ of specifications tried rather than the most favourable one.
 | SIC known / country known | 12,769 (93.2%) / 12,726 (business address, mailing address fallback) |
 | Startup component available | 12,445 (90.8%): 6,555 SIC-linked, 132 name-only, 5,758 industry-unlinked (score 0) |
 | Startup component missing | 1,257 (916 no SIC, 341 catch-all SIC such as 7389) |
-| Patent component available | 3,970 (29.0%) - PatentsView linkage (Ma, 2025), grant years 2010-2024 |
+| Patent component available | ~4,474 (32%) - PatentsView linkage (Ma, 2025), grant years 2000-2024 (~3.1M grants) |
 | Index available | 12,533 (91.5%) |
 | Index rows (company x 2015-2024) | 137,020 (all 13,702 companies) |
 | Companies with any SEC financials | 12,542 (91.5%): 11,963 from XBRL frames + 579 IFRS / non-calendar filers from companyfacts (FX-converted; ARS, CLP, COP, PEN etc. left missing) |

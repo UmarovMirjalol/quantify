@@ -1,0 +1,124 @@
+company_id,company_name,ticker,exchange,n_tickers,tickers,universe_source,patent_grants_window
+873888,SAMSUNG CORP LTD /FI/,,,0,,sec_patent_filer,146266
+63271,PANASONIC HOLDINGS CORP,,,0,,sec_patent_filer,42385
+930445,LG ELECTRONICS INC /FI,,,0,,sec_patent_filer,39858
+98573,TOSHIBA CORP,,,0,,sec_patent_filer,39125
+1003811,FUJITSU LTD,,,0,,sec_patent_filer,35561
+40554,GENERAL ELECTRIC CAPITAL CORP,,,0,,sec_patent_filer,31678
+1261759,SEIKO EPSON CORP,,,0,,sec_patent_filer,29834
+1446645,MITSUBISHI ELECTRIC CORP,,,0,,sec_patent_filer,28490
+790925,SIEMENS AKTIENGESELLSCHAFT/ADR,,,0,,sec_patent_filer,26827
+72127,NEC CORP,,,0,,sec_patent_filer,24315
+317891,RICOH CO LTD,,,0,,sec_patent_filer,22443
+96619,TDK CORP /ADR/,,,0,,sec_patent_filer,21910
+778842,SHARP CORP /ADR/,,,0,,sec_patent_filer,20251
+852911,NIPPONDENSO CO LTD /ADR/,,,0,,sec_patent_filer,17997
+109959,FUJI PHOTO FILM CO LTD /ADR/,,,0,,sec_patent_filer,15324
+904155,HYUNDAI MOTOR CO,,,0,,sec_patent_filer,13907
+1293451,TENCENT HOLDINGS LTD,,,0,,sec_patent_filer,12956
+1023170,BASF A G /WAV,,,0,,sec_patent_filer,10955
+1447125,KONICA MINOLTA HOLDINGS INC,,,0,,sec_patent_filer,9066
+1385187,COVIDIEN PLC,,,0,,sec_patent_filer,8972
+1443276,TOKYO ELECTRON LTD,,,0,,sec_patent_filer,8818
+354952,VERITAS SOFTWARE TECHNOLOGY CORP,,,0,,sec_patent_filer,7873
+1246135,NEC ELECTRONICS CORP,,,0,,sec_patent_filer,7613
+900919,OLYMPUS OPTICAL CO LTD \FI,,,0,,sec_patent_filer,7598
+800937,NISSAN MOTOR CO LTD /FI,,,0,,sec_patent_filer,7468
+886125,ALCATEL LUCENT,,,0,,sec_patent_filer,6589
+1006240,ALCATEL-LUCENT USA INC.,,,0,,sec_patent_filer,6145
+709519,"SUN MICROSYSTEMS, INC.",,,0,,sec_patent_filer,5964
+1446588,NIKON CORP,,,0,,sec_patent_filer,5733
+78716,PIONEER HI BRED INTERNATIONAL INC,,,0,,sec_patent_filer,5669
+1442653,"ROHM CO., LTD.",,,0,,sec_patent_filer,5520
+1272547,FREESCALE SEMICONDUCTOR INC,,,0,,sec_patent_filer,5512
+1615026,JAPAN DISPLAY INC./ADR,,,0,,sec_patent_filer,5163
+703360,LSI CORP,,,0,,sec_patent_filer,5000
+1445156,ZTE CORP,,,0,,sec_patent_filer,4759
+1172494,AU OPTRONICS CORP,,,0,,sec_patent_filer,4599
+1080259,TECHNICOLOR,,,0,,sec_patent_filer,4575
+1074794,NTT DOCOMO INC/ADR,,,0,,sec_patent_filer,4466
+72911,NORTEL NETWORKS CORP,,,0,,sec_patent_filer,4421
+1446596,FANUC LTD,,,0,,sec_patent_filer,4376
+882650,L OREAL /FI,,,0,,sec_patent_filer,4261
+768251,ALTERA CORP,,,0,,sec_patent_filer,3978
+790075,BAYER AKTIENGESELLSCHAFT /ADR/,,,0,,sec_patent_filer,3817
+353944,INTERNATIONAL GAME TECHNOLOGY,,,0,,sec_patent_filer,3809
+1409236,"SUMITOMO CHEMICAL CO., LTD.",,,0,,sec_patent_filer,3801
+1446642,HITACHI HIGH-TECHNOLOGIES CORP,,,0,,sec_patent_filer,3664
+18122,CASIO COMPUTER CO LTD/ADR/,,,0,,sec_patent_filer,3574
+1446590,NGK INSULATORS LTD,,,0,,sec_patent_filer,3440
+1447250,FUJI ELECTRIC HOLDINGS LTD,,,0,,sec_patent_filer,3439
+1608844,"SUMITOMO RUBBER INDUSTRIES, LTD./ADR",,,0,,sec_patent_filer,3432
+1009680,MACRONIX INTERNATIONAL CO LTD,,,0,,sec_patent_filer,3393
+1232143,YAMAHA CORP,,,0,,sec_patent_filer,3381
+1447110,OKI ELECTRIC INDUSTRY CO LTD,,,0,,sec_patent_filer,3330
+1057997,ARM HOLDINGS PLC,,,0,,sec_patent_filer,3288
+800954,OMRON CORP /FI,,,0,,sec_patent_filer,3212
+89629,SHELL OIL CO,,,0,,sec_patent_filer,3039
+1129446,AGERE SYSTEMS INC,,,0,,sec_patent_filer,2960
+1550632,TOSHIBA TEC CORPORATION/ADR,,,0,,sec_patent_filer,2912
+767007,BRIDGESTONE CORP/ADR/,,,0,,sec_patent_filer,2903
+84792,ROHM & HAAS CO,,,0,,sec_patent_filer,2899
+1140471,NIPPON STEEL CORP,,,0,,sec_patent_filer,2834
+1130452,AT&T MOBILITY LLC,,,0,,sec_patent_filer,2828
+70530,NATIONAL SEMICONDUCTOR CORP,,,0,,sec_patent_filer,2788
+318771,GENENTECH INC,,,0,,sec_patent_filer,2648
+1722401,THALES S.A./ADR,,,0,,sec_patent_filer,2628
+26577,DAI NIPPON PRINTING CO LTD CITIBANK N A /ADR/,,,0,,sec_patent_filer,2609
+1040573,COMCAST CABLE COMMUNICATIONS LLC,,,0,,sec_patent_filer,2573
+5907,AT&T CORP,,,0,,sec_patent_filer,2561
+1748830,XIAOMI CORPORATION/ADR,,,0,,sec_patent_filer,2559
+7646,AGC INC./ADR,,,0,,sec_patent_filer,2549
+1640117,SHIMANO INC./ADR,,,0,,sec_patent_filer,2539
+1495569,"MOTOROLA MOBILITY HOLDINGS, INC",,,0,,sec_patent_filer,2503
+1274174,KAO CORP,,,0,,sec_patent_filer,2372
+1447122,MAZDA MOTOR CORP,,,0,,sec_patent_filer,2372
+12355,BLACK & DECKER CORP,,,0,,sec_patent_filer,2367
+56594,KOMATSU LTD,,,0,,sec_patent_filer,2331
+1123661,SYNGENTA AG,,,0,,sec_patent_filer,2328
+1446661,JTEKT CORP,,,0,,sec_patent_filer,2269
+1447099,"TOYODA GOSEI CO., LTD.",,,0,,sec_patent_filer,2268
+1132571,FUNAI ELECTRIC CO LTD,,,0,,sec_patent_filer,2252
+98715,TORAY INDUSTRIES INC/ADR/,,,0,,sec_patent_filer,2240
+850920,NINTENDO CO LTD/ADR/,,,0,,sec_patent_filer,2234
+1015551,SPRINT SPECTRUM LLC,,,0,,sec_patent_filer,2231
+1297430,HOYA CORP,,,0,,sec_patent_filer,2083
+315032,STATE FARM MUTUAL AUTOMOBILE INSURANCE CO,,,0,,sec_patent_filer,2077
+103862,VOLKSWAGEN A G /ADR/,,,0,,sec_patent_filer,2068
+1021516,HENKEL KGAA,,,0,,sec_patent_filer,2064
+777504,SKF INC,,,0,,sec_patent_filer,1998
+1946461,DR. ING. H.C. F. PORSCHE AG/ADR,,,0,,sec_patent_filer,1987
+354470,NSK LTD /ADR/,,,0,,sec_patent_filer,1973
+850693,ALLERGAN INC,,,0,,sec_patent_filer,1960
+1090454,FURUKAWA ELECTRIC CO LTD,,,0,,sec_patent_filer,1950
+753762,AKTIEBOLAGET VOLVO \PUBL\,,,0,,sec_patent_filer,1940
+1446650,HITACHI CHEMICAL CO LTD,,,0,,sec_patent_filer,1929
+1101873,STATS CHIPPAC LTD.,,,0,,sec_patent_filer,1867
+1543727,"KOITO MANUFACTURING CO., LTD./ADR",,,0,,sec_patent_filer,1830
+42542,GOODRICH CORP,,,0,,sec_patent_filer,1829
+1392387,INNOLUX CORP.,,,0,,sec_patent_filer,1803
+354518,EBARA CORP /ADR/,,,0,,sec_patent_filer,1765
+67472,MOLEX INC,,,0,,sec_patent_filer,1763
+890801,"MCAFEE, INC.",,,0,,sec_patent_filer,1756
+1543729,YOKOHAMA RUBBER CO LIMITED/ADR,,,0,,sec_patent_filer,1748
+1399184,MITSUBISHI CHEMICAL HOLDINGS CORP.,,,0,,sec_patent_filer,1736
+278352,SYMBOL TECHNOLOGIES INC,,,0,,sec_patent_filer,1732
+919597,TECHTRONIC INDUSTRIES CO LTD,,,0,,sec_patent_filer,1732
+1877956,HAIER SMART HOME CO LTD/ADR,,,0,,sec_patent_filer,1667
+1158967,NIDEC CORP,,,0,,sec_patent_filer,1661
+1380365,"IDEMITSU KOSAN CO., LTD",,,0,,sec_patent_filer,1640
+1131345,NOVOZYMES AS/FI,,,0,,sec_patent_filer,1612
+1446672,TERUMO CORP,,,0,,sec_patent_filer,1602
+1311288,SNECMA,,,0,,sec_patent_filer,1596
+792990,NESTLE SA,,,0,,sec_patent_filer,1591
+1065331,ATI TECHNOLOGIES INC,,,0,,sec_patent_filer,1588
+896076,MICHELIN COMPAGNIE GENERALE DES ETABLISSEMENTS MIC,,,0,,sec_patent_filer,1572
+1442659,HEIDELBERGER DRUCKMASCHINEN AG,,,0,,sec_patent_filer,1571
+351483,ASM INTERNATIONAL N V,,,0,,sec_patent_filer,1570
+61478,ADC TELECOMMUNICATIONS INC,,,0,,sec_patent_filer,1564
+890984,KOBE STEEL LTD/ADR,,,0,,sec_patent_filer,1558
+850695,SMITHKLINE BEECHAM PLC,,,0,,sec_patent_filer,1536
+109821,KUBOTA CORP,,,0,,sec_patent_filer,1520
+100030,NORTHROP GRUMMAN SPACE & MISSION SYSTEMS CORP,,,0,,sec_patent_filer,1508
+61682,MAKITA CORPORATION/ADR/,,,0,,sec_patent_filer,1505
+87743,SCIMED LIFE SYSTEMS INC /MN,,,0,,sec_patent_filer,1505

@@ -51,29 +51,69 @@ def download(url: str, path, offline: bool) -> bool:
 
 
 def gvkey_links(master_ids: set) -> pd.DataFrame:
+    """Union of farr gvkey_ciks and the cached Ding cik_gvkey table, restricted to master CIKs."""
     import pyreadr
     cw = next(iter(pyreadr.read_r(str(RAW / "gvkey_ciks.rda")).values()))
     cw["gvkey"] = pd.to_numeric(cw["gvkey"], errors="coerce")
     cw = cw.dropna(subset=["gvkey"])
-    cw = cw[cw["cik"].isin(master_ids)]
+    cw["cik"] = cw["cik"].astype(int)
+    cw["gvkey"] = cw["gvkey"].astype(int)
     cw["fy"] = pd.to_datetime(cw["first_date"], errors="coerce").dt.year.fillna(1900)
     cw["ly"] = pd.to_datetime(cw["last_date"], errors="coerce").dt.year.fillna(2100)
-    return (cw.groupby(["gvkey", "cik"], as_index=False).agg(fy=("fy", "min"), ly=("ly", "max"))
-            .astype(int))
+    parts = [cw[["gvkey", "cik", "fy", "ly"]]]
+
+    ding_path = config.PATENTS_CIK_GVKEY_DING
+    if ding_path.exists():
+        d = pd.read_parquet(ding_path)
+        d = d.dropna(subset=["gvkey", "cik"])
+        d["gvkey"] = pd.to_numeric(d["gvkey"], errors="coerce")
+        d["cik"] = pd.to_numeric(d["cik"], errors="coerce")
+        d = d.dropna(subset=["gvkey", "cik"])
+        d["gvkey"] = d["gvkey"].astype(int)
+        d["cik"] = d["cik"].astype(int)
+        # Ding is a static snapshot; use the full patent window as the valid span.
+        lo, hi = config.PATENT_COUNT_YEARS
+        d["fy"], d["ly"] = lo, hi
+        parts.append(d[["gvkey", "cik", "fy", "ly"]])
+        log.info("Ding cik_gvkey links loaded: %d rows", len(d))
+    else:
+        log.warning("Ding cik_gvkey cache missing (%s); using farr only.", ding_path)
+
+    all_links = pd.concat(parts, ignore_index=True)
+    all_links = all_links[all_links["cik"].isin(master_ids)]
+    return (all_links.groupby(["gvkey", "cik"], as_index=False)
+            .agg(fy=("fy", "min"), ly=("ly", "max")).astype(int))
 
 
 def map_to_cik(by_gvkey: pd.DataFrame, links: pd.DataFrame) -> pd.DataFrame:
-    """A gvkey linked to one CIK maps in every year. A gvkey linked to several CIKs maps a
-    year only when exactly one link's SEC filing date range covers it; otherwise skipped."""
+    """Map gvkey-year patent aggregates to a CIK in our universe.
+
+    1. One CIK for the gvkey → map every year.
+    2. Several CIKs → keep the row if exactly one link's date range covers the grant year.
+    3. Still ambiguous → prefer the single CIK whose span covers the year with the
+       longest (ly-fy) window; otherwise skip (never invent a link).
+    """
     n_cik = links.groupby("gvkey")["cik"].transform("nunique")
     single, multi = links[n_cik == 1], links[n_cik > 1]
     a = by_gvkey.merge(single[["gvkey", "cik"]], on="gvkey")
     b = by_gvkey.merge(multi, on="gvkey")
     b = b[(b["grant_year"] >= b["fy"]) & (b["grant_year"] <= b["ly"])]
-    b = b[b.groupby(["gvkey", "grant_year"])["cik"].transform("size") == 1]
-    log.info("gvkey->CIK: %d single-CIK gvkeys, %d multi-CIK gvkeys (%d resolved by date)",
-             single["gvkey"].nunique(), multi["gvkey"].nunique(), b["gvkey"].nunique())
-    return pd.concat([a, b[a.columns]], ignore_index=True).rename(columns={"cik": "company_id"})
+    sizes = b.groupby(["gvkey", "grant_year"])["cik"].transform("size")
+    unique = b[sizes == 1]
+    amb = b[sizes > 1].copy()
+    if not amb.empty:
+        amb["span"] = amb["ly"] - amb["fy"]
+        amb = amb.sort_values("span", ascending=False)
+        amb = amb.groupby(["gvkey", "grant_year"], as_index=False).first()
+    resolved = pd.concat([unique, amb], ignore_index=True) if not amb.empty else unique
+    log.info("gvkey->CIK: %d single-CIK gvkeys, %d multi-CIK gvkeys (%d year-rows after resolve)",
+             single["gvkey"].nunique(), multi["gvkey"].nunique(), len(resolved))
+    # Drop link metadata; keep whatever measure columns the caller passed.
+    drop = {"fy", "ly", "span"}
+    a_out = a.drop(columns=[c for c in a.columns if c in drop], errors="ignore")
+    r_out = resolved.drop(columns=[c for c in resolved.columns if c in drop], errors="ignore")
+    out = pd.concat([a_out, r_out], ignore_index=True)
+    return out.rename(columns={"cik": "company_id"})
 
 
 def cpc_category(cpc) -> str:

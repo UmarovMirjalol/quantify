@@ -26,6 +26,8 @@ STEPS = [
     ("clean", "src.companies.clean_companies", "1. clean company universe", False, False, []),
     ("enrich", "src.companies.enrich_company_data", "2. one row per company (CIK)", False, False, []),
     ("industries", "src.companies.get_company_industries", "2. SIC / country enrichment", False, True, ["--offline"]),
+    ("patent_filers", "src.companies.add_patent_filers",
+     "2b. add high-patent SEC filers missing from ticker/XBRL universe", True, False, []),
     ("startups_clean", "src.companies.startups.clean_startups", "3. startup cleaning", False, False, []),
     ("startups_tag", "src.companies.startups.calculate_startup", "4. startup technology tagging", False, False, []),
     ("startups_company", "src.companies.startups.build_company_startup_scores", "4. company startup exposure", False, False, []),

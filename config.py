@@ -90,7 +90,15 @@ LAST_COMPLETE_PATENT_YEAR = 2024         # 2025/2026 patent data are incomplete
 PATENT_RECENT_WINDOW = 3                 # recent = t-2..t
 PATENT_HISTORICAL_WINDOW = 3             # historical = t-5..t-3
 PATENT_SNAPSHOT_YEAR = 2024              # recent 2022-2024 vs historical 2019-2021
-PATENT_COUNT_YEARS = (2010, LAST_COMPLETE_PATENT_YEAR)
+# Grant-year window for company-year patent counts. Wider than INDEX_YEARS so early
+# index years have a full momentum history and large public-firm filers are counted.
+PATENT_COUNT_YEARS = (2000, LAST_COMPLETE_PATENT_YEAR)
+# Supplemental gvkey↔CIK table (Ding Std_Security_Code, cached under raw/patents/).
+PATENTS_CIK_GVKEY_DING = RAW_PATENTS / "cik_gvkey_ding.parquet"
+# SEC CIKs with many Ma-linked patents but missing from the ticker/XBRL universe
+# (typically foreign issuers / ADRs). Added so patent coverage is not truncated.
+PATENT_SUPPLEMENT_MIN_PATENTS = 1_500   # unique grants in PATENT_COUNT_YEARS
+PATENT_SUPPLEMENT_COMPANIES = DATA / "companies_patent_supplement.csv"
 STARTUP_WINDOW = 3                       # cohorts t-2..t define category activity in t
 STARTUP_VALID_YEARS = (1990, 2026)
 FINANCIAL_YEARS = list(range(2013, 2026))  # SEC XBRL frames available from 2013 in cache

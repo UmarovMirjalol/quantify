@@ -2751,6 +2751,9 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 40545,2023,35348000000.0,173300000000.0,1011000000.0,862000000.0,15204000000.0,20862000000.0,117900000000.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquireProductiveAssets,CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,LongTermDebt,EntityPublicFloat,frames
 40545,2024,38702000000.0,123140000000.0,1286000000.0,1032000000.0,13619000000.0,19273000000.0,170000000000.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquireProductiveAssets,CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,LongTermDebt,EntityPublicFloat,frames
 40545,2025,45855000000.0,130169000000.0,1580000000.0,1273000000.0,12392000000.0,20469000000.0,270200000000.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquireProductiveAssets,CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,LongTermDebt,EntityPublicFloat,frames
+40554,2013,40152000000.0,518534000000.0,,9978000000.0,,,0.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,,,EntityPublicFloat,frames
+40554,2014,39756000000.0,502570000000.0,,10410000000.0,,,0.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,,,EntityPublicFloat,frames
+40554,2015,,,,,,,0.0,,,,,,,,EntityPublicFloat,frames
 40570,2013,46504000.0,10218000.0,,191000.0,74000.0,,1699045.0,,SalesRevenueNet,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 40570,2014,39811000.0,9621000.0,,,431000.0,,2271464.0,,SalesRevenueNet,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 40570,2015,43387000.0,41334000.0,,,4610000.0,,23454022.0,,SalesRevenueNet,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
@@ -4289,6 +4292,7 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 67347,2023,2407800000.0,1651400000.0,42000000.0,87700000.0,149700000.0,,2350000000.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 67347,2024,2583500000.0,1829800000.0,34900000.0,84000000.0,83800000.0,,6120000000.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 67347,2025,3181100000.0,2482900000.0,29300000.0,143300000.0,98700000.0,,7390000000.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
+67472,2013,3620447000.0,,,262933000.0,,,,,SalesRevenueNet,,,PaymentsToAcquireProductiveAssets,,,,frames
 67625,2013,,697861574.0,,,8452628.0,,442453074.0,,,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 67625,2014,,800466749.0,,,15300618.0,,425236609.0,,,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 67625,2015,,972369877.0,,,12926924.0,,621571000.0,,,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
@@ -8483,6 +8487,7 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 351397,2013,0.0,0.0,3500000.0,,0.0,,0.0,,Revenues,Assets,ResearchAndDevelopmentExpense,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 351397,2014,0.0,0.0,,,0.0,,0.0,,Revenues,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 351397,2015,0.0,0.0,,,0.0,,0.0,,Revenues,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
+351483,2013,,,,,,0.0,,,,,,,,LongTermDebt,,frames
 351569,2013,,3667649000.0,,5634000.0,,,387400000.0,,,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,,,EntityPublicFloat,frames
 351569,2014,,4037077000.0,,5709000.0,,,387400000.0,,,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,,,EntityPublicFloat,frames
 351569,2015,,5588940000.0,,12576000.0,390563000.0,,788700000.0,,,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
@@ -8668,6 +8673,8 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 353569,2019,534890000.0,910867000.0,52553000.0,27229000.0,52775000.0,,2164240608.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 353569,2020,1661668000.0,1871164000.0,84292000.0,64927000.0,489941000.0,,8173089184.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 353569,2021,1698551000.0,2430374000.0,95701000.0,292724000.0,802751000.0,,4581300641.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
+353944,2013,2341600000.0,4347500000.0,235000000.0,21900000.0,480600000.0,2150000000.0,4300000000.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
+353944,2014,2058100000.0,3808600000.0,224800000.0,23700000.0,201600000.0,1750000000.0,4300000000.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 354190,2013,3179600000.0,6860500000.0,,93600000.0,298100000.0,36500000.0,5276300000.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 354190,2014,4626500000.0,10010000000.0,,81500000.0,314400000.0,46100000.0,6838200000.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 354190,2015,5392400000.0,10913800000.0,,99000000.0,480400000.0,62800000.0,7507874000.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
@@ -9147,6 +9154,7 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 703351,2023,4415100000.0,2510700000.0,,198900000.0,22700000.0,,1964495399.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 703351,2024,5384200000.0,2560300000.0,,265300000.0,14800000.0,,6062491814.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 703351,2025,5807400000.0,2749200000.0,,231900000.0,15000000.0,,6521752786.0,,Revenues,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
+703360,2013,2370229000.0,2361705000.0,692368000.0,86575000.0,542768000.0,,3900000000.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquireProductiveAssets,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 703361,2013,484779000.0,831814000.0,140799000.0,17448000.0,104628000.0,,1059000000.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 703361,2014,572905000.0,877274000.0,127688000.0,17765000.0,127787000.0,,2036000000.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 703361,2015,697376000.0,1031661000.0,148507000.0,16286000.0,152992000.0,,2658000000.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
@@ -12385,6 +12393,8 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 768216,2021,,1490.0,,,0.0,,158178.0,,,Assets,,,CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,,EntityPublicFloat,frames
 768216,2022,,511.0,,,0.0,,128519.0,,,Assets,,,CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,,EntityPublicFloat,frames
 768216,2023,,2011.0,,,0.0,,921000.0,,,Assets,,,CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,,EntityPublicFloat,frames
+768251,2013,1732572000.0,5995648000.0,385185000.0,42558000.0,2869158000.0,1491466000.0,10513223806.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
+768251,2014,1932089000.0,5674226000.0,418170000.0,40237000.0,2426367000.0,1492759000.0,10617172242.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 768408,2013,28178000.0,29872000.0,469000.0,4117000.0,2510000.0,5505000.0,32034666.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquireProductiveAssets,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 768408,2014,33809000.0,31925000.0,517000.0,4179000.0,2541000.0,,20124083.0,,SalesRevenueNet,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquireProductiveAssets,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 768408,2015,31840000.0,34904000.0,633000.0,4303000.0,1995000.0,7529000.0,33244974.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquireProductiveAssets,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
@@ -16640,6 +16650,8 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 850460,2021,2592721000.0,1530536000.0,,118252000.0,438990000.0,0.0,1130147966.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 850460,2022,3017555000.0,2018732000.0,,148350000.0,730557000.0,0.0,1391693315.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 850460,2023,2567722000.0,1967912000.0,,164563000.0,560635000.0,0.0,2125052538.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
+850693,2013,6300400000.0,10574300000.0,1042300000.0,171900000.0,3046100000.0,,24964000000.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
+850693,2014,7237900000.0,12415700000.0,1191600000.0,243900000.0,4911400000.0,,50168000000.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 850971,2018,,,,,100.0,,,,,,,,CashAndCashEquivalentsAtCarryingValue,,,frames
 850971,2019,196423.0,67337.0,,,31380.0,,,,Revenues,Assets,,,CashAndCashEquivalentsAtCarryingValue,,,frames
 850971,2020,2017343.0,860529.0,,,832151.0,,24689052.0,,Revenues,Assets,,,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
@@ -48007,6 +48019,8 @@ company_id,year,revenue,assets,rd,capex,cash,debt,public_float,market_cap,revenu
 1385157,2023,16034000000.0,23071000000.0,593000000.0,732000000.0,1170000000.0,3585000000.0,41300000000.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebtNoncurrent,EntityPublicFloat,frames
 1385157,2024,15845000000.0,22441000000.0,621000000.0,680000000.0,1254000000.0,3285000000.0,44500000000.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebtNoncurrent,EntityPublicFloat,frames
 1385157,2025,17262000000.0,25552000000.0,699000000.0,936000000.0,1251000000.0,4856000000.0,42200000000.0,,RevenueFromContractWithCustomerExcludingAssessedTax,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebtNoncurrent,EntityPublicFloat,frames
+1385187,2013,10235000000.0,19619000000.0,508000000.0,482000000.0,1581000000.0,,31859000000.0,,SalesRevenueGoodsNet,Assets,ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
+1385187,2014,10659000000.0,20615000000.0,546000000.0,353000000.0,1818000000.0,,32604000000.0,,SalesRevenueGoodsNet,Assets,ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,,EntityPublicFloat,frames
 1385228,2013,10901000.0,88408000.0,24370000.0,2588000.0,51612000.0,4685000.0,0.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 1385228,2014,10426000.0,54068000.0,28874000.0,3358000.0,19348000.0,3274000.0,151947159.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebt,EntityPublicFloat,frames
 1385228,2015,15401000.0,50742000.0,37273000.0,5819000.0,24654000.0,9482000.0,97909968.0,,Revenues,Assets,ResearchAndDevelopmentExpense,PaymentsToAcquirePropertyPlantAndEquipment,CashAndCashEquivalentsAtCarryingValue,LongTermDebtNoncurrent,EntityPublicFloat,frames

@@ -99,6 +99,9 @@ def build_payload() -> dict:
         "n_startups": n_startups,
         "n_fin": int(len(last_fin)),
         "n_patent": int(latest["patent_score"].notna().sum()),
+        "n_patent_grants": int(
+            pd.read_csv(config.PATENT_COUNTS, usecols=["patent_count"])["patent_count"].sum()
+            if config.PATENT_COUNTS.exists() else 0),
         "n_listed": int((master["universe_source"] == "sec_ticker_list").sum()),
         "n_regressions": int(results["coef"].notna().sum()),
         "extra": (json.loads(config.EXTRA_TESTS_JSON.read_text(encoding="utf-8"))
@@ -126,7 +129,7 @@ TEMPLATE = r"""<!doctype html>
 <meta property="og:site_name" content="Technology Disruption Index">
 <meta property="og:url" content="__SITE__/">
 <meta property="og:title" content="Technology Disruption Index — which companies are most exposed to tech disruption?">
-<meta property="og:description" content="Tech-exposure scores for __NCOMP__ public companies, __Y0__–__Y1__, from 1.6M patents, 19,820 startups and SEC filings. Open data and research.">
+<meta property="og:description" content="Tech-exposure scores for __NCOMP__ public companies, __Y0__–__Y1__, from __NPATM__ patents, 19,820 startups and SEC filings. Open data and research.">
 <meta property="og:image" content="__SITE__/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -303,7 +306,7 @@ __CSS__
 <div class="g3">
 <div class="card"><div class="num">1</div><h3>Company universe</h3><p>__NCOMP__ SEC registrants: __NLISTED__ currently listed companies plus historical XBRL filers (reducing survivorship bias). Funds and SPAC shells are flagged.</p></div>
 <div class="card"><div class="num">2</div><h3>Startup ecosystem</h3><p>__NSTART__ accelerator startups tagged into 9 technology categories; industry exposure via documented SIC rules, plus exact legal-name matches to SEC registrants (min. 6 characters) as a firm-level boost — never invented relationships.</p></div>
-<div class="card"><div class="num">3</div><h3>Patents</h3><p>US patent grants (USPTO PatentsView / Ma, 2025) for __NPAT__ companies: volume, momentum, forward-citation quality, and CPC tech-focus (share of patents in AI, semis, biotech, etc.) — firm-level and time-varying.</p></div>
+<div class="card"><div class="num">3</div><h3>Patents</h3><p>__NPATM__ US patent grants (USPTO PatentsView / Ma, 2000–2024) linked to __NPAT__ companies: volume, momentum, forward-citation quality, and CPC tech-focus — firm-level and time-varying.</p></div>
 <div class="card"><div class="num">4</div><h3>Normalization</h3><p>Within-year percentiles for startup exposure, fixed log anchors for patents, all on 0–100 and rounded to one decimal.</p></div>
 <div class="card"><div class="num">5</div><h3>Index</h3><p>Weighted average of available components (default __WP__/__WS__). Each company-year reports components available and a coverage score.</p></div>
 <div class="card"><div class="num">6</div><h3>Fundamentals</h3><p>Revenue, assets, R&D, CAPEX, cash, debt and public float from SEC XBRL, used to test predictive relationships with year, industry and firm fixed effects.</p></div>
@@ -402,6 +405,9 @@ def main() -> None:
             .replace("__NLISTED__", f"{p['n_listed']:,}")
             .replace("__NSTART__", f"{p['n_startups']:,}")
             .replace("__NPAT__", f"{p['n_patent']:,}")
+            .replace("__NPATM__", (
+                f"{p['n_patent_grants'] / 1e6:.1f}M" if p.get("n_patent_grants", 0) >= 1_000_000
+                else f"{p.get('n_patent_grants', 0):,}"))
             .replace("__NREG__", str(p["n_regressions"]))
             .replace("__Y0__", str(min(p["years"]))).replace("__Y1__", str(max(p["years"])))
             .replace("__YMAX__", str(len(p["years"]) - 1))
