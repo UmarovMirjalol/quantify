@@ -105,22 +105,33 @@ def firm_startup_matches(master: pd.DataFrame, startups: pd.DataFrame) -> pd.Dat
     exact = s.merge(m[["company_id", "name_key"]], on="name_key")
     exact["match_method"] = "exact"
 
-    # token containment (stricter length >= 8): startup key equals a company-name token
+    # token containment (stricter length >= 8): startup key equals a company-name token,
+    # or the startup key appears as a whole-word substring of a unique company key.
     from collections import defaultdict
     token_to_cids = defaultdict(list)
     for cid, ck in zip(m["company_id"], m["name_key"]):
         for tok in set(ck.split()):
             if len(tok) >= 8:
                 token_to_cids[tok].append(cid)
+    company_keys = list(zip(m["company_id"].tolist(), m["name_key"].tolist()))
     used = set(exact["startup_id"])
     s2 = s[~s["startup_id"].isin(used) & (s["name_key"].str.len() >= 8)]
     contain_rows = []
     for rec in s2.itertuples(index=False):
         hits = token_to_cids.get(rec.name_key, [])
+        method = "token_containment"
+        if len(hits) != 1:
+            # whole-word substring of the company name key (unique firm only)
+            sk = rec.name_key
+            sub = [cid for cid, ck in company_keys
+                   if sk == ck or f" {sk} " in f" {ck} " or ck.startswith(sk + " ")
+                   or ck.endswith(" " + sk)]
+            hits = list(dict.fromkeys(sub))
+            method = "substring_containment"
         if len(hits) == 1:
             contain_rows.append({"startup_id": rec.startup_id, "name": rec.name, "year": rec.year,
                                  "name_key": rec.name_key, "company_id": hits[0],
-                                 "match_method": "token_containment"})
+                                 "match_method": method})
     contain = pd.DataFrame(contain_rows)
     hit = pd.concat([exact, contain], ignore_index=True) if not contain.empty else exact
     hit = hit.dropna(subset=["year"])

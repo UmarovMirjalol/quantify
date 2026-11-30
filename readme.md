@@ -12,7 +12,7 @@ signal predicts market valuation before it predicts traditional fundamentals.
 
 ## 1. What the index measures
 
-For each company *i* and year *t* (2015-2024):
+For each company *i* and year *t* (2013-2024):
 
 | Component | Question it answers | Level |
 |---|---|---|

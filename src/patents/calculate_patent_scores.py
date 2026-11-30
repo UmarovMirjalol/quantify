@@ -33,10 +33,23 @@ def window_mean(series: pd.Series, year: int, back_from: int, width: int):
     return values.mean() if values.notna().all() else np.nan
 
 
+def tech_breadth_table() -> pd.DataFrame:
+    """Distinct CPC technology categories per company-year (from PatentsView CPC map)."""
+    path = config.PATENTS_CPC_TECH
+    if not path.exists():
+        return pd.DataFrame(columns=["company_id", "year", "tech_breadth"])
+    cpc = pd.read_csv(path)
+    if cpc.empty or "technology" not in cpc.columns:
+        return pd.DataFrame(columns=["company_id", "year", "tech_breadth"])
+    return (cpc.groupby(["company_id", "year"])["technology"].nunique()
+            .rename("tech_breadth").reset_index())
+
+
 def compute_raw(counts: pd.DataFrame) -> pd.DataFrame:
     rows = []
     rw, hw = config.PATENT_RECENT_WINDOW, config.PATENT_HISTORICAL_WINDOW
     k = config.PATENT_MOMENTUM_PSEUDOCOUNT
+    breadth = tech_breadth_table().set_index(["company_id", "year"])["tech_breadth"]
     for cid, grp in counts.groupby("company_id"):
         s = grp.set_index("year")["patent_count"].astype(float)
         for year in config.INDEX_YEARS:
@@ -50,9 +63,10 @@ def compute_raw(counts: pd.DataFrame) -> pd.DataFrame:
             focus = grp.set_index("year")["tech_focus"] if "tech_focus" in grp.columns \
                 else pd.Series(dtype=float)
             tf = focus[year] if year in focus.index else np.nan
+            tb = breadth.get((cid, year), np.nan)
             rows.append({
                 "company_id": cid, "year": year, "patent_count": s[year],
-                "citation_count": cite, "tech_focus": tf,
+                "citation_count": cite, "tech_focus": tf, "tech_breadth": tb,
                 "log_patent_count": np.log1p(s[year]),
                 "log_citation_count": np.log1p(cite) if pd.notna(cite) else np.nan,
                 "recent_avg": recent, "historical_avg": hist,
@@ -72,12 +86,16 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
             1.0, raw["log_citation_count"] / np.log1p(config.PATENT_QUALITY_REFERENCE))
         # share of patents in mapped technology CPC classes, on 0–100
         raw["tech_focus_score"] = (100 * raw["tech_focus"]).clip(0, 100)
+        # breadth across technology categories (diagnostic; not in patent_score weights)
+        n_cats = max(len(config.TECHNOLOGY_CATEGORIES), 1)
+        raw["tech_breadth_score"] = (100 * raw["tech_breadth"] / n_cats).clip(0, 100)
     elif config.PATENT_NORMALIZATION == "percentile":
         raw["volume_score"] = raw.groupby("year")["log_patent_count"].transform(percentile_score)
         raw["log_momentum"] = np.log(raw["momentum"])
         raw["momentum_score"] = raw.groupby("year")["log_momentum"].transform(percentile_score)
         raw["quality_score"] = raw.groupby("year")["log_citation_count"].transform(percentile_score)
         raw["tech_focus_score"] = raw.groupby("year")["tech_focus"].transform(percentile_score)
+        raw["tech_breadth_score"] = raw.groupby("year")["tech_breadth"].transform(percentile_score)
     else:
         raise ValueError(config.PATENT_NORMALIZATION)
 
@@ -90,7 +108,7 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
     raw["patent_quality_available"] = raw["quality_score"].notna()
     raw["patent_tech_focus_available"] = raw["tech_focus_score"].notna()
     for col in ["volume_score", "momentum_score", "quality_score", "tech_focus_score",
-                "patent_score"]:
+                "tech_breadth_score", "patent_score"]:
         if col in raw.columns:
             raw[col] = raw[col].round(config.SCORE_DECIMALS)
     return raw
@@ -115,8 +133,9 @@ def main() -> None:
     snap = scores[scores["year"] == config.PATENT_SNAPSHOT_YEAR].rename(
         columns={"patent_count": f"volume_{config.PATENT_SNAPSHOT_YEAR}"})
     cols = ["company_id", "company_name", "ticker", f"volume_{config.PATENT_SNAPSHOT_YEAR}",
-            "citation_count", "tech_focus", "recent_avg", "historical_avg", "momentum",
-            "volume_score", "momentum_score", "quality_score", "tech_focus_score", "patent_score",
+            "citation_count", "tech_focus", "tech_breadth", "recent_avg", "historical_avg",
+            "momentum", "volume_score", "momentum_score", "quality_score", "tech_focus_score",
+            "tech_breadth_score", "patent_score",
             "patent_momentum_available", "patent_quality_available",
             "patent_tech_focus_available"]
     snap = snap.reindex(columns=cols).sort_values("patent_score", ascending=False)

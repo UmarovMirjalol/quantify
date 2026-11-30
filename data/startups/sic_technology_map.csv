@@ -178,8 +178,8 @@ sic,sic_description,n_companies,categories,rules
 3630,Household Appliances,10,,
 3634,Electric Housewares & Fans,6,,
 3640,Electric Lighting & Wiring Equipment,23,,
-3651,Household Audio & Video Equipment,16,,
-3652,Phonograph Records & Prerecorded Audio Tapes & Disks,2,,
+3651,Household Audio & Video Equipment,16,Cloud=0.5; Semiconductors=0.5,Household audio/video & phonograph records (consumer electronics)
+3652,Phonograph Records & Prerecorded Audio Tapes & Disks,2,Cloud=0.5; Semiconductors=0.5,Household audio/video & phonograph records (consumer electronics)
 3661,Telephone & Telegraph Apparatus,23,Cloud=0.5,Communications equipment
 3663,Radio & Tv Broadcasting & Communications Equipment,53,Cloud=0.5; Semiconductors=0.5,Communications equipment | Radio & TV communications equipment
 3669,"Communications Equipment, NEC",41,Cloud=0.5,Communications equipment
@@ -206,7 +206,7 @@ sic,sic_description,n_companies,categories,rules
 3760,Guided Missiles & Space Vehicles & Parts,16,Robotics=0.5,Guided missiles & space vehicles
 3790,Miscellaneous Transportation Equipment,10,,
 3812,"Search, Detection, Navigation, Guidance, Aeronautical Sys",18,Robotics=0.5,"Search, detection, navigation, guidance systems"
-3821,Laboratory Apparatus & Furniture,5,,
+3821,Laboratory Apparatus & Furniture,5,Biotech=0.5,Laboratory apparatus & furniture
 3822,Auto Controls For Regulating Residential & Comml Environments,3,,
 3823,"Industrial Instruments For Measurement, Display, and Control",25,Robotics=0.5,Industrial process-control instruments
 3824,Totalizing Fluid Meters & Counting Devices,2,,
@@ -273,13 +273,13 @@ sic,sic_description,n_companies,categories,rules
 5047,"Wholesale-Medical, Dental & Hospital Equipment & Supplies",7,,
 5050,Wholesale-Metals & Minerals (No Petroleum),3,,
 5051,Wholesale-Metals Service Centers & of fices,7,,
-5063,"Wholesale-Electrical Apparatus & Equipment, Wiring Supplies ",6,,
-5064,"Wholesale-Electrical Appliances, Tv & Radio Sets",2,,
-5065,"Wholesale-Electronic Parts & Equipment, NEC",16,,
+5063,"Wholesale-Electrical Apparatus & Equipment, Wiring Supplies ",6,Energy=0.5; Semiconductors=0.5,Electrical apparatus / electronic parts wholesale
+5064,"Wholesale-Electrical Appliances, Tv & Radio Sets",2,Energy=0.5; Semiconductors=0.5,Electrical apparatus / electronic parts wholesale
+5065,"Wholesale-Electronic Parts & Equipment, NEC",16,Energy=0.5; Semiconductors=0.5,Electrical apparatus / electronic parts wholesale
 5070,Wholesale-Hardware & Plumbing & Heating Equipment & Supplies,5,,
 5072,Wholesale-Hardware,7,,
 5080,"Wholesale-Machinery, Equipment & Supplies",9,,
-5084,Wholesale-Industrial Machinery & Equipment,9,,
+5084,Wholesale-Industrial Machinery & Equipment,9,Robotics=0.5,Industrial machinery & equipment wholesale
 5090,Wholesale-Misc Durable Goods,18,,
 5094,"Wholesale-Jewelry, Watches, Precious Stones & Metals",3,,
 5099,"Wholesale-Durable Goods, NEC",6,,
@@ -359,7 +359,7 @@ sic,sic_description,n_companies,categories,rules
 6552,Land Subdividers & Developers (No Cemeteries),13,,
 6770,Blank Checks,929,,
 6792,Oil Royalty Traders,13,,
-6794,Patent Owners & Lessors,31,,
+6794,Patent Owners & Lessors,31,Fintech=0.5,Patent owners & lessors (IP holding)
 6795,Mineral Royalty Traders,8,,
 6798,Real Estate Investment Trusts,425,Fintech=0.5,REITs (proptech-adjacent capital)
 6799,"Investors, NEC",22,,
@@ -416,7 +416,7 @@ sic,sic_description,n_companies,categories,rules
 8700,"Services-Engineering, Accounting, Research, Management",7,,
 8711,Services-Engineering Services,22,Robotics=0.5; Cloud=0.5,Engineering services
 8731,Services-Commercial Physical & Biological Research,35,Biotech=1.0,Commercial physical & biological research
-8734,Services-Testing Laboratories,4,,
+8734,Services-Testing Laboratories,4,Biotech=0.5,Testing laboratories
 8741,Services-Management Services,20,,
 8742,Services-Management Consulting Services,111,AI=0.5; Cloud=0.5,Management consulting services
 8744,Services-Facilities Support Management Services,5,,

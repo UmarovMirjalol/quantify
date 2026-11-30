@@ -73,6 +73,8 @@ company_id,startup_id,year,name_key,match_method
 1679788,3022,2012,COINBASE,token_containment
 1621888,3089,2022,COMPLETE,token_containment
 1693736,4643,2015,EQUIPMENTSHARE,token_containment
+1250897,4673,2026,ESSENTIAL INNOVATIONS,substring_containment
+1894942,5416,2022,FRESH FACTORY,substring_containment
 925660,5792,2022,FLEXPOINT,token_containment
 1320695,6309,2008,TREEHOUSE,token_containment
 1642375,6478,2018,GUARDION,token_containment
@@ -90,6 +92,7 @@ company_id,startup_id,year,name_key,match_method
 1609065,11505,2024,PATHFINDER,token_containment
 1880319,11526,2019,PERIMETER,token_containment
 1783879,11773,2017,ROBINHOOD,token_containment
+1702744,11888,2012,SIMPLY GOOD,substring_containment
 1905956,12135,2020,TREASURE,token_containment
 1808805,12374,2025,NAUTILUS,token_containment
 2060863,12595,2014,NIGHTINGALE,token_containment

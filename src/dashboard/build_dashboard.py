@@ -105,6 +105,8 @@ def build_payload() -> dict:
                   if config.EXTRA_TESTS_JSON.exists() else None),
         "deeper": (json.loads(config.DEEPER_TESTS_JSON.read_text(encoding="utf-8"))
                    if config.DEEPER_TESTS_JSON.exists() else None),
+        "deepest": (json.loads(config.DEEPEST_TESTS_JSON.read_text(encoding="utf-8"))
+                    if config.DEEPEST_TESTS_JSON.exists() else None),
     }
 
 
@@ -242,6 +244,23 @@ __CSS__
 <div id="het"></div></div>
 </div>
 <div class="note" style="margin-top:20px" id="expandnote"></div>
+<div class="g2 lab" style="margin-top:20px">
+<div class="card"><h3 style="margin:0 0 4px">Dose–response by decile</h3>
+<p class="muted small" style="margin:0 0 10px">Next-year Tobin’s Q for each within-year TDI decile versus the bottom decile (industry×year FE, size control). A monotone pattern is a stronger description than a single slope.</p>
+<div id="dose"></div><p class="small" id="dosecap"></p></div>
+<div class="card"><h3 style="margin:0 0 4px">Horse race of components</h3>
+<p class="muted small" style="margin:0 0 10px">Patent quality, CPC tech-focus, CPC breadth, and startup exposure entered together. Which signal survives when they compete?</p>
+<div id="horse"></div></div>
+</div>
+<div class="g2 lab" style="margin-top:20px">
+<div class="card"><h3 style="margin:0 0 4px">Long difference &amp; jumps</h3>
+<p class="muted small" style="margin:0 0 10px">Three-year changes in the index vs three-year changes in Tobin’s Q, and the year a firm first enters the top TDI quintile.</p>
+<div id="longjump"></div></div>
+<div class="card"><h3 style="margin:0 0 4px">Matched peers</h3>
+<p class="muted small" style="margin:0 0 10px">Within each industry-year, pair a top-tercile firm with its nearest bottom-tercile neighbor on ln(assets). Gap in next-year Q — same size, same industry, different TDI.</p>
+<div id="match"></div><p class="small" id="matchcap"></p></div>
+</div>
+<div class="note" style="margin-top:20px" id="persistnote"></div>
 <div class="note" style="margin-top:12px"><b>What this does not show.</b> The shuffle test rules out chance and industry-year composition; it does not rule out unobserved firm traits. When firm fixed effects are added, the association disappears (p = __FIRMP__), so the index identifies firms the market already values more, not firms whose value rises as their score rises.</div>
 </section>
 
@@ -398,6 +417,8 @@ def main() -> None:
         shutil.copy(config.EXTRA_TESTS_JSON, OUT_DIR / "data" / "extra_tests.json")
     if config.DEEPER_TESTS_JSON.exists():
         shutil.copy(config.DEEPER_TESTS_JSON, OUT_DIR / "data" / "deeper_tests.json")
+    if config.DEEPEST_TESTS_JSON.exists():
+        shutil.copy(config.DEEPEST_TESTS_JSON, OUT_DIR / "data" / "deepest_tests.json")
     if config.REPLICATION_PANEL.exists():
         shutil.copy(config.REPLICATION_PANEL, OUT_DIR / "data" / "panel.json")
     (OUT_DIR / "data" / "site.json").write_text(data, encoding="utf-8")

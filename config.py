@@ -270,6 +270,20 @@ SIC_TECHNOLOGY_RULES = [
     (8742, 8742, {"AI": 0.5, "Cloud": 0.5}, "Management consulting services"),
     (6200, 6299, {"Fintech": 0.5}, "Security & commodity brokers"),
     (6300, 6411, {"Fintech": 0.5}, "Insurance carriers & agents"),
+    # Expanded adjacent industries (documented SIC descriptions only; weight 0.5).
+    (5044, 5044, {"Cloud": 0.5}, "Office equipment wholesale"),
+    (5063, 5065, {"Energy": 0.5, "Semiconductors": 0.5},
+     "Electrical apparatus / electronic parts wholesale"),
+    (5084, 5084, {"Robotics": 0.5}, "Industrial machinery & equipment wholesale"),
+    (8734, 8734, {"Biotech": 0.5}, "Testing laboratories"),
+    (3821, 3821, {"Biotech": 0.5}, "Laboratory apparatus & furniture"),
+    (3651, 3652, {"Cloud": 0.5, "Semiconductors": 0.5},
+     "Household audio/video & phonograph records (consumer electronics)"),
+    (4811, 4811, {"Cloud": 0.5}, "Radiotelephone communications"),
+    (7379, 7379, {"AI": 0.5, "Cloud": 0.5, "Cybersecurity": 0.5},
+     "Computer related services NEC"),
+    (8748, 8748, {"AI": 0.5, "Cloud": 0.5}, "Business consulting services NEC"),
+    (6794, 6794, {"Fintech": 0.5}, "Patent owners & lessors (IP holding)"),
 ]
 
 # SIC codes that carry no usable industry information. Companies with these codes are
@@ -363,6 +377,13 @@ EXTRA_TESTS_MD = RESULTS / "extra_tests.md"
 REPLICATION_PANEL = DATA / "research" / "replication_panel.json"
 DEEPER_TESTS_JSON = RESULTS / "deeper_tests.json"
 DEEPER_TESTS_MD = RESULTS / "deeper_tests.md"
+DEEPEST_TESTS_JSON = RESULTS / "deepest_tests.json"
+DEEPEST_TESTS_MD = RESULTS / "deepest_tests.md"
 # Approximate Tobin's Q uses EntityPublicFloat as market equity (SEC publishes no prices).
 # Q = (public_float + debt - cash) / assets. Extreme ratios are winsorized in regressions.
 TOBIN_Q_FLOOR = 0.01                     # treat non-positive Q as missing before logs
+# Long-difference horizon (years) for deepest diagnostics.
+LONG_DIFF_YEARS = 3
+# Matched-peer diagnostic: nearest neighbor on ln(assets) within SIC2×year.
+MATCH_CALIPER_LN_ASSETS = 0.50           # max |Δ ln assets| for a valid match
+JUMP_QUINTILE = 5                        # "enter top quintile" event definition

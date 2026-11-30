@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2026-10-12 18:36. Summary: {'PASS': 40, 'WARN': 8}
+Generated 2026-11-30 19:19. Summary: {'PASS': 40, 'WARN': 8}
 
 | Dataset | Check | Status | Flagged | Total | Detail |
 |---|---|---|---|---|---|
@@ -17,19 +17,19 @@ Generated 2026-10-12 18:36. Summary: {'PASS': 40, 'WARN': 8}
 | patent_counts | negative patent counts | PASS | 0 | 60300 |  |
 | patent_counts | impossible years | PASS | 0 | 60300 |  |
 | patent_counts | companies without patent data (treated as missing) | WARN | 9731 | 13702 | BigQuery extraction not yet run for the full universe |
-| technology_index | duplicate company-year rows | PASS | 0 | 137020 |  |
-| technology_index | years outside INDEX_YEARS | PASS | 0 | 137020 |  |
-| technology_index | patent_score outside [0,100] | PASS | 0 | 137020 |  |
-| technology_index | startup_score outside [0,100] | PASS | 0 | 137020 |  |
-| technology_index | technology_disruption_index outside [0,100] | PASS | 0 | 137020 |  |
-| technology_index | infinite values in patent_score | PASS | 0 | 137020 |  |
-| technology_index | infinite values in startup_score | PASS | 0 | 137020 |  |
-| technology_index | infinite values in technology_disruption_index | PASS | 0 | 137020 |  |
-| technology_index | NaN propagation: component present but index NaN | PASS | 0 | 137020 |  |
-| technology_index | index present without any component | PASS | 0 | 137020 |  |
-| technology_index | components_available inconsistent | PASS | 0 | 137020 |  |
+| technology_index | duplicate company-year rows | PASS | 0 | 164424 |  |
+| technology_index | years outside INDEX_YEARS | PASS | 0 | 164424 |  |
+| technology_index | patent_score outside [0,100] | PASS | 0 | 164424 |  |
+| technology_index | startup_score outside [0,100] | PASS | 0 | 164424 |  |
+| technology_index | technology_disruption_index outside [0,100] | PASS | 0 | 164424 |  |
+| technology_index | infinite values in patent_score | PASS | 0 | 164424 |  |
+| technology_index | infinite values in startup_score | PASS | 0 | 164424 |  |
+| technology_index | infinite values in technology_disruption_index | PASS | 0 | 164424 |  |
+| technology_index | NaN propagation: component present but index NaN | PASS | 0 | 164424 |  |
+| technology_index | index present without any component | PASS | 0 | 164424 |  |
+| technology_index | components_available inconsistent | PASS | 0 | 164424 |  |
 | technology_index | universe companies missing from index | PASS | 0 | 13702 |  |
-| technology_index | company-years without any component | WARN | 11691 | 137020 | kept in file with NaN index |
+| technology_index | company-years without any component | WARN | 13985 | 164424 | kept in file with NaN index |
 | financials | duplicate company-year rows | PASS | 0 | 96890 |  |
 | financials | impossible years | PASS | 0 | 96890 |  |
 | financials | infinite values in revenue | PASS | 0 | 96890 |  |
@@ -47,8 +47,8 @@ Generated 2026-10-12 18:36. Summary: {'PASS': 40, 'WARN': 8}
 | financials | negative public_float | PASS | 0 | 96890 |  |
 | financials | zero assets (division by zero risk in ratios) | WARN | 751 | 96890 | ratios use assets > 0 only |
 | financials | market_cap unavailable | WARN | 96890 | 96890 | no reliable SEC price source; public_float used instead |
-| final_panel | duplicate company-year rows | PASS | 0 | 164424 |  |
+| final_panel | duplicate company-year rows | PASS | 0 | 178126 |  |
 | final_panel | universe companies missing from panel | PASS | 0 | 13702 |  |
-| final_panel | infinite values in technology_disruption_index | PASS | 0 | 164424 |  |
-| final_panel | infinite values in revenue | PASS | 0 | 164424 |  |
-| final_panel | infinite values in assets | PASS | 0 | 164424 |  |
+| final_panel | infinite values in technology_disruption_index | PASS | 0 | 178126 |  |
+| final_panel | infinite values in revenue | PASS | 0 | 178126 |  |
+| final_panel | infinite values in assets | PASS | 0 | 178126 |  |

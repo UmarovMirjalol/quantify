@@ -711,6 +711,78 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     }
   })();
 
+  (function deepest() {
+    const Dd = D.deepest;
+    if (!Dd) return;
+    const W = 640;
+    const toPct = c => (Math.exp(c) - 1) * 100;
+    if ($("dose") && Dd.dose_response && Dd.dose_response.vs_bottom) {
+      const rows = Dd.dose_response.vs_bottom.filter(r => r.coef != null);
+      if (rows.length) {
+        const vals = rows.flatMap(r => [r.ci_low, r.ci_high]).concat([0]);
+        const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.12 || 0.02;
+        const RH = 26, LW = 70, HH = rows.length * RH + 40;
+        const x = v => LW + (v - (lo - pad)) / (hi - lo + 2 * pad) * (W - LW - 20);
+        $("dose").innerHTML = `<svg viewBox="0 0 ${W} ${HH}" width="100%">
+          <line x1="${x(0)}" x2="${x(0)}" y1="6" y2="${HH - 28}" stroke="#1e293b"/>` + rows.map((r, i) => {
+          const y = 16 + i * RH, ok = r.ci_low > 0 || r.ci_high < 0, col = ok ? "#047857" : "#94a3b8";
+          return `<text text-anchor="end" x="${LW - 8}" y="${y + 4}">D${r.decile}</text>
+            <line x1="${x(r.ci_low)}" x2="${x(r.ci_high)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="${x(r.coef)}" cy="${y}" r="4.5" fill="${col}"><title>${toPct(r.coef) >= 0 ? "+" : ""}${toPct(r.coef).toFixed(1)}%</title></circle>`;
+        }).join("") + `</svg>`;
+        const top = rows[rows.length - 1];
+        if ($("dosecap") && top && top.coef != null)
+          $("dosecap").innerHTML = `Top vs bottom decile: <b>${toPct(top.coef) >= 0 ? "+" : ""}${toPct(top.coef).toFixed(1)}%</b> in next-year Tobin’s Q.`;
+      }
+    }
+    if ($("horse") && Dd.horse_race) {
+      const spec = Dd.horse_race.find(s => s.spec === "quality_focus_breadth_startup") || Dd.horse_race.find(s => s.coefs);
+      if (spec && spec.coefs) {
+        const labels = { quality_score: "Patent quality", tech_focus_score: "CPC tech-focus",
+          tech_breadth_score: "CPC breadth", startup_score: "Startup exposure",
+          patent_score: "Patents", technology_disruption_index: "TDI", rd_assets: "R&D / assets" };
+        $("horse").innerHTML = "<table><tr><th>Signal</th><th class=\"r\">Coef</th><th class=\"r\">%</th><th class=\"r\">N</th></tr>" +
+          spec.coefs.map(c => {
+            const pctV = c.pct != null ? c.pct : (c.coef != null ? toPct(c.coef) : null);
+            const sig = c.ci_low > 0 || c.ci_high < 0;
+            return `<tr><td>${labels[c.regressor] || c.regressor}</td>
+              <td class="r ${sig ? "sig" : ""}">${c.coef.toFixed(3)}</td>
+              <td class="r">${pctV == null ? "–" : ((pctV >= 0 ? "+" : "") + pctV.toFixed(1) + "%")}</td>
+              <td class="r muted small">${spec.n_obs.toLocaleString()}</td></tr>`;
+          }).join("") + "</table>";
+      }
+    }
+    if ($("longjump")) {
+      const ld = (Dd.long_difference || []).filter(r => r.coef != null);
+      const j = Dd.jump || {};
+      let html = "";
+      if (ld.length) {
+        html += "<table><tr><th>Long Δ (3y)</th><th class=\"r\">Coef</th><th class=\"r\">%</th><th class=\"r\">N</th></tr>" +
+          ld.map(r => `<tr><td>${esc(r.spec.replace("long_diff_3y_", "").replace("_", " + "))}</td>
+            <td class="r ${r.ci_low > 0 || r.ci_high < 0 ? "sig" : ""}">${r.coef.toFixed(3)}</td>
+            <td class="r">${(r.pct >= 0 ? "+" : "") + r.pct.toFixed(1)}%</td>
+            <td class="r muted small">${r.n_obs.toLocaleString()}</td></tr>`).join("") + "</table>";
+      }
+      if (j.coef != null) {
+        html += `<p class="small" style="margin-top:10px">First entry into top TDI quintile → next-year Δln Q: <b>${j.pct >= 0 ? "+" : ""}${j.pct.toFixed(1)}%</b> (${j.n_events.toLocaleString()} events).</p>`;
+      }
+      $("longjump").innerHTML = html || "<p class=\"muted small\">Not available.</p>";
+    }
+    if ($("match") && Dd.matched && Dd.matched.mean_gap_ln_q != null) {
+      const m = Dd.matched;
+      const pctV = m.pct;
+      $("match").innerHTML = `<div class="rbig" style="margin:0"><span>${pctV >= 0 ? "+" : ""}${pctV.toFixed(1)}%</span><small>matched Q gap (top vs bottom tercile)</small></div>`;
+      if ($("matchcap"))
+        $("matchcap").innerHTML = `${m.n_pairs.toLocaleString()} pairs inside industry×year, caliper |Δln assets| ≤ ${m.caliper}. 95% CI [${(m.ci_low).toFixed(3)}, ${(m.ci_high).toFixed(3)}].`;
+    }
+    if ($("persistnote") && Dd.persistence && Dd.variance) {
+      const p = Dd.persistence, v = Dd.variance;
+      if (p.ar1_coef != null && v.share_between != null) {
+        $("persistnote").innerHTML = `<b>Persistence.</b> Firm-FE AR(1) of the index: <b>${p.ar1_coef.toFixed(2)}</b>. Between-firm share of TDI variance: <b>${(100 * v.share_between).toFixed(0)}%</b> (within: ${(100 * v.share_within).toFixed(0)}%) — most of the signal is who the firm is, not year-to-year moves.`;
+      }
+    }
+  })();
+
   (function lab() {
     const E = D.extra;
     if (!E || !$("placebo")) { if ($("lab")) $("lab").hidden = true; return; }
@@ -1083,7 +1155,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     setYear(Y.length - 1, false);
     document.querySelector(".finding").scrollIntoView({ behavior: "smooth", block: "center" });
     document.querySelector(".finding").classList.add("pulse");
-    show("1 / 6  The result: +4.4% next-year Tobin’s Q vs industry peers (+6.2% public float; +5.0% market-to-book). Same firm over time: ~0%.");
+    show("1 / 6  The result: +4.2% next-year Tobin’s Q vs industry peers (+5.8% public float; +4.7% market-to-book). Same firm over time: ~0%.");
     await sleep(3800); if (!touring) return;
     document.querySelector(".finding").classList.remove("pulse");
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;

@@ -41,6 +41,7 @@ STEPS = [
     ("research", "src.research.run_regressions", "10. research analysis", False, False, []),
     ("research_extra", "src.research.extra_tests", "10b. placebo, binned scatter, by-year, leave-one-industry-out", True, False, []),
     ("research_deeper", "src.research.deeper_tests", "10c. quintiles, heterogeneity, sample expansion", True, False, []),
+    ("research_deepest", "src.research.deepest_tests", "10d. dose-response, horse race, long-diff, matched peers", True, False, []),
     ("dashboard", "src.dashboard.build_dashboard", "11. interactive dashboard (docs/index.html)", True, False, []),
     ("paper", "src.research.write_paper", "12. research paper draft (paper/)", True, False, []),
 ]

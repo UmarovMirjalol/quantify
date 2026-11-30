@@ -47,6 +47,7 @@ def main() -> None:
     patent = pd.read_csv(config.PATENT_SCORES_BY_YEAR,
                          usecols=lambda c: c in {"company_id", "year", "citation_count",
                                                  "quality_score", "tech_focus_score",
+                                                 "tech_breadth_score", "tech_breadth",
                                                  "volume_score", "momentum_score"})
 
     grid = master[["company_id", "company_name", "ticker", "sic", "sic2", "industry", "country",
@@ -75,6 +76,7 @@ def main() -> None:
     cols = ["company_id", "company_name", "ticker", "year", "technology_disruption_index",
             "patent_score", "startup_score", "startup_score_within_sic2", "firm_match_boost",
             "quality_score", "citation_count", "tech_focus_score",
+            "tech_breadth_score", "tech_breadth", "volume_score", "momentum_score",
             "revenue", "assets", "rd", "capex", "cash", "debt",
             "market_cap", "public_float", "tobins_q", "market_to_book", "float_to_assets",
             "components_available", "coverage_score",
