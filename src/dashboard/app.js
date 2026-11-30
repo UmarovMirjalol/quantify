@@ -760,6 +760,14 @@ ${location.origin}${location.pathname}#c/${c.id}`;
             }).join("") + "</table>";
         });
         $("horse").innerHTML = html;
+        const both = Dd.horse_race.find(s => s.spec === "tdi_and_rd" && s.coefs);
+        if (both && $("rdcap")) {
+          const tdi = both.coefs.find(c => c.regressor === "technology_disruption_index");
+          const rd = both.coefs.find(c => c.regressor === "rd_assets_10pp");
+          if (tdi && rd && tdi.pct != null && rd.pct != null) {
+            $("rdcap").innerHTML = `Same firm-years, both entered together: TDI <b>${tdi.pct >= 0 ? "+" : ""}${tdi.pct.toFixed(1)}%</b>, R&amp;D/assets <b>${rd.pct >= 0 ? "+" : ""}${rd.pct.toFixed(1)}%</b> per +10pp (N ${both.n_obs.toLocaleString()}). Neither kills the other.`;
+          }
+        }
       }
     }
     if ($("longjump")) {

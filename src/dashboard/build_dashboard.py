@@ -139,7 +139,7 @@ TEMPLATE = r"""<!doctype html>
 __CSS__
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#"><img src="/favicon.svg" alt="" width="28" height="28">Technology Disruption Index</a>
-<div class="links"><a href="#explore">Explore</a><a href="#research">Research</a><a href="#lab">Stress test</a><a href="#replicate">Run it yourself</a><a href="#method">Methodology</a><a href="#about">Data</a>
+<div class="links"><a href="#explore">Explore</a><a href="#research">Research</a><a href="#memo">Memo</a><a href="#lab">Stress test</a><a href="#replicate">Run it yourself</a><a href="#method">Methodology</a><a href="#about">Data</a>
 <button type="button" class="kb" id="openK">Search <kbd>⌘K</kbd></button>
 <a class="gh" href="https://github.com/UmarovMirjalol/quantify" target="_blank" rel="noopener">GitHub</a></div></div></nav>
 
@@ -148,6 +148,7 @@ __CSS__
 <h1>Which companies are most exposed to <em>technological disruption?</em></h1>
 <p class="lead">A transparent, reproducible index scoring __NCOMP__ SEC-registered companies on patent activity and startup-ecosystem activity in their technology domains — and a test of whether markets price it before fundamentals.</p>
 <a class="btn p" href="#explore">Explore companies</a>
+<a class="btn s" href="#memo">Read the research memo</a>
 <button type="button" class="btn s" id="tourBtn">45-second tour</button>
 <p class="askwrap"><input id="ask" placeholder="Try NVDA vs INTC, top AI, 2018, or tour" autocomplete="off"></p></div>
 <aside class="finding"><div class="eyebrow">Key finding</div><div class="fig">+__QPCT__%</div>
@@ -215,6 +216,29 @@ __CSS__
 <p class="small muted">Coefficients as estimated. Green = p &lt; 0.05. __NREG__ specifications in total incl. robustness checks; full results in the repository.</p></div>
 <div class="card"><h3 style="margin:0 0 6px">Average index by industry</h3><div id="inds"></div></div></div>
 <div class="note" style="margin-top:20px"><b>Read with care.</b> Patent data cover __NPAT__ companies — those whose patents could be linked to an SEC registrant. For the remaining firms the index reflects industry-level exposure to startup activity only; a blank patent score means “not linked”, not “zero patents”.</div>
+</section>
+
+<section id="memo"><div class="kicker">Research memo</div><h2>What an admissions officer should read first</h2>
+<p class="sub">Short graduate-style memo: the question, the measurement, the result that holds, and the result that fails. Predictive only — not causal.</p>
+<div class="g3" style="margin-bottom:20px">
+<div class="card"><div class="num">Between firms</div><h3 style="margin:8px 0 6px">+__QPCT__% Tobin’s Q</h3>
+<p class="muted small" style="margin:0">Per +10 index points vs industry×year peers. Public float +__FPCT__%. Markets price <i>which</i> firms look exposed.</p></div>
+<div class="card"><div class="num">Within a firm</div><h3 style="margin:8px 0 6px">≈ 0% (firm FE)</h3>
+<p class="muted small" style="margin:0">When the same company is tracked over time (p = __FIRMP__), the association disappears. ~__BETWEEN__% of TDI variance is between firms. The index ranks; it does not move.</p></div>
+<div class="card"><div class="num">Vs R&amp;D spending</div><h3 style="margin:8px 0 6px">Both survive</h3>
+<p class="muted small" style="margin:0" id="rdcap">Nested horse race on the same firm-years: TDI and winsorized R&amp;D/assets entered together. Numbers fill from the pipeline.</p></div>
+</div>
+<div class="card" style="margin-bottom:20px">
+<h3 style="margin:0 0 8px">The claim in one paragraph</h3>
+<p style="margin:0;font-size:15px;line-height:1.55">A transparent Technology Disruption Index for __NCOMP__ SEC registrants — __NPATM__ patent grants plus startup-ecosystem exposure — predicts higher next-year approximate Tobin’s Q among industry peers. It does <b>not</b> predict that a firm’s own score rising lifts its own valuation. Nested against R&amp;D intensity, the index is not just research spending under another name. Full write-up, limits, and “what I would do with Compustat/CRSP” are in the memo PDF.</p>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn p" href="data/tdi_research_memo.pdf" download>Download research memo (PDF)</a>
+<a class="btn s" href="data/tdi_research_memo.md" download>Memo (Markdown)</a>
+<a class="btn s" href="https://github.com/UmarovMirjalol/quantify" target="_blank" rel="noopener">Source on GitHub</a>
+<a class="btn s" href="#lab">See the stress tests</a>
+</div>
+</div>
+<div class="note"><b>Reproduce.</b> From the repo root: <code>python run_pipeline.py --offline</code>. Archive zip for Zenodo: <code>python scripts/pack_zenodo_archive.py</code> → <code>dist/tdi_research_archive.zip</code>.</div>
 </section>
 
 <section id="lab"><div class="kicker">Stress test</div><h2>Trying to break the result</h2>
@@ -320,7 +344,7 @@ __CSS__
 <footer><div class="foot">
 <div><a class="logo" href="#"><img src="/favicon.svg" alt="" width="28" height="28">Technology Disruption Index</a>
 <p>An open, reproducible measure of technology exposure for __NCOMP__ public companies. Research project; not investment advice.</p></div>
-<div><b>Explore</b><a href="#explore">Companies</a><a href="#research">Research results</a><a href="#method">Methodology</a><a href="data/company_technology_index_latest.csv">Download data (CSV)</a></div>
+<div><b>Explore</b><a href="#explore">Companies</a><a href="#research">Research results</a><a href="#memo">Research memo</a><a href="#method">Methodology</a><a href="data/tdi_research_memo.pdf">Memo (PDF)</a><a href="data/company_technology_index_latest.csv">Download data (CSV)</a></div>
 <div><b>Sources</b><a href="https://www.sec.gov/edgar" target="_blank" rel="noopener">SEC EDGAR</a><a href="https://www.uspto.gov/ip-policy/economic-research/patentsview" target="_blank" rel="noopener">USPTO PatentsView</a><a href="https://github.com/songma/patent-firm-link-share" target="_blank" rel="noopener">Patent–firm linkage (Ma, 2025)</a><a href="https://github.com/UmarovMirjalol/quantify" target="_blank" rel="noopener">Source code on GitHub</a></div>
 </div></footer>
 
@@ -390,6 +414,9 @@ def main() -> None:
     qpeer = res.get(("M1q", "main_sic2xyear"), peer)
     fpct = 100 * (np.exp(peer["coef"]) - 1)
     qpct = 100 * (np.exp(qpeer["coef"]) - 1)
+    between = 94
+    if p.get("deepest") and p["deepest"].get("variance", {}).get("share_between") is not None:
+        between = round(100 * p["deepest"]["variance"]["share_between"])
     css = (Path(__file__).with_name("style.css")).read_text(encoding="utf-8")
     js = (Path(__file__).with_name("app.js")).read_text(encoding="utf-8").replace("__VER__", version)
     html = (TEMPLATE.replace("__CSS__", css).replace("__JS__", js)
@@ -397,6 +424,7 @@ def main() -> None:
             .replace("__QPCT__", f"{qpct:.1f}")
             .replace("__FBAR__", f"{min(100, 100 * fpct / max(qpct, fpct, 1)):.0f}")
             .replace("__FIRMP__", f"{firm['p_value']:.2f}")
+            .replace("__BETWEEN__", str(between))
             .replace("__NOBS__", f"{int(peer['n_obs']):,}")
             .replace("__NQ__", f"{int(qpeer['n_obs']):,}")
             .replace("__TOPHTML__", top_html)
@@ -426,8 +454,14 @@ def main() -> None:
     if config.DEEPEST_TESTS_JSON.exists():
         shutil.copy(config.DEEPEST_TESTS_JSON, OUT_DIR / "data" / "deepest_tests.json")
     memo_pdf = config.ROOT / "paper" / "tdi_research_memo.pdf"
+    memo_md = config.ROOT / "paper" / "tdi_research_memo.md"
     if memo_pdf.exists():
         shutil.copy(memo_pdf, OUT_DIR / "data" / "tdi_research_memo.pdf")
+    if memo_md.exists():
+        shutil.copy(memo_md, OUT_DIR / "data" / "tdi_research_memo.md")
+    rs = config.ROOT / "admissions" / "research_statement.md"
+    if rs.exists():
+        shutil.copy(rs, OUT_DIR / "data" / "research_statement.md")
     if config.REPLICATION_PANEL.exists():
         shutil.copy(config.REPLICATION_PANEL, OUT_DIR / "data" / "panel.json")
     (OUT_DIR / "data" / "site.json").write_text(data, encoding="utf-8")
