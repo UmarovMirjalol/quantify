@@ -103,6 +103,8 @@ def build_payload() -> dict:
         "n_regressions": int(results["coef"].notna().sum()),
         "extra": (json.loads(config.EXTRA_TESTS_JSON.read_text(encoding="utf-8"))
                   if config.EXTRA_TESTS_JSON.exists() else None),
+        "deeper": (json.loads(config.DEEPER_TESTS_JSON.read_text(encoding="utf-8"))
+                   if config.DEEPER_TESTS_JSON.exists() else None),
     }
 
 
@@ -159,7 +161,7 @@ __CSS__
 <p class="sub">Index on a 0–100 scale. Drag the year or hit Play decade — the ranking is the real historical index, not a forecast. Cards are listed companies scored on both patents and startup activity.</p>
 <div class="yearbar card" id="yearbar">
 <div><b id="yval">__Y1__</b><span class="muted small">Index year · fully scored listed firms</span></div>
-<input id="yslider" type="range" min="0" max="9" value="9">
+<input id="yslider" type="range" min="0" max="__YMAX__" value="__YMAX__">
 <button type="button" class="btn s" id="yplay">Play decade</button>
 </div>
 <div class="chips" id="chips"></div>
@@ -231,7 +233,16 @@ __CSS__
 <div class="card" style="margin-top:20px"><h3 style="margin:0 0 4px">Specification curve: every model we ran</h3>
 <p class="muted small" style="margin:0 0 10px">All estimated specifications for each outcome, sorted by estimate, with 95% intervals: fixed-effect variants, alternative weights, longer horizons, single components, sub-samples. Green intervals exclude zero; amber is the headline model. Hover a point for the specification. The log-patent-count model is left out here because its regressor is not on the 0–100 scale; it is in the CSV.</p>
 <div class="chips" id="sctabs"></div><div id="scurve"></div><p class="small muted" id="sctip">&nbsp;</p></div>
-<div class="note" style="margin-top:20px"><b>What this does not show.</b> The shuffle test rules out chance and industry-year composition; it does not rule out unobserved firm traits. When firm fixed effects are added, the association disappears (p = __FIRMP__), so the index identifies firms the market already values more, not firms whose value rises as their score rises.</div>
+<div class="g2 lab" style="margin-top:20px">
+<div class="card"><h3 style="margin:0 0 4px">Quintiles of Tobin’s Q</h3>
+<p class="muted small" style="margin:0 0 10px">Within each year, firms sorted by the index into five groups. Mean next-year approximate Tobin’s Q by group — every quintile shown, not just the extremes.</p>
+<div id="quint"></div><p class="small" id="quintcap"></p></div>
+<div class="card"><h3 style="margin:0 0 4px">Where the association holds</h3>
+<p class="muted small" style="margin:0 0 10px">Same industry×year model on pre-specified slices: size, components, industry, early vs late years. Every slice is reported.</p>
+<div id="het"></div></div>
+</div>
+<div class="note" style="margin-top:20px" id="expandnote"></div>
+<div class="note" style="margin-top:12px"><b>What this does not show.</b> The shuffle test rules out chance and industry-year composition; it does not rule out unobserved firm traits. When firm fixed effects are added, the association disappears (p = __FIRMP__), so the index identifies firms the market already values more, not firms whose value rises as their score rises.</div>
 </section>
 
 <section id="replicate"><div class="kicker">Replicate it</div><h2>Run the regression yourself</h2>
@@ -273,7 +284,7 @@ __CSS__
 <div class="g3">
 <div class="card"><div class="num">1</div><h3>Company universe</h3><p>__NCOMP__ SEC registrants: __NLISTED__ currently listed companies plus historical XBRL filers (reducing survivorship bias). Funds and SPAC shells are flagged.</p></div>
 <div class="card"><div class="num">2</div><h3>Startup ecosystem</h3><p>__NSTART__ accelerator startups tagged into 9 technology categories; industry exposure via documented SIC rules, plus exact legal-name matches to SEC registrants (min. 6 characters) as a firm-level boost — never invented relationships.</p></div>
-<div class="card"><div class="num">3</div><h3>Patents</h3><p>US patent grants (USPTO PatentsView, linked to public firms by Ma, 2025, and to SEC CIKs) for __NPAT__ companies: log-scaled volume, 3-year momentum, and forward-citation quality — so neither bulk filers nor uncited patents dominate.</p></div>
+<div class="card"><div class="num">3</div><h3>Patents</h3><p>US patent grants (USPTO PatentsView / Ma, 2025) for __NPAT__ companies: volume, momentum, forward-citation quality, and CPC tech-focus (share of patents in AI, semis, biotech, etc.) — firm-level and time-varying.</p></div>
 <div class="card"><div class="num">4</div><h3>Normalization</h3><p>Within-year percentiles for startup exposure, fixed log anchors for patents, all on 0–100 and rounded to one decimal.</p></div>
 <div class="card"><div class="num">5</div><h3>Index</h3><p>Weighted average of available components (default __WP__/__WS__). Each company-year reports components available and a coverage score.</p></div>
 <div class="card"><div class="num">6</div><h3>Fundamentals</h3><p>Revenue, assets, R&D, CAPEX, cash, debt and public float from SEC XBRL, used to test predictive relationships with year, industry and firm fixed effects.</p></div>
@@ -374,6 +385,7 @@ def main() -> None:
             .replace("__NPAT__", f"{p['n_patent']:,}")
             .replace("__NREG__", str(p["n_regressions"]))
             .replace("__Y0__", str(min(p["years"]))).replace("__Y1__", str(max(p["years"])))
+            .replace("__YMAX__", str(len(p["years"]) - 1))
             .replace("__WP__", f"{int(p['weights']['patent_score'] * 100)}")
             .replace("__WS__", f"{int(p['weights']['startup_score'] * 100)}"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -384,6 +396,8 @@ def main() -> None:
     shutil.copy(config.REGRESSION_RESULTS, OUT_DIR / "data" / "regression_results.csv")
     if config.EXTRA_TESTS_JSON.exists():
         shutil.copy(config.EXTRA_TESTS_JSON, OUT_DIR / "data" / "extra_tests.json")
+    if config.DEEPER_TESTS_JSON.exists():
+        shutil.copy(config.DEEPER_TESTS_JSON, OUT_DIR / "data" / "deeper_tests.json")
     if config.REPLICATION_PANEL.exists():
         shutil.copy(config.REPLICATION_PANEL, OUT_DIR / "data" / "panel.json")
     (OUT_DIR / "data" / "site.json").write_text(data, encoding="utf-8")

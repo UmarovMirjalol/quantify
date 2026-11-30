@@ -47,9 +47,12 @@ def compute_raw(counts: pd.DataFrame) -> pd.DataFrame:
             cites = grp.set_index("year")["citation_count"] if "citation_count" in grp.columns \
                 else pd.Series(dtype=float)
             cite = cites[year] if year in cites.index else np.nan
+            focus = grp.set_index("year")["tech_focus"] if "tech_focus" in grp.columns \
+                else pd.Series(dtype=float)
+            tf = focus[year] if year in focus.index else np.nan
             rows.append({
                 "company_id": cid, "year": year, "patent_count": s[year],
-                "citation_count": cite,
+                "citation_count": cite, "tech_focus": tf,
                 "log_patent_count": np.log1p(s[year]),
                 "log_citation_count": np.log1p(cite) if pd.notna(cite) else np.nan,
                 "recent_avg": recent, "historical_avg": hist,
@@ -67,11 +70,14 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
         raw["momentum_score"] = 50 + 50 * np.clip(np.log2(raw["momentum"]) / cap, -1, 1)
         raw["quality_score"] = 100 * np.minimum(
             1.0, raw["log_citation_count"] / np.log1p(config.PATENT_QUALITY_REFERENCE))
+        # share of patents in mapped technology CPC classes, on 0–100
+        raw["tech_focus_score"] = (100 * raw["tech_focus"]).clip(0, 100)
     elif config.PATENT_NORMALIZATION == "percentile":
         raw["volume_score"] = raw.groupby("year")["log_patent_count"].transform(percentile_score)
         raw["log_momentum"] = np.log(raw["momentum"])
         raw["momentum_score"] = raw.groupby("year")["log_momentum"].transform(percentile_score)
         raw["quality_score"] = raw.groupby("year")["log_citation_count"].transform(percentile_score)
+        raw["tech_focus_score"] = raw.groupby("year")["tech_focus"].transform(percentile_score)
     else:
         raise ValueError(config.PATENT_NORMALIZATION)
 
@@ -82,7 +88,9 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
     raw.loc[weights.sum(axis=1) == 0, "patent_score"] = np.nan
     raw["patent_momentum_available"] = raw["momentum_score"].notna()
     raw["patent_quality_available"] = raw["quality_score"].notna()
-    for col in ["volume_score", "momentum_score", "quality_score", "patent_score"]:
+    raw["patent_tech_focus_available"] = raw["tech_focus_score"].notna()
+    for col in ["volume_score", "momentum_score", "quality_score", "tech_focus_score",
+                "patent_score"]:
         if col in raw.columns:
             raw[col] = raw[col].round(config.SCORE_DECIMALS)
     return raw
@@ -91,8 +99,9 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     counts = pd.read_csv(config.PATENT_COUNTS)
     counts = counts[counts["year"] <= config.LAST_COMPLETE_PATENT_YEAR]
-    if "citation_count" not in counts.columns:
-        counts["citation_count"] = np.nan
+    for col in ("citation_count", "tech_focus", "tech_patent_count"):
+        if col not in counts.columns:
+            counts[col] = np.nan
     names = pd.read_csv(config.COMPANIES_MASTER, usecols=["company_id", "company_name", "ticker"])
 
     if counts.empty:
@@ -106,9 +115,10 @@ def main() -> None:
     snap = scores[scores["year"] == config.PATENT_SNAPSHOT_YEAR].rename(
         columns={"patent_count": f"volume_{config.PATENT_SNAPSHOT_YEAR}"})
     cols = ["company_id", "company_name", "ticker", f"volume_{config.PATENT_SNAPSHOT_YEAR}",
-            "citation_count", "recent_avg", "historical_avg", "momentum", "volume_score",
-            "momentum_score", "quality_score", "patent_score", "patent_momentum_available",
-            "patent_quality_available"]
+            "citation_count", "tech_focus", "recent_avg", "historical_avg", "momentum",
+            "volume_score", "momentum_score", "quality_score", "tech_focus_score", "patent_score",
+            "patent_momentum_available", "patent_quality_available",
+            "patent_tech_focus_available"]
     snap = snap.reindex(columns=cols).sort_values("patent_score", ascending=False)
     write_csv(snap, config.PATENT_SCORES)
 

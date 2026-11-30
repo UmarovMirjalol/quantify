@@ -226,16 +226,21 @@ of specifications tried rather than the most favourable one.
 | Research panel rows (2014-2025) | 164,424 |
 | Validation | 40 PASS, 8 WARN (documented limitations), 0 FAIL |
 
-Research findings (t -> t+1, per 10 index points; see `results/research_report.md`):
+**Index window:** 2013–2024 (expanded from 2015–2024 using cached SEC frames).
 
-- **Tobin's Q approx (M1q), SIC2 x year FE:** +0.055 log points (~**+5.7%**), N = 44,485;
-  firm FE ~0 (p = 0.41).
-- **Public float (M1), SIC2 x year FE:** +0.083 log points (~**+8.6%**), N = 47,632;
-  firm FE ~0 (p = 0.89).
-- Patent **quality** (forward citations) alone predicts both outcomes more strongly than
-  raw counts; within-SIC2 startup rankings also associate positively.
-- With company FE, valuation associations vanish. The index ranks firms cross-sectionally;
-  within-firm score changes do not predict outcomes. Predictive associations, not causal.
+Research findings (t -> t+1, per 10 index points; see `results/research_report.md` and
+`results/deeper_tests.md`):
+
+- **Tobin's Q approx (M1q), SIC2 × year FE:** +0.043 (~**+4.4%**), N = 54,031
+  (+9,547 vs the old 2015–2024 window); firm FE ~0.
+- **Market-to-book (M1mb):** +0.049 (~**+5.0%**), N = 56,158.
+- **Public float (M1):** +0.060 (~**+6.2%**), N = 57,669.
+- Quintile sort: top−bottom TDI group differs by ~**+18.7%** in next-year Q.
+- Stronger where patents are measured (both components / has patents ~+8%); near-zero
+  for startup-only firms. Early and late years similar (~+4.5% / +4.4%).
+- ΔTDI → Δln Q: small positive with firm FE (p ≈ 0.03) — still not a causal claim.
+- Patent score: volume + momentum + citation quality + CPC tech-focus.
+- With company FE on levels, valuation associations vanish. Predictive, not causal.
 
 ## 13. How to run
 

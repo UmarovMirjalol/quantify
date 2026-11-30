@@ -23,6 +23,7 @@ Output: config.PATENTS_PATENTSVIEW_COUNTS
 import argparse
 import subprocess
 
+import numpy as np
 import pandas as pd
 
 import config
@@ -75,6 +76,15 @@ def map_to_cik(by_gvkey: pd.DataFrame, links: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([a, b[a.columns]], ignore_index=True).rename(columns={"cik": "company_id"})
 
 
+def cpc_category(cpc) -> str:
+    if not isinstance(cpc, str) or not cpc:
+        return ""
+    for prefix, cat in config.CPC_TECHNOLOGY_PREFIXES:
+        if cpc.startswith(prefix):
+            return cat
+    return ""
+
+
 def main(offline: bool = False) -> None:
     pat, xw = RAW / "patent_level.csv", RAW / "gvkey_ciks.rda"
     if not (download(PATENTS_URL, pat, offline) and download(CROSSWALK_URL, xw, offline)):
@@ -83,22 +93,29 @@ def main(offline: bool = False) -> None:
     links = gvkey_links(set(master["company_id"]))
 
     lo, hi = config.PATENT_COUNT_YEARS
-    parts = []
-    cols = ["grant_year", "gvkey", "num_cite_forward"]
+    parts, tech_parts = [], []
+    cols = ["grant_year", "gvkey", "num_cite_forward", "primary_cpc_class"]
     for chunk in pd.read_csv(pat, usecols=cols, chunksize=2_000_000):
         chunk = chunk.dropna(subset=["gvkey"])
         chunk = chunk[chunk["grant_year"].between(lo, hi + 1)]
         chunk["num_cite_forward"] = pd.to_numeric(chunk["num_cite_forward"],
                                                   errors="coerce").fillna(0)
+        chunk["tech_cat"] = chunk["primary_cpc_class"].map(cpc_category)
         g = chunk.groupby(["gvkey", "grant_year"], as_index=False).agg(
-            patent_count=("gvkey", "size"), citation_count=("num_cite_forward", "sum"))
+            patent_count=("gvkey", "size"), citation_count=("num_cite_forward", "sum"),
+            tech_patent_count=("tech_cat", lambda s: int((s != "").sum())))
         parts.append(g)
+        t = chunk[chunk["tech_cat"] != ""].groupby(
+            ["gvkey", "grant_year", "tech_cat"]).size().rename("n").reset_index()
+        if not t.empty:
+            tech_parts.append(t)
     by_gvkey = pd.concat(parts).groupby(["gvkey", "grant_year"], as_index=False).sum()
     by_gvkey["gvkey"] = pd.to_numeric(by_gvkey["gvkey"], errors="coerce")
     hit = map_to_cik(by_gvkey.dropna(subset=["gvkey"]).astype({"gvkey": int}), links)
     counts = (hit.groupby(["company_id", "grant_year"], as_index=False)
               .agg(patent_count=("patent_count", "sum"),
-                   citation_count=("citation_count", "sum"))
+                   citation_count=("citation_count", "sum"),
+                   tech_patent_count=("tech_patent_count", "sum"))
               .rename(columns={"grant_year": "year"}))
     # explicit zero years only where the company's link is valid (single-CIK gvkey: whole
     # window; multi-CIK gvkey: the link's filing date range)
@@ -111,12 +128,26 @@ def main(offline: bool = False) -> None:
     grid = pd.DataFrame(sorted(grid), columns=["company_id", "year"])
     counts = grid.merge(counts, on=["company_id", "year"], how="outer").fillna(0)
     counts = counts.astype({"company_id": int, "year": int, "patent_count": int,
-                            "citation_count": int})
-    log.info("Linked patents %d-%d: %d of %d gvkey-matched (%.1f%%) | cites %d -> %d companies",
+                            "citation_count": int, "tech_patent_count": int})
+    counts["tech_focus"] = np.where(counts["patent_count"] > 0,
+                                    counts["tech_patent_count"] / counts["patent_count"], np.nan)
+    log.info("Linked patents %d-%d: %d of %d gvkey-matched (%.1f%%) | cites %d | "
+             "tech-CPC share mean %.2f -> %d companies",
              lo, hi + 1, hit["patent_count"].sum(), by_gvkey["patent_count"].sum(),
              100 * hit["patent_count"].sum() / by_gvkey["patent_count"].sum(),
-             int(counts["citation_count"].sum()), counts["company_id"].nunique())
+             int(counts["citation_count"].sum()),
+             float(counts.loc[counts["patent_count"] > 0, "tech_focus"].mean()),
+             counts["company_id"].nunique())
     write_csv(counts, config.PATENTS_PATENTSVIEW_COUNTS)
+
+    if tech_parts:
+        tech = pd.concat(tech_parts)
+        tech["gvkey"] = pd.to_numeric(tech["gvkey"], errors="coerce")
+        tech = map_to_cik(tech.dropna(subset=["gvkey"]).astype({"gvkey": int}), links)
+        tech = (tech.groupby(["company_id", "grant_year", "tech_cat"], as_index=False)["n"].sum()
+                .rename(columns={"grant_year": "year", "tech_cat": "technology"}))
+        write_csv(tech, config.PATENTS_CPC_TECH)
+        log.info("CPC tech rows: %d company-year-category", len(tech))
 
 
 if __name__ == "__main__":

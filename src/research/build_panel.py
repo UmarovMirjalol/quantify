@@ -29,6 +29,14 @@ def approx_tobins_q(fin: pd.DataFrame) -> pd.Series:
     return q.where(ok)
 
 
+def market_to_book(fin: pd.DataFrame) -> pd.Series:
+    """Public-float / book equity, where book equity = assets − debt."""
+    book = fin["assets"] - fin["debt"].fillna(0)
+    mtb = fin["public_float"] / book
+    ok = (book > 0) & (fin["public_float"] > 0) & mtb.notna() & (mtb >= config.TOBIN_Q_FLOOR)
+    return mtb.where(ok)
+
+
 def main() -> None:
     master = pd.read_csv(config.COMPANIES_MASTER)
     index = pd.read_csv(config.TECH_INDEX, low_memory=False)
@@ -38,8 +46,8 @@ def main() -> None:
                                    "firm_match_boost"])
     patent = pd.read_csv(config.PATENT_SCORES_BY_YEAR,
                          usecols=lambda c: c in {"company_id", "year", "citation_count",
-                                                 "quality_score", "volume_score",
-                                                 "momentum_score"})
+                                                 "quality_score", "tech_focus_score",
+                                                 "volume_score", "momentum_score"})
 
     grid = master[["company_id", "company_name", "ticker", "sic", "sic2", "industry", "country",
                    "exchange", "is_non_operating"]].merge(
@@ -58,13 +66,17 @@ def main() -> None:
     fin = fin[["company_id", "year", "revenue", "assets", "rd", "capex", "cash", "debt",
                "public_float", "market_cap"]].copy()
     fin["tobins_q"] = approx_tobins_q(fin)
+    fin["market_to_book"] = market_to_book(fin)
+    fin["float_to_assets"] = np.where(
+        (fin["assets"] > 0) & (fin["public_float"] > 0),
+        fin["public_float"] / fin["assets"], np.nan)
     panel = panel.merge(fin, on=["company_id", "year"], how="left")
 
     cols = ["company_id", "company_name", "ticker", "year", "technology_disruption_index",
             "patent_score", "startup_score", "startup_score_within_sic2", "firm_match_boost",
-            "quality_score", "citation_count",
+            "quality_score", "citation_count", "tech_focus_score",
             "revenue", "assets", "rd", "capex", "cash", "debt",
-            "market_cap", "public_float", "tobins_q",
+            "market_cap", "public_float", "tobins_q", "market_to_book", "float_to_assets",
             "components_available", "coverage_score",
             "startup_coverage_flag", "patent_count", "sic", "sic2", "industry", "country",
             "exchange", "is_non_operating"]
@@ -78,9 +90,10 @@ def main() -> None:
     log.info("Panel rows: %d | companies: %d | years %d-%d", len(panel),
              panel["company_id"].nunique(), min(config.PANEL_YEARS), max(config.PANEL_YEARS))
     log.info("Rows with index: %d | with assets: %d | with index & assets: %d | "
-             "with public float: %d | with Tobin's Q approx: %d",
+             "with public float: %d | Tobin's Q: %d | market-to-book: %d",
              panel["technology_disruption_index"].notna().sum(), panel["assets"].notna().sum(),
-             both.sum(), panel["public_float"].notna().sum(), panel["tobins_q"].notna().sum())
+             both.sum(), panel["public_float"].notna().sum(), panel["tobins_q"].notna().sum(),
+             panel["market_to_book"].notna().sum())
 
 
 if __name__ == "__main__":

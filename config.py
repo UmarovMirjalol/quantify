@@ -85,7 +85,7 @@ BIGQUERY_PROJECT = os.environ.get("BIGQUERY_PROJECT")
 # ---------------------------------------------------------------------------
 # Years
 # ---------------------------------------------------------------------------
-INDEX_YEARS = list(range(2015, 2025))    # company-year index: 2015..2024
+INDEX_YEARS = list(range(2013, 2025))    # company-year index: 2013..2024 (expanded; SEC frames from 2013)
 LAST_COMPLETE_PATENT_YEAR = 2024         # 2025/2026 patent data are incomplete
 PATENT_RECENT_WINDOW = 3                 # recent = t-2..t
 PATENT_HISTORICAL_WINDOW = 3             # historical = t-5..t-3
@@ -93,8 +93,8 @@ PATENT_SNAPSHOT_YEAR = 2024              # recent 2022-2024 vs historical 2019-2
 PATENT_COUNT_YEARS = (2010, LAST_COMPLETE_PATENT_YEAR)
 STARTUP_WINDOW = 3                       # cohorts t-2..t define category activity in t
 STARTUP_VALID_YEARS = (1990, 2026)
-FINANCIAL_YEARS = list(range(2013, 2026))  # need t+3 leads for the 2015..2024 index
-PANEL_YEARS = list(range(2014, 2026))
+FINANCIAL_YEARS = list(range(2013, 2026))  # SEC XBRL frames available from 2013 in cache
+PANEL_YEARS = list(range(2013, 2026))
 
 # ---------------------------------------------------------------------------
 # Index construction
@@ -117,10 +117,27 @@ PATENT_NORMALIZATION = "fixed_log"
 PATENT_VOLUME_REFERENCE = 10_000         # ~ annual US grants of the very largest assignees
 PATENT_MOMENTUM_PSEUDOCOUNT = 1.0        # (recent + k) / (historical + k) avoids 0-division
 PATENT_MOMENTUM_LOG2_CAP = 1.0           # momentum 0.5x -> 0, 1x -> 50, 2x -> 100
-# volume + momentum + forward-citation quality (Ma 2025 PatentsView linkage)
-PATENT_SUBWEIGHTS = {"volume_score": 0.40, "momentum_score": 0.30, "quality_score": 0.30}
+# volume + momentum + forward-citation quality + CPC tech-focus (Ma 2025 PatentsView)
+PATENT_SUBWEIGHTS = {
+    "volume_score": 0.30, "momentum_score": 0.25, "quality_score": 0.25, "tech_focus_score": 0.20,
+}
 PATENT_QUALITY_REFERENCE = 50_000        # log1p(forward cites) scaled vs this reference stock
 PATENT_NO_MATCH_AS_ZERO = False          # unmatched firms are MISSING, not zero patents
+PATENTS_CPC_TECH = DATA / "patents" / "patents_cpc_tech_company_year.csv"
+# Primary CPC class (4-char) -> technology category. Firm-level, time-varying patent mix.
+# Prefix match on primary_cpc_class; first hit wins. Documented mapping, not estimated.
+CPC_TECHNOLOGY_PREFIXES = [
+    # longer / specific prefixes first
+    ("G06N10", "Quantum"), ("B82Y10", "Quantum"),
+    ("G06N", "AI"), ("G06V", "AI"), ("G06T", "AI"),
+    ("G06F", "Cloud"), ("G06Q", "Fintech"),
+    ("H04L", "Cybersecurity"), ("H04W", "Cloud"), ("H04N", "Cloud"), ("H04B", "Cloud"),
+    ("H01L", "Semiconductors"), ("H10", "Semiconductors"), ("G11C", "Semiconductors"),
+    ("H01M", "Energy"), ("H02J", "Energy"), ("H02S", "Energy"), ("F03D", "Energy"),
+    ("A61K", "Biotech"), ("A61P", "Biotech"), ("C07", "Biotech"), ("C12", "Biotech"),
+    ("A61B", "Biotech"), ("G01N", "Biotech"),
+    ("B25J", "Robotics"), ("B64C", "Robotics"), ("B64U", "Robotics"), ("G05B", "Robotics"),
+]
 
 # Legacy name-keyed patent file -> ticker crosswalk (identifier mapping only).
 LEGACY_PATENT_NAME_TO_TICKER = {
@@ -237,6 +254,20 @@ SIC_TECHNOLOGY_RULES = [
     (2860, 2869, {"Energy": 0.5}, "Industrial organic chemicals (incl. biofuels)"),
     (6020, 6099, {"Fintech": 0.5}, "Depository institutions"),
     (6100, 6199, {"Fintech": 0.5}, "Non-depository credit institutions"),
+    (6200, 6299, {"Fintech": 0.5}, "Security & commodity brokers (fintech-adjacent)"),
+    (6300, 6399, {"Fintech": 0.5, "AI": 0.5}, "Insurance carriers (InsurTech / analytics)"),
+    (6411, 6411, {"Fintech": 0.5}, "Insurance agents & brokers"),
+    (6798, 6798, {"Fintech": 0.5}, "REITs (proptech-adjacent capital)"),
+    (5045, 5045, {"Cloud": 0.5, "Semiconductors": 0.5}, "Computers & software wholesale"),
+    (5734, 5734, {"Cloud": 0.5}, "Computer & software stores"),
+    (5961, 5961, {"Cloud": 0.5, "AI": 0.5}, "Catalog / mail-order (e-commerce)"),
+    (4832, 4833, {"Cloud": 0.5}, "Radio & television broadcasting"),
+    (4841, 4841, {"Cloud": 0.5}, "Cable & other pay TV"),
+    (3663, 3663, {"Semiconductors": 0.5, "Cloud": 0.5}, "Radio & TV communications equipment"),
+    (3827, 3827, {"Semiconductors": 0.5}, "Optical instruments & lenses"),
+    (2810, 2821, {"Energy": 0.5, "Biotech": 0.5}, "Industrial inorganic / plastics (materials)"),
+    (8711, 8711, {"Robotics": 0.5, "Cloud": 0.5}, "Engineering services"),
+    (8742, 8742, {"AI": 0.5, "Cloud": 0.5}, "Management consulting services"),
     (6200, 6299, {"Fintech": 0.5}, "Security & commodity brokers"),
     (6300, 6411, {"Fintech": 0.5}, "Insurance carriers & agents"),
 ]
@@ -330,6 +361,8 @@ BINSCATTER_BINS = 20
 EXTRA_TESTS_JSON = RESULTS / "extra_tests.json"
 EXTRA_TESTS_MD = RESULTS / "extra_tests.md"
 REPLICATION_PANEL = DATA / "research" / "replication_panel.json"
+DEEPER_TESTS_JSON = RESULTS / "deeper_tests.json"
+DEEPER_TESTS_MD = RESULTS / "deeper_tests.md"
 # Approximate Tobin's Q uses EntityPublicFloat as market equity (SEC publishes no prices).
 # Q = (public_float + debt - cash) / assets. Extreme ratios are winsorized in regressions.
 TOBIN_Q_FLOOR = 0.01                     # treat non-positive Q as missing before logs

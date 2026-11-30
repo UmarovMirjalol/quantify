@@ -650,7 +650,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
      <td class="r muted small">${r[2].toLocaleString()}</td></tr>`).join("") + "</table>";
 
   (function results() {
-    const L = { M1: "Public float", M1q: "Tobin’s Q (approx)", M1b: "Valuation change", M2: "Revenue growth", M3: "R&D / assets", M4: "CAPEX / assets" };
+    const L = { M1: "Public float", M1q: "Tobin’s Q (approx)", M1mb: "Market-to-book", M1b: "Valuation change", M2: "Revenue growth", M3: "R&D / assets", M4: "CAPEX / assets" };
     const S = { main_year: "Year FE", main_year_sic2: "+ Industry FE", main_sic2xyear: "Industry×year FE", main_firm_year: "Firm FE" };
     const specs = Object.keys(S);
     let h = "<table><tr><th>Outcome (t+1)</th>" + specs.map(s => `<th class="r">${S[s]}</th>`).join("") + "</tr>";
@@ -674,6 +674,41 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       return `<div class="fb"><span>${lab}</span><span class="fbar"><i class="${cls}" style="width:${w}%"></i></span>
         <b class="${cls}">${pctV >= 0 ? "+" : ""}${pctV.toFixed(1)}%</b></div>`;
     }).join("") + '<p class="muted small">Approximate % difference in next-year Tobin’s Q per +10 index points (from exp(coef)−1). Public-float specs are in the table. Firm FE is the within-company test.</p>';
+  })();
+
+  (function deeper() {
+    const Dp = D.deeper;
+    if (!Dp || !$("quint")) return;
+    const bins = Dp.quintiles.bins;
+    const W = 640, H = 220, P = 36, L = 50;
+    const maxQ = Math.max(...bins.map(b => b.q_mean));
+    const bw = (W - L - 20) / bins.length;
+    $("quint").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">` + bins.map((b, i) => {
+      const h = b.q_mean / maxQ * (H - 60);
+      const x = L + i * bw;
+      return `<rect x="${x + 8}" y="${H - 40 - h}" width="${bw - 16}" height="${h}" rx="4" fill="#1e293b"/>
+        <text text-anchor="middle" x="${x + bw / 2}" y="${H - 40 - h - 8}">${b.q_mean.toFixed(2)}</text>
+        <text text-anchor="middle" x="${x + bw / 2}" y="${H - 18}">Q${b.quintile}</text>`;
+    }).join("") + `</svg>`;
+    $("quintcap").innerHTML = `High−low (top vs bottom quintile): <b>${Dp.quintiles.high_minus_low_q_pct >= 0 ? "+" : ""}${Dp.quintiles.high_minus_low_q_pct.toFixed(1)}%</b> in next-year Tobin’s Q (from ln means).`;
+    const rows = (Dp.heterogeneity || []).filter(r => r.coef != null);
+    if (rows.length && $("het")) {
+      const vals = rows.flatMap(r => [r.ci_low, r.ci_high]).concat([0]);
+      const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.1;
+      const RH = 28, LW = 260, HH = rows.length * RH + 36;
+      const x = v => LW + (v - (lo - pad)) / (hi - lo + 2 * pad) * (W - LW - 16);
+      $("het").innerHTML = `<svg viewBox="0 0 ${W} ${HH}" width="100%">
+        <line x1="${x(0)}" x2="${x(0)}" y1="6" y2="${HH - 28}" stroke="#1e293b"/>` + rows.map((r, i) => {
+        const y = 18 + i * RH, ok = r.ci_low > 0 || r.ci_high < 0, col = ok ? "#047857" : "#94a3b8";
+        return `<text text-anchor="end" x="${LW - 10}" y="${y + 4}">${esc(r.slice)}</text>
+          <line x1="${x(r.ci_low)}" x2="${x(r.ci_high)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="${x(r.coef)}" cy="${y}" r="5" fill="${col}"><title>${r.pct >= 0 ? "+" : ""}${r.pct.toFixed(1)}% · N ${r.n_obs.toLocaleString()}</title></circle>`;
+      }).join("") + `</svg>`;
+    }
+    if ($("expandnote") && Dp.expansion) {
+      const e = Dp.expansion;
+      $("expandnote").innerHTML = `<b>Sample expansion.</b> Index years ${e.index_years[0]}–${e.index_years[e.index_years.length - 1]}: <b>${e.n_obs_full.toLocaleString()}</b> firm-years with Tobin’s Q (${e.n_firms_full.toLocaleString()} firms). Adding 2013–2014 contributes <b>+${e.added_obs.toLocaleString()}</b> observations vs the previous 2015–2024 window.`;
+    }
   })();
 
   (function lab() {
@@ -763,7 +798,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     intervals("byyear", E.by_year, r => String(r.year), {});
     intervals("loo", E.leave_one_out, r => "− " + r.dropped.replace("Transportation, Communications & Utilities", "Transport & Utilities").replace(", Insurance & Real Estate", " & Real Estate").replace(", Forestry & Fishing", ""), { horizontal: true });
 
-    const ML = { M1: "Public float", M1q: "Tobin’s Q", M1b: "Valuation change", M2: "Revenue growth", M3: "R&D / assets", M4: "CAPEX / assets" };
+    const ML = { M1: "Public float", M1q: "Tobin’s Q", M1mb: "Market-to-book", M1b: "Valuation change", M2: "Revenue growth", M3: "R&D / assets", M4: "CAPEX / assets" };
     const SL = {
       main_year: "Year FE", main_year_sic2: "Year + industry FE", main_sic2xyear: "Industry×year FE (headline)",
       main_firm_year: "Firm + year FE (within-company)", unwinsorized: "Unwinsorized outcome",
@@ -776,7 +811,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     let cur = "M1";
     function curve() {
       const rows = E.spec_curve.filter(r => r.model === cur).sort((a, b) => a.coef - b.coef);
-      const isPct = cur === "M1" || cur === "M1q" || cur === "M1b";
+      const isPct = cur === "M1" || cur === "M1q" || cur === "M1mb" || cur === "M1b";
       const f = v => isPct ? toPct(v) : v;
       const lab = v => isPct ? sp(v) : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(4);
       const vals = rows.flatMap(r => [f(r.ci_low), f(r.ci_high)]).concat([0]);
@@ -1048,7 +1083,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     setYear(Y.length - 1, false);
     document.querySelector(".finding").scrollIntoView({ behavior: "smooth", block: "center" });
     document.querySelector(".finding").classList.add("pulse");
-    show("1 / 6  The result: +5.7% next-year Tobin’s Q vs industry peers (+8.6% public float). Same firm over time: ~0%.");
+    show("1 / 6  The result: +4.4% next-year Tobin’s Q vs industry peers (+6.2% public float; +5.0% market-to-book). Same firm over time: ~0%.");
     await sleep(3800); if (!touring) return;
     document.querySelector(".finding").classList.remove("pulse");
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;

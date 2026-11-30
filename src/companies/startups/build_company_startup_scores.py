@@ -87,7 +87,13 @@ def exposure_table(master: pd.DataFrame) -> pd.DataFrame:
 
 
 def firm_startup_matches(master: pd.DataFrame, startups: pd.DataFrame) -> pd.DataFrame:
-    """Exact normalized-name links startup -> unique company. Short keys skipped."""
+    """Documented name links startup -> unique company.
+
+    1. Exact normalized-name equality (key length >= FIRM_STARTUP_NAME_MIN_LEN).
+    2. Containment: startup key is a whole-token substring of a unique company key
+       (or reverse), only when the shorter key has length >= 8 (stricter than exact).
+    Short / ambiguous keys are skipped; relationships are never invented beyond the name.
+    """
     m = master[["company_id", "company_name"]].copy()
     m["name_key"] = m["company_name"].map(normalize_company_name)
     m = m[m["name_key"].str.len() >= config.FIRM_STARTUP_NAME_MIN_LEN]
@@ -96,13 +102,36 @@ def firm_startup_matches(master: pd.DataFrame, startups: pd.DataFrame) -> pd.Dat
     s = startups[["startup_id", "name", "year"]].copy()
     s["name_key"] = s["name"].map(normalize_company_name)
     s = s[s["name_key"].str.len() >= config.FIRM_STARTUP_NAME_MIN_LEN]
-    hit = s.merge(m[["company_id", "name_key"]], on="name_key")
+    exact = s.merge(m[["company_id", "name_key"]], on="name_key")
+    exact["match_method"] = "exact"
+
+    # token containment (stricter length >= 8): startup key equals a company-name token
+    from collections import defaultdict
+    token_to_cids = defaultdict(list)
+    for cid, ck in zip(m["company_id"], m["name_key"]):
+        for tok in set(ck.split()):
+            if len(tok) >= 8:
+                token_to_cids[tok].append(cid)
+    used = set(exact["startup_id"])
+    s2 = s[~s["startup_id"].isin(used) & (s["name_key"].str.len() >= 8)]
+    contain_rows = []
+    for rec in s2.itertuples(index=False):
+        hits = token_to_cids.get(rec.name_key, [])
+        if len(hits) == 1:
+            contain_rows.append({"startup_id": rec.startup_id, "name": rec.name, "year": rec.year,
+                                 "name_key": rec.name_key, "company_id": hits[0],
+                                 "match_method": "token_containment"})
+    contain = pd.DataFrame(contain_rows)
+    hit = pd.concat([exact, contain], ignore_index=True) if not contain.empty else exact
     hit = hit.dropna(subset=["year"])
     hit["year"] = hit["year"].astype(int)
-    log.info("Firm-startup exact name matches: %d startups -> %d companies (key len >= %d)",
+    log.info("Firm-startup name matches: %d startups -> %d companies "
+             "(exact %d, containment %d; key len >= %d)",
              hit["startup_id"].nunique(), hit["company_id"].nunique(),
+             int((hit["match_method"] == "exact").sum()),
+             int((hit["match_method"] == "token_containment").sum()),
              config.FIRM_STARTUP_NAME_MIN_LEN)
-    return hit[["company_id", "startup_id", "year", "name_key"]]
+    return hit[["company_id", "startup_id", "year", "name_key", "match_method"]]
 
 
 def firm_match_boost(matches: pd.DataFrame, year: int, company_ids) -> pd.Series:

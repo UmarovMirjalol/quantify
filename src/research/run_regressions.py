@@ -6,6 +6,7 @@ fundamentals at t+h?
 
   M1  ln(public float)_{t+h}                    ~ TDI_t + ln(assets)_t + FE
   M1q ln(Tobin's Q approx)_{t+h}                ~ TDI_t + ln(assets)_t + FE
+  M1mb ln(market-to-book)_{t+h}                 ~ TDI_t + ln(assets)_t + FE
   M1b ln(public float)_{t+h}                    ~ TDI_t + ln(assets)_t + ln(public float)_t + FE
   M2  revenue growth_{t+h} = dln(revenue)       ~ TDI_t + ln(assets)_t + FE
   M3  (R&D / assets)_{t+h}                      ~ TDI_t + ln(assets)_t + FE
@@ -34,10 +35,11 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 log = get_logger("run_regressions")
 
 RATIO_OUTCOMES = ["rev_growth", "rd_assets", "capex_assets"]
-LOG_OUTCOMES = ["ln_pf", "ln_q"]
+LOG_OUTCOMES = ["ln_pf", "ln_q", "ln_mtb"]
 MODELS = {
     "M1": ("Market valuation (ln public float)", "ln_pf", ["ln_assets"]),
     "M1q": ("Approx Tobin's Q (ln Q; Q=(float+debt-cash)/assets)", "ln_q", ["ln_assets"]),
+    "M1mb": ("Market-to-book (ln; float / (assets-debt))", "ln_mtb", ["ln_assets"]),
     "M1b": ("Valuation change (ln public float, controlling ln public float_t)", "ln_pf",
             ["ln_assets", "ln_pf"]),
     "M2": ("Revenue growth (dln revenue)", "rev_growth", ["ln_assets"]),
@@ -54,10 +56,17 @@ def prepare(panel: pd.DataFrame) -> pd.DataFrame:
     df["ln_pf"] = np.log(df["public_float"].where(df["public_float"] > 0))
     if "tobins_q" not in df.columns:
         df["tobins_q"] = np.nan
-    q = df["tobins_q"].where(df["tobins_q"] >= config.TOBIN_Q_FLOOR)
     df["tobins_q_w"] = df.groupby("year")["tobins_q"].transform(
         lambda s: winsorize(s.where(s >= config.TOBIN_Q_FLOOR)))
     df["ln_q"] = np.log(df["tobins_q_w"])
+    if "market_to_book" not in df.columns:
+        df["market_to_book"] = np.nan
+    df["mtb_w"] = df.groupby("year")["market_to_book"].transform(
+        lambda s: winsorize(s.where(s >= config.TOBIN_Q_FLOOR)))
+    df["ln_mtb"] = np.log(df["mtb_w"])
+    g0 = df.groupby("company_id")
+    df["d_tdi"] = df["technology_disruption_index"] - g0["technology_disruption_index"].shift(1)
+    df["d_ln_q"] = df["ln_q"] - g0["ln_q"].shift(1)
     df["ln_rev"] = np.log(df["revenue"].where(df["revenue"] > 0))
     df["rd_assets"] = df["rd"] / pos_assets
     df["capex_assets"] = df["capex"] / pos_assets
@@ -193,10 +202,19 @@ def run_all(sample: pd.DataFrame) -> pd.DataFrame:
                             {**common, **rob, "spec": "patent_component_only"}))
         rows.append(run_one(sample, y1, "quality_score", controls, "year",
                             {**common, **rob, "spec": "patent_quality_only"}))
+        if "tech_focus_score" in sample.columns:
+            rows.append(run_one(sample, y1, "tech_focus_score", controls, "year",
+                                {**common, **rob, "spec": "patent_tech_focus_only"}))
         rows.append(run_one(sample, y1, "log_patent_count", controls, "year",
                             {**common, **rob, "spec": "log_patent_count"}))
         rows.append(run_one(sample, y1, "log_citation_count", controls, "year",
                             {**common, **rob, "spec": "log_citation_count"}))
+        # changes: Δ index → Δ outcome (needs within-firm movement)
+        if base == "ln_q":
+            rows.append(run_one(sample, "d_ln_q", "d_tdi", controls, "year",
+                                {**common, **rob, "spec": "delta_tdi_to_delta_q"}))
+            rows.append(run_one(sample, "d_ln_q", "d_tdi", controls, "firm+year",
+                                {**common, **rob, "spec": "delta_tdi_to_delta_q_firm"}))
         rows.append(run_one(sample[linked], y1, x_main, controls, "year",
                             {**common, **rob, "spec": "tech_linked_industries_only"}))
         rows.append(run_one(sample[sample["components_available"] == 2], y1, x_main, controls,
