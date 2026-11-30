@@ -44,17 +44,25 @@ def font(size: int, bold: bool = False):
 
 
 def og_image(path: Path, n_companies: str, years: str) -> None:
-    img = Image.new("RGB", (1200, 630), (247, 248, 251))
-    img.paste(logo(120), (80, 80), logo(120))
+    img = Image.new("RGB", (1200, 630), (238, 242, 245))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 618, 1200, 630], fill=TEAL)
-    d.text((80, 250), "Technology Disruption Index", font=font(68, True), fill=INK)
-    d.text((80, 345), f"Tech-exposure scores for {n_companies} public companies, {years}",
-           font=font(36), fill=(71, 85, 105))
-    d.text((80, 405), "Patents  ·  Startup ecosystems  ·  SEC fundamentals  ·  Open research",
-           font=font(30), fill=(100, 116, 139))
-    d.rounded_rectangle([80, 500, 470, 560], radius=14, fill=INK)
-    d.text((108, 512), "Explore the data  →", font=font(30, True), fill="white")
+    # atmosphere
+    d.ellipse([-120, -80, 520, 420], fill=(204, 251, 241))
+    d.ellipse([780, 180, 1380, 720], fill=(226, 232, 240))
+    img.paste(logo(96), (72, 56), logo(96))
+    d.text((188, 72), "Technology Disruption Index", font=font(42, True), fill=INK)
+    d.text((188, 124), f"{n_companies} SEC firms  ·  {years}  ·  3.1M patents",
+           font=font(24), fill=(90, 101, 120))
+    # shock split: +4.2% vs ≈0%
+    d.rounded_rectangle([72, 220, 560, 520], radius=22, fill=(255, 255, 255), outline=(213, 221, 230))
+    d.rounded_rectangle([640, 220, 1128, 520], radius=22, fill=INK)
+    d.text((104, 260), "vs industry peers", font=font(22), fill=(90, 101, 120))
+    d.text((104, 310), "+4.2%", font=font(96, True), fill=TEAL)
+    d.text((104, 430), "next-year Tobin's Q", font=font(26), fill=(71, 85, 105))
+    d.text((672, 260), "same firm over time", font=font(22), fill=(148, 163, 184))
+    d.text((672, 310), "~0%", font=font(96, True), fill=(226, 232, 240))
+    d.text((672, 430), "firm FE  ·  ranks, not shocks", font=font(26), fill=(148, 163, 184))
+    d.rectangle([0, 612, 1200, 630], fill=TEAL)
     img.save(path, optimize=True)
 
 

@@ -147,7 +147,7 @@ __CSS__
 <a class="gh" href="https://github.com/UmarovMirjalol/quantify" target="_blank" rel="noopener">GitHub</a></div></div></nav>
 
 <header class="hero" id="top">
-<div class="hero-atm" aria-hidden="true"></div>
+<div class="hero-atm" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i></div>
 <div class="hero-inner">
 <p class="eyebrow">Open research · __Y0__–__Y1__ · __NPATM__ patents · SEC · startups</p>
 <p class="brand">Technology<br>Disruption<br><span>Index</span></p>
@@ -159,6 +159,7 @@ __CSS__
 <button type="button" class="btn s" id="tourBtn">45-second tour</button>
 </div>
 <p class="askwrap"><input id="ask" placeholder="Try NVDA vs INTC, top AI, 2018, or tour" autocomplete="off"></p>
+<a class="scrollcue" href="#verdict" aria-label="Scroll to verdict"><span></span> The honest result</a>
 </div>
 </header>
 
@@ -167,7 +168,7 @@ __CSS__
 <section class="verdict reveal" id="verdict">
 <div class="kicker">The honest result</div>
 <h2>One number that survives. One that does not.</h2>
-<p class="sub">Toggle between the cross-section the market prices and the within-firm test that collapses. Same outcome, same sample design — only the fixed effects change.</p>
+<p class="sub">Toggle between the cross-section the market prices and the within-firm test that collapses. Same outcome, same sample design — only the fixed effects change. Watch it flip when this section enters view.</p>
 <div class="verdict-box" id="vbox">
 <div class="vseg" role="tablist" aria-label="Fixed-effects view">
 <button type="button" class="on" data-v="peer" role="tab" aria-selected="true">Vs industry peers</button>
@@ -176,6 +177,12 @@ __CSS__
 <div class="vfig pos" id="vfig" data-peer="+__QPCT__%" data-firm="≈0%">+__QPCT__%</div>
 <p class="vcap" id="vcap">Higher next-year approximate Tobin’s Q per +10 index points, industry×year FE. Markets appear to price <i>which</i> firms look exposed.</p>
 <p class="vsrc" id="vsrc">M1q · industry×year FE · __NQ__ firm-years · clustered SEs · predictive, not causal · public float stands in for market equity</p>
+</div>
+<div class="duel reveal" id="duel">
+<div class="kicker" style="margin-top:40px">Same industry. Different story.</div>
+<h3 class="spoth">NVIDIA vs Intel — patents, score, associated Q</h3>
+<p class="sub" style="margin-bottom:14px">Both scored listed firms in the same broad industry. The gap is the index minus industry mean, mapped through the published peer β. Predictive, not causal.</p>
+<div class="duelgrid" id="duelgrid"></div>
 </div>
 <div class="spot reveal" id="spot">
 <div class="kicker" style="margin-top:36px">Peer spotlight</div>
@@ -243,9 +250,10 @@ __CSS__
 <p class="sub">Graduate-style claim in plain English: the question, the measurement, the result that holds, and the result that fails. Predictive only — not causal.</p>
 <article class="essay card">
 <h3 style="margin-top:0">The claim</h3>
-<p>I built a transparent Technology Disruption Index for <b>__NCOMP__</b> SEC registrants from <b>__NPATM__</b> US patent grants and startup-ecosystem exposure, then asked whether markets already price that exposure in next-year approximate Tobin’s Q.</p>
+<p class="lede">I built a transparent Technology Disruption Index for <b>__NCOMP__</b> SEC registrants from <b>__NPATM__</b> US patent grants and startup-ecosystem exposure, then asked whether markets already price that exposure in next-year approximate Tobin’s Q.</p>
 <p>Among industry peers in the same year, a firm scoring 10 index points higher is associated with <b>+__QPCT__%</b> higher next-year Q (public float +__FPCT__%). That is the result that holds.</p>
-<p>Track the <i>same</i> company over time with firm fixed effects and the association collapses to <b>≈ 0%</b> (p = __FIRMP__). About <b>__BETWEEN__%</b> of TDI variance is between firms. The index ranks which firms look exposed; it does not move them. That is the result that fails — and the honest one to lead with.</p>
+<blockquote class="pull">Firm FE → <b>≈ 0%</b> <span>(p = __FIRMP__)</span> — the index ranks; it does not move.</blockquote>
+<p>Track the <i>same</i> company over time with firm fixed effects and the association collapses. About <b>__BETWEEN__%</b> of TDI variance is between firms. That is the result that fails — and the honest one to lead with.</p>
 <p id="rdcap">Nested against winsorized R&amp;D/assets on the same firm-years, both survive: TDI is not just research spending under another name. Numbers fill from the pipeline when the page loads.</p>
 <p>Full limits, stress tests, and “what I would do with Compustat/CRSP” are in the memo PDF. Reproduce from the repo: <code>python run_pipeline.py --offline</code>.</p>
 <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px">
@@ -334,7 +342,7 @@ __CSS__
 <div id="rmeta" class="small"></div>
 <div id="rbadge"></div>
 <h3 style="margin:22px 0 4px">Every model you have run</h3>
-<p class="muted small" style="margin:0 0 8px">Each dot is one of your runs, with its 95% interval; amber is the published estimate. Trying many versions and reporting only the best one is p-hacking, so this log keeps all of them.</p>
+<p class="muted small" style="margin:0 0 8px">Each dot is one of your runs, with its 95% interval; teal is the published estimate. Trying many versions and reporting only the best one is p-hacking, so this log keeps all of them.</p>
 <div id="rlog"></div><p class="small" id="rlogtxt"></p>
 <button type="button" class="btn s" id="rclear" style="margin-top:6px">Clear my runs</button>
 </div>

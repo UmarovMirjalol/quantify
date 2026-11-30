@@ -73,11 +73,30 @@ fetch("/data/site.json?v=__VER__").then(r => r.json()).then(D => {
   }
 
   $("stats").innerHTML = [
-    [cv.total_companies.toLocaleString(), "companies in the universe"],
-    [pct(cv.index_coverage, cv.total_companies), "with an index score"],
-    [D.n_fin.toLocaleString(), "with SEC financials"],
-    [D.n_startups.toLocaleString(), "startups analysed"]
-  ].map(s => `<div class="stat"><b data-n="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join("");
+    [cv.total_companies, "companies in the universe", ""],
+    [D.n_patent_grants || 3118124, "US patent grants (linked)", "M"],
+    [D.n_startups, "accelerator startups", ""],
+    [D.n_fin, "with SEC financials", ""]
+  ].map(s => {
+    const raw = s[0], suf = s[2] || "";
+    const label = suf === "M" ? (raw / 1e6).toFixed(1) + "M" : raw.toLocaleString();
+    return `<div class="stat"><b data-raw="${raw}" data-suf="${suf}">${label}</b><span>${s[1]}</span></div>`;
+  }).join("");
+  (function countStats() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("#stats b[data-raw]").forEach(el => {
+      const raw = +el.dataset.raw, suf = el.dataset.suf || "";
+      const t0 = performance.now();
+      const tick = now => {
+        const k = Math.min(1, (now - t0) / 1100);
+        const eased = 1 - Math.pow(1 - k, 3);
+        const v = raw * eased;
+        el.textContent = suf === "M" ? (v / 1e6).toFixed(1) + "M" : Math.round(v).toLocaleString();
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  })();
 
   cats.forEach(c => $("cat").insertAdjacentHTML("beforeend", `<option>${c}</option>`));
   [...new Set(C.map(c => c.industry).filter(Boolean))].sort()
@@ -1184,14 +1203,14 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     await sleep(2200); if (!touring) return;
     if (vbox) vbox.classList.remove("pulse");
     if (peerBtn) peerBtn.click();
-    if ($("spot")) $("spot").scrollIntoView({ behavior: "smooth", block: "center" });
-    show("2 / 6  Peer spotlight: NVIDIA’s associated Q gap vs its industry — then open the firm.");
-    await sleep(2800); if (!touring) return;
+    if ($("duel")) $("duel").scrollIntoView({ behavior: "smooth", block: "center" });
+    show("2 / 6  NVIDIA vs Intel — same industry, different index, different associated Q.");
+    await sleep(3200); if (!touring) return;
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;
-    show("3 / 6  NVIDIA — score vs manufacturing peers, and the associated valuation gap.");
+    show("3 / 6  Open NVIDIA: score vs manufacturing peers, and the associated valuation gap.");
     if (nv) openCompany(nv.id);
     await sleep(4200); if (!touring) return;
-    show("4 / 6  NVIDIA vs Intel. Same industry, different patent momentum.");
+    show("4 / 6  Side-by-side compare: NVIDIA vs Intel patent momentum.");
     if (nv && intel) openCompare(nv, intel);
     await sleep(4500); if (!touring) return;
     closeOv();
@@ -1259,6 +1278,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       fig.classList.toggle("pos", mode === "peer");
       fig.classList.toggle("zero", mode === "firm");
       if (box) {
+        box.classList.toggle("dark", mode === "firm");
         box.classList.remove("slam");
         void box.offsetWidth;
         if (!reduce) box.classList.add("slam");
@@ -1282,6 +1302,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       if (cap) cap.innerHTML = copy[mode].cap;
       if (src) src.textContent = copy[mode].src;
     }
+    window.__tdiSetVerdict = setMode;
     document.querySelectorAll(".vseg button").forEach(b => {
       b.addEventListener("click", () => setMode(b.dataset.v));
     });
@@ -1300,6 +1321,19 @@ ${location.origin}${location.pathname}#c/${c.id}`;
         requestAnimationFrame(tick);
       }
     }
+    if (!reduce && $("verdict")) {
+      let played = false;
+      const io = new IntersectionObserver(async entries => {
+        if (!entries.some(e => e.isIntersecting) || played) return;
+        played = true;
+        io.disconnect();
+        await sleep(700);
+        setMode("firm");
+        await sleep(1600);
+        setMode("peer");
+      }, { threshold: 0.45 });
+      io.observe($("verdict"));
+    }
   })();
 
   (function revealOnScroll() {
@@ -1313,6 +1347,31 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
     nodes.forEach(n => io.observe(n));
+  })();
+
+  (function paintDuel() {
+    const grid = $("duelgrid");
+    if (!grid) return;
+    const a = tickIndex.NVDA, b = tickIndex.INTC;
+    if (!a || !b || a.tdi == null || b.tdi == null) { grid.innerHTML = ""; return; }
+    const card = c => {
+      const ir = indRank(c) || { avg: c.tdi, rank: "–", n: "–" };
+      const d = c.tdi - (ir.avg ?? c.tdi);
+      const pq = assocQ(d);
+      const cls = pq < 0 ? "neg" : "";
+      return `<div class="duelcard" data-id="${c.id}">
+        <div class="dt">${esc(c.ticker)}</div>
+        <div class="dn">${esc(c.name)}</div>
+        <div class="dscore">${c.tdi.toFixed(1)}</div>
+        <p class="dmeta">Index · industry avg ${(ir.avg ?? 0).toFixed(1)} · #${ir.rank}/${ir.n}
+          ${c.patent != null ? ` · patent ${c.patent.toFixed(1)}` : ""}</p>
+        <div class="dq ${cls}">${pq >= 0 ? "+" : ""}${pq.toFixed(1)}% <span style="font-size:.55em;color:#94a3b8">assoc. Q</span></div>
+      </div>`;
+    };
+    grid.innerHTML = card(a) + '<div class="duelmid" aria-hidden="true">vs</div>' + card(b);
+    grid.querySelectorAll(".duelcard").forEach(el => {
+      el.addEventListener("click", () => openCompany(+el.dataset.id));
+    });
   })();
 
   (function paintSpot() {

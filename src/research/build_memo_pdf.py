@@ -234,14 +234,30 @@ def write_pdf(md: str, path: Path) -> None:
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=18)
     pdf.add_page()
-    pdf.set_font("Helvetica", "B", 16)
-    pdf.multi_cell(0, 8, "Technology Disruption Index: Research Memo")
-    pdf.ln(2)
-    pdf.set_font("Helvetica", "I", 10)
+    # Teal rule + title block
+    pdf.set_fill_color(15, 118, 110)
+    pdf.rect(10, 10, 190, 3, "F")
+    pdf.set_y(18)
+    pdf.set_x(pdf.l_margin)
+    pdf.set_font("Helvetica", "B", 18)
+    pdf.cell(0, 9, "Technology Disruption Index", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.set_text_color(15, 118, 110)
+    pdf.cell(0, 7, "Research Memo", new_x="LMARGIN", new_y="NEXT")
     pdf.set_text_color(80, 80, 80)
+    pdf.set_font("Helvetica", "I", 10)
     pdf.multi_cell(0, 5, "Independent quantitative research | predictive associations, not causal effects")
     pdf.set_text_color(0, 0, 0)
-    pdf.ln(4)
+    pdf.ln(3)
+    pdf.set_x(pdf.l_margin)
+    pdf.set_fill_color(240, 253, 250)
+    pdf.set_draw_color(15, 118, 110)
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.multi_cell(
+        0, 7,
+        "Headline: +4.2% Tobin's Q vs industry peers | firm FE ~ 0% (p~0.10) | ranks, not shocks",
+        border=1, fill=True)
+    pdf.ln(5)
 
     for block in md.split("\n"):
         block = _ascii(block)
