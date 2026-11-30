@@ -120,7 +120,7 @@ TEMPLATE = r"""<!doctype html>
 <meta name="description" content="An open, reproducible index of technology-disruption exposure for __NCOMP__ SEC-registered companies, built from patents, startup-ecosystem activity and SEC fundamentals.">
 <link rel="canonical" href="__SITE__/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0b1220">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -134,35 +134,50 @@ TEMPLATE = r"""<!doctype html>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE__/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">__LDJSON__</script>
 <style>
 __CSS__
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#"><img src="/favicon.svg" alt="" width="28" height="28">Technology Disruption Index</a>
-<div class="links"><a href="#explore">Explore</a><a href="#research">Research</a><a href="#memo">Memo</a><a href="#lab">Stress test</a><a href="#replicate">Run it yourself</a><a href="#method">Methodology</a><a href="#about">Data</a>
+<div class="links"><a href="#explore">Explore</a><a href="#verdict">Verdict</a><a href="#research">Research</a><a href="#memo">Memo</a><a href="#lab">Stress test</a><a href="#replicate">Run it yourself</a><a href="#method">Methodology</a><a href="#about">Data</a>
 <button type="button" class="kb" id="openK">Search <kbd>⌘K</kbd></button>
 <a class="gh" href="https://github.com/UmarovMirjalol/quantify" target="_blank" rel="noopener">GitHub</a></div></div></nav>
 
-<header class="hero"><div>
-<div class="eyebrow">Open research · __Y0__–__Y1__ · SEC filings, patents, startups</div>
-<h1>Which companies are most exposed to <em>technological disruption?</em></h1>
-<p class="lead">A transparent, reproducible index scoring __NCOMP__ SEC-registered companies on patent activity and startup-ecosystem activity in their technology domains — and a test of whether markets price it before fundamentals.</p>
-<a class="btn p" href="#explore">Explore companies</a>
-<a class="btn s" href="#memo">Read the research memo</a>
+<header class="hero" id="top">
+<div class="hero-atm" aria-hidden="true"></div>
+<div class="hero-inner">
+<p class="eyebrow">Open research · __Y0__–__Y1__ · __NPATM__ patents · SEC · startups</p>
+<p class="brand">Technology<br>Disruption<br><span>Index</span></p>
+<h1>Which public companies are most exposed to <em>technological disruption</em> — and does the market already know?</h1>
+<p class="lead">A transparent score for __NCOMP__ SEC registrants from patent grants and startup-ecosystem activity — then a hard test of whether markets price that exposure before fundamentals move.</p>
+<div class="cta">
+<a class="btn p" href="#verdict">See the verdict</a>
+<a class="btn s" href="#explore">Explore companies</a>
 <button type="button" class="btn s" id="tourBtn">45-second tour</button>
-<p class="askwrap"><input id="ask" placeholder="Try NVDA vs INTC, top AI, 2018, or tour" autocomplete="off"></p></div>
-<aside class="finding"><div class="eyebrow">Key finding</div><div class="fig">+__QPCT__%</div>
-<p>higher next-year Tobin’s Q for a company scoring 10 index points above its industry peers in the same year.</p>
-<div class="cmpfind">
-<div><span>Tobin’s Q vs industry peers</span><b>+__QPCT__%</b><i style="width:100%"></i></div>
-<div><span>public float vs industry peers</span><b>+__FPCT__%</b><i style="width:__FBAR__%"></i></div>
-<div><span>same company over time (p = __FIRMP__)</span><b>~0%</b><i class="dim"></i></div>
 </div>
-<p>Markets appear to price <i>which</i> firms are exposed, not changes in exposure.</p>
-<p class="src">Q ≈ (public float + debt − cash) / assets — SEC publishes no share prices, so float stands in for market equity. __NQ__ firm-years, industry×year FE, clustered SEs. Predictive, not causal.</p></aside>
+<p class="askwrap"><input id="ask" placeholder="Try NVDA vs INTC, top AI, 2018, or tour" autocomplete="off"></p>
+</div>
 </header>
 
 <div class="wrap"><div class="stats" id="stats"></div>
+
+<section class="verdict reveal" id="verdict">
+<div class="kicker">The honest result</div>
+<h2>One number that survives. One that does not.</h2>
+<p class="sub">Toggle between the cross-section the market prices and the within-firm test that collapses. Same outcome, same sample design — only the fixed effects change.</p>
+<div class="verdict-box" id="vbox">
+<div class="vseg" role="tablist" aria-label="Fixed-effects view">
+<button type="button" class="on" data-v="peer" role="tab" aria-selected="true">Vs industry peers</button>
+<button type="button" data-v="firm" role="tab" aria-selected="false">Same firm over time</button>
+</div>
+<div class="vfig pos" id="vfig" data-peer="+__QPCT__%" data-firm="≈0%">+__QPCT__%</div>
+<p class="vcap" id="vcap">Higher next-year approximate Tobin’s Q per +10 index points, industry×year FE. Markets appear to price <i>which</i> firms look exposed.</p>
+<p class="vsrc" id="vsrc">M1q · industry×year FE · __NQ__ firm-years · clustered SEs · predictive, not causal · public float stands in for market equity</p>
+</div>
+</section>
 <section id="explore"><div class="kicker">Explore</div><h2>Highest-scoring companies</h2>
 <p class="sub">Index on a 0–100 scale. Drag the year or hit Play decade — the ranking is the real historical index, not a forecast. Cards are listed companies scored on both patents and startup activity.</p>
 <div class="yearbar card" id="yearbar">
@@ -207,7 +222,7 @@ __CSS__
 <div class="card" style="margin-top:20px"><h3 style="margin:0 0 6px">Score distribution</h3><div id="hist"></div><p class="small muted">Amber bar: industries not linked to any tracked technology category (score 0). Open a company from the table for its profile, industry rank, and history.</p></div>
 </section>
 
-<section id="research"><div class="kicker">Research</div><h2>Do markets price technology exposure before fundamentals?</h2>
+<section id="research" class="reveal"><div class="kicker">Research</div><h2>Do markets price technology exposure before fundamentals?</h2>
 <p class="sub">Lagged panel regressions: index in year t, outcomes in year t+1, standard errors clustered by company. Coefficients per 10 index points. These are predictive associations, not causal effects.</p>
 <div class="g2"><div class="card"><h3 style="margin:0 0 8px">The valuation result, in one picture</h3>
 <p class="muted small" style="margin:0 0 12px">Next-year Tobin’s Q (approx), per +10 index points. Green = statistically distinguishable from zero.</p>
@@ -218,30 +233,26 @@ __CSS__
 <div class="note" style="margin-top:20px"><b>Read with care.</b> Patent data cover __NPAT__ companies — those whose patents could be linked to an SEC registrant. For the remaining firms the index reflects industry-level exposure to startup activity only; a blank patent score means “not linked”, not “zero patents”.</div>
 </section>
 
-<section id="memo"><div class="kicker">Research memo</div><h2>What an admissions officer should read first</h2>
-<p class="sub">Short graduate-style memo: the question, the measurement, the result that holds, and the result that fails. Predictive only — not causal.</p>
-<div class="g3" style="margin-bottom:20px">
-<div class="card"><div class="num">Between firms</div><h3 style="margin:8px 0 6px">+__QPCT__% Tobin’s Q</h3>
-<p class="muted small" style="margin:0">Per +10 index points vs industry×year peers. Public float +__FPCT__%. Markets price <i>which</i> firms look exposed.</p></div>
-<div class="card"><div class="num">Within a firm</div><h3 style="margin:8px 0 6px">≈ 0% (firm FE)</h3>
-<p class="muted small" style="margin:0">When the same company is tracked over time (p = __FIRMP__), the association disappears. ~__BETWEEN__% of TDI variance is between firms. The index ranks; it does not move.</p></div>
-<div class="card"><div class="num">Vs R&amp;D spending</div><h3 style="margin:8px 0 6px">Both survive</h3>
-<p class="muted small" style="margin:0" id="rdcap">Nested horse race on the same firm-years: TDI and winsorized R&amp;D/assets entered together. Numbers fill from the pipeline.</p></div>
-</div>
-<div class="card" style="margin-bottom:20px">
-<h3 style="margin:0 0 8px">The claim in one paragraph</h3>
-<p style="margin:0;font-size:15px;line-height:1.55">A transparent Technology Disruption Index for __NCOMP__ SEC registrants — __NPATM__ patent grants plus startup-ecosystem exposure — predicts higher next-year approximate Tobin’s Q among industry peers. It does <b>not</b> predict that a firm’s own score rising lifts its own valuation. Nested against R&amp;D intensity, the index is not just research spending under another name. Full write-up, limits, and “what I would do with Compustat/CRSP” are in the memo PDF.</p>
-<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+<section id="memo" class="reveal"><div class="kicker">Research memo</div><h2>What an admissions officer should read first</h2>
+<p class="sub">Graduate-style claim in plain English: the question, the measurement, the result that holds, and the result that fails. Predictive only — not causal.</p>
+<article class="essay card">
+<h3 style="margin-top:0">The claim</h3>
+<p>I built a transparent Technology Disruption Index for <b>__NCOMP__</b> SEC registrants from <b>__NPATM__</b> US patent grants and startup-ecosystem exposure, then asked whether markets already price that exposure in next-year approximate Tobin’s Q.</p>
+<p>Among industry peers in the same year, a firm scoring 10 index points higher is associated with <b>+__QPCT__%</b> higher next-year Q (public float +__FPCT__%). That is the result that holds.</p>
+<p>Track the <i>same</i> company over time with firm fixed effects and the association collapses to <b>≈ 0%</b> (p = __FIRMP__). About <b>__BETWEEN__%</b> of TDI variance is between firms. The index ranks which firms look exposed; it does not move them. That is the result that fails — and the honest one to lead with.</p>
+<p id="rdcap">Nested against winsorized R&amp;D/assets on the same firm-years, both survive: TDI is not just research spending under another name. Numbers fill from the pipeline when the page loads.</p>
+<p>Full limits, stress tests, and “what I would do with Compustat/CRSP” are in the memo PDF. Reproduce from the repo: <code>python run_pipeline.py --offline</code>.</p>
+<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px">
 <a class="btn p" href="data/tdi_research_memo.pdf" download>Download research memo (PDF)</a>
 <a class="btn s" href="data/tdi_research_memo.md" download>Memo (Markdown)</a>
 <a class="btn s" href="https://github.com/UmarovMirjalol/quantify" target="_blank" rel="noopener">Source on GitHub</a>
 <a class="btn s" href="#lab">See the stress tests</a>
 </div>
-</div>
-<div class="note"><b>Reproduce.</b> From the repo root: <code>python run_pipeline.py --offline</code>. Archive zip for Zenodo: <code>python scripts/pack_zenodo_archive.py</code> → <code>dist/tdi_research_archive.zip</code>.</div>
+</article>
+<div class="note" style="margin-top:20px"><b>Reproduce.</b> Archive zip for Zenodo: <code>python scripts/pack_zenodo_archive.py</code> → <code>dist/tdi_research_archive.zip</code>.</div>
 </section>
 
-<section id="lab"><div class="kicker">Stress test</div><h2>Trying to break the result</h2>
+<section id="lab" class="reveal"><div class="kicker">Stress test</div><h2>Trying to break the result</h2>
 <p class="sub">Five checks on the headline association (next-year public float vs industry-and-year peers), fixed in advance and re-run by the pipeline. None was picked for its p-value, and none turns a correlation into a cause.</p>
 <div class="g2 lab">
 <div class="card"><h3 style="margin:0 0 4px">1,000 fake indexes</h3>

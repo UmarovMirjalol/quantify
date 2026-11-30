@@ -1171,11 +1171,19 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     closePal();
     closeOv();
     setYear(Y.length - 1, false);
-    document.querySelector(".finding").scrollIntoView({ behavior: "smooth", block: "center" });
-    document.querySelector(".finding").classList.add("pulse");
-    show("1 / 6  +4.2% next-year Tobin’s Q vs industry peers — but firm FE ≈ 0: the index ranks firms, it does not move them.");
-    await sleep(3800); if (!touring) return;
-    document.querySelector(".finding").classList.remove("pulse");
+    const vbox = $("vbox") || document.querySelector(".verdict-box");
+    const vsec = $("verdict");
+    if (vsec) vsec.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (vbox) vbox.classList.add("pulse");
+    const peerBtn = document.querySelector('.vseg [data-v="peer"]');
+    if (peerBtn) peerBtn.click();
+    show("1 / 6  +4.2% next-year Tobin’s Q vs industry peers — flip to firm FE and watch it collapse to ≈0. The index ranks; it does not move.");
+    await sleep(2200); if (!touring) return;
+    const firmBtn = document.querySelector('.vseg [data-v="firm"]');
+    if (firmBtn) firmBtn.click();
+    await sleep(2200); if (!touring) return;
+    if (vbox) vbox.classList.remove("pulse");
+    if (peerBtn) peerBtn.click();
     const nv = tickIndex.NVDA, intel = tickIndex.INTC;
     show("2 / 6  NVIDIA — score vs its manufacturing peers, and the associated valuation gap.");
     if (nv) openCompany(nv.id);
@@ -1225,20 +1233,87 @@ ${location.origin}${location.pathname}#c/${c.id}`;
     if (e.key === "/" && !inField) { e.preventDefault(); $("q").focus(); }
   });
 
-  const fig = document.querySelector(".finding .fig");
-  if (fig && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const target = parseFloat(fig.textContent);
-    if (!isNaN(target)) {
-      const t0 = performance.now();
-      const tick = now => {
-        const k = Math.min(1, (now - t0) / 900);
-        const eased = 1 - Math.pow(1 - k, 3);
-        fig.textContent = (target >= 0 ? "+" : "") + (target * eased).toFixed(1) + "%";
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+  (function verdictSwitch() {
+    const fig = $("vfig"), cap = $("vcap"), src = $("vsrc"), box = $("vbox");
+    if (!fig) return;
+    const peer = fig.dataset.peer || fig.textContent;
+    const firm = fig.dataset.firm || "≈0%";
+    const copy = {
+      peer: {
+        cap: "Higher next-year approximate Tobin’s Q per +10 index points, industry×year FE. Markets appear to price which firms look exposed.",
+        src: "M1q · industry×year FE · clustered SEs · predictive, not causal · public float stands in for market equity"
+      },
+      firm: {
+        cap: "Same outcome with firm + year FE: the association disappears. ~94% of TDI variance is between firms — the index ranks; it does not move.",
+        src: "M1 · firm + year FE · p ≈ 0.10 · the result that fails, and the honest one to lead with"
+      }
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function setMode(mode) {
+      document.querySelectorAll(".vseg button").forEach(b => {
+        const on = b.dataset.v === mode;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const label = mode === "firm" ? firm : peer;
+      fig.classList.toggle("pos", mode === "peer");
+      fig.classList.toggle("zero", mode === "firm");
+      if (box) {
+        box.classList.remove("slam");
+        void box.offsetWidth;
+        if (!reduce) box.classList.add("slam");
+      }
+      if (mode === "peer" && !reduce) {
+        const target = parseFloat(String(peer).replace(/[^0-9.+-]/g, ""));
+        if (!isNaN(target)) {
+          const t0 = performance.now();
+          const tick = now => {
+            const k = Math.min(1, (now - t0) / 700);
+            const eased = 1 - Math.pow(1 - k, 3);
+            fig.textContent = (target >= 0 ? "+" : "") + (target * eased).toFixed(1) + "%";
+            if (k < 1) requestAnimationFrame(tick);
+            else fig.textContent = label;
+          };
+          requestAnimationFrame(tick);
+        } else fig.textContent = label;
+      } else {
+        fig.textContent = label;
+      }
+      if (cap) cap.innerHTML = copy[mode].cap;
+      if (src) src.textContent = copy[mode].src;
     }
-  }
+    document.querySelectorAll(".vseg button").forEach(b => {
+      b.addEventListener("click", () => setMode(b.dataset.v));
+    });
+    if (!reduce) {
+      const target = parseFloat(String(peer).replace(/[^0-9.+-]/g, ""));
+      if (!isNaN(target)) {
+        fig.textContent = "+0.0%";
+        const t0 = performance.now();
+        const tick = now => {
+          const k = Math.min(1, (now - t0) / 900);
+          const eased = 1 - Math.pow(1 - k, 3);
+          fig.textContent = (target >= 0 ? "+" : "") + (target * eased).toFixed(1) + "%";
+          if (k < 1) requestAnimationFrame(tick);
+          else fig.textContent = peer;
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+  })();
+
+  (function revealOnScroll() {
+    const nodes = document.querySelectorAll(".reveal");
+    if (!nodes.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nodes.forEach(n => n.classList.add("on"));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    nodes.forEach(n => io.observe(n));
+  })();
 
   paintTop();
   paintLanes();
