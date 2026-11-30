@@ -199,7 +199,7 @@ def memo_text(results, cov, deepest, n_patents, n_firms_pat, n_comp) -> str:
     lines.append("```")
     lines.append("")
     lines.append(
-        "Live site: https://quantify.vercel.app · "
+        "Live site: https://quantify-three-zeta.vercel.app · "
         "Code: https://github.com/UmarovMirjalol/quantify · "
         "Cite Ma (2025) for the patent–firm link; cite this memo for the index construction "
         "and predictive tests only."

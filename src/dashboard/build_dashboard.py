@@ -142,7 +142,7 @@ TEMPLATE = r"""<!doctype html>
 __CSS__
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#"><img src="/favicon.svg" alt="" width="28" height="28">Technology Disruption Index</a>
-<div class="links"><a href="#explore">Explore</a><a href="#verdict">Verdict</a><a href="#research">Research</a><a href="#memo">Memo</a><a href="#lab">Stress test</a><a href="#replicate">Run it yourself</a><a href="#method">Methodology</a><a href="#about">Data</a>
+<div class="links"><a href="#explore">Explore</a><a href="#verdict">Verdict</a><a href="#research">Research</a><a href="#memo">Memo</a><a href="#lab">Stress test</a><a href="#replicate">Run it yourself</a><a href="#method">Methodology</a><a href="#about">Cite</a>
 <button type="button" class="kb" id="openK">Search <kbd>⌘K</kbd></button>
 <a class="gh" href="https://github.com/UmarovMirjalol/quantify" target="_blank" rel="noopener">GitHub</a></div></div></nav>
 
@@ -347,10 +347,25 @@ __CSS__
 <div class="card"><div class="num">6</div><h3>Fundamentals</h3><p>Revenue, assets, R&D, CAPEX, cash, debt and public float from SEC XBRL, used to test predictive relationships with year, industry and firm fixed effects.</p></div>
 </div></section>
 
-<section id="about"><div class="kicker">Data</div><h2>Open and reproducible</h2>
+<section id="about" class="reveal"><div class="kicker">Data · Cite · Admissions</div><h2>Open and reproducible</h2>
 <p class="sub">The full pipeline — data collection, scoring, validation and regressions — runs with one command. The index is a measurable proxy for technology exposure, not an objective measure of “true” disruption.</p>
-<div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Download the data</h3><p class="muted small" style="margin:4px 0 0">Latest scores for all __NCOMP__ companies, regressions, and the research memo (PDF). Firm fixed effects ≈ 0: the index ranks firms, it does not move them.</p></div>
-<div><a class="btn p" href="data/company_technology_index_latest.csv" download>Index scores (CSV)</a><a class="btn s" href="data/regression_results.csv" download>Regression results</a><a class="btn s" href="data/tdi_research_memo.pdf" download>Research memo (PDF)</a><a class="btn s" href="data/extra_tests.json" download>Stress tests (JSON)</a></div></div></section>
+<div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px"><div><h3 style="margin:0">Download the data</h3><p class="muted small" style="margin:4px 0 0">Latest scores for all __NCOMP__ companies, regressions, and the research memo (PDF). Firm fixed effects ≈ 0: the index ranks firms, it does not move them.</p></div>
+<div><a class="btn p" href="data/company_technology_index_latest.csv" download>Index scores (CSV)</a><a class="btn s" href="data/regression_results.csv" download>Regression results</a><a class="btn s" href="data/tdi_research_memo.pdf" download>Research memo (PDF)</a><a class="btn s" href="data/extra_tests.json" download>Stress tests (JSON)</a></div></div>
+<div class="g2">
+<div class="card"><h3 style="margin:0 0 8px">For applications</h3>
+<p class="muted small" style="margin:0 0 14px">Paste-ready Common App activity + a short research statement that leads with the firm-FE null. Same numbers as the memo.</p>
+<a class="btn s" href="data/common_app_activity.md" download>Common App activity</a>
+<a class="btn s" href="data/research_statement.md" download>Research statement</a>
+<a class="btn s" href="data/zenodo_deposit.md" download>Zenodo deposit steps</a>
+</div>
+<div class="card"><h3 style="margin:0 0 8px">Cite / archive</h3>
+<p class="muted small" style="margin:0 0 14px">Snapshot zip for Zenodo. After you publish, paste the DOI into <code>CITATION.cff</code>. Until then, cite the GitHub repo and this site.</p>
+<p class="small" style="margin:0 0 12px"><b>Live site:</b> <a href="__SITE__/">__SITE__/</a><br><b>DOI:</b> <span class="muted">pending Zenodo publish</span></p>
+<a class="btn s" href="https://github.com/UmarovMirjalol/quantify/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>
+<a class="btn s" href="https://zenodo.org/deposit/new" target="_blank" rel="noopener">Open Zenodo deposit</a>
+</div>
+</div>
+</section>
 </div>
 <footer><div class="foot">
 <div><a class="logo" href="#"><img src="/favicon.svg" alt="" width="28" height="28">Technology Disruption Index</a>
@@ -423,6 +438,7 @@ def main() -> None:
     res = {(r["model"], r["spec"]): r for r in p["results"]}
     peer, firm = res[("M1", "main_sic2xyear")], res[("M1", "main_firm_year")]
     qpeer = res.get(("M1q", "main_sic2xyear"), peer)
+    qfirm = res.get(("M1q", "main_firm_year"), firm)
     fpct = 100 * (np.exp(peer["coef"]) - 1)
     qpct = 100 * (np.exp(qpeer["coef"]) - 1)
     between = 94
@@ -434,7 +450,7 @@ def main() -> None:
             .replace("__FPCT__", f"{fpct:.1f}")
             .replace("__QPCT__", f"{qpct:.1f}")
             .replace("__FBAR__", f"{min(100, 100 * fpct / max(qpct, fpct, 1)):.0f}")
-            .replace("__FIRMP__", f"{firm['p_value']:.2f}")
+            .replace("__FIRMP__", f"{qfirm['p_value']:.2f}")
             .replace("__BETWEEN__", str(between))
             .replace("__NOBS__", f"{int(peer['n_obs']):,}")
             .replace("__NQ__", f"{int(qpeer['n_obs']):,}")
@@ -470,9 +486,10 @@ def main() -> None:
         shutil.copy(memo_pdf, OUT_DIR / "data" / "tdi_research_memo.pdf")
     if memo_md.exists():
         shutil.copy(memo_md, OUT_DIR / "data" / "tdi_research_memo.md")
-    rs = config.ROOT / "admissions" / "research_statement.md"
-    if rs.exists():
-        shutil.copy(rs, OUT_DIR / "data" / "research_statement.md")
+    for name in ("research_statement.md", "common_app_activity.md", "zenodo_deposit.md"):
+        src = config.ROOT / "admissions" / name
+        if src.exists():
+            shutil.copy(src, OUT_DIR / "data" / name)
     if config.REPLICATION_PANEL.exists():
         shutil.copy(config.REPLICATION_PANEL, OUT_DIR / "data" / "panel.json")
     (OUT_DIR / "data" / "site.json").write_text(data, encoding="utf-8")

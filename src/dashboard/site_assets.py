@@ -13,9 +13,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 import config
 
-INK, AMBER, WHITE = (15, 23, 42), (245, 158, 11), (255, 255, 255)
+INK, TEAL, WHITE = (11, 18, 32), (15, 118, 110), (255, 255, 255)
 # logo: navy tile with three rising index bars, the last one highlighted (32-unit grid)
-BARS = [((7, 17, 11, 25), WHITE), ((14, 12, 18, 25), WHITE), ((21, 7, 25, 25), AMBER)]
+BARS = [((7, 17, 11, 25), WHITE), ((14, 12, 18, 25), WHITE), ((21, 7, 25, 25), TEAL)]
 SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
        "<rect width='32' height='32' rx='6' fill='#0f172a'/>"
        + "".join(f"<rect x='{x0}' y='{y0}' width='{x1 - x0}' height='{y1 - y0}' rx='1' "
@@ -47,7 +47,7 @@ def og_image(path: Path, n_companies: str, years: str) -> None:
     img = Image.new("RGB", (1200, 630), (247, 248, 251))
     img.paste(logo(120), (80, 80), logo(120))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 618, 1200, 630], fill=AMBER)
+    d.rectangle([0, 618, 1200, 630], fill=TEAL)
     d.text((80, 250), "Technology Disruption Index", font=font(68, True), fill=INK)
     d.text((80, 345), f"Tech-exposure scores for {n_companies} public companies, {years}",
            font=font(36), fill=(71, 85, 105))

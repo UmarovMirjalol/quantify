@@ -36,6 +36,6 @@ against established patent-value measures, and look for a real shock to industry
 intensity. Until then I keep the claim narrow, the code public, and the null results in
 the first paragraph — not the footnote.
 
-Live site: https://quantify.vercel.app  
+Live site: https://quantify-three-zeta.vercel.app  
 Memo: `paper/tdi_research_memo.pdf`  
 Reproduce: `python run_pipeline.py --offline`

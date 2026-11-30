@@ -64,4 +64,4 @@ Replace public float with CRSP market equity; rebuild true Tobin’s Q; horse-ra
 python run_pipeline.py --offline
 ```
 
-Live site: https://quantify.vercel.app · Code: https://github.com/UmarovMirjalol/quantify · Cite Ma (2025) for the patent–firm link; cite this memo for the index construction and predictive tests only.
+Live site: https://quantify-three-zeta.vercel.app · Code: https://github.com/UmarovMirjalol/quantify · Cite Ma (2025) for the patent–firm link; cite this memo for the index construction and predictive tests only.

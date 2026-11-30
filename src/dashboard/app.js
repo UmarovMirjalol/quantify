@@ -1245,7 +1245,7 @@ ${location.origin}${location.pathname}#c/${c.id}`;
       },
       firm: {
         cap: "Same outcome with firm + year FE: the association disappears. ~94% of TDI variance is between firms — the index ranks; it does not move.",
-        src: "M1 · firm + year FE · p ≈ 0.10 · the result that fails, and the honest one to lead with"
+        src: "M1q · firm + year FE · p ≈ 0.10 · the result that fails, and the honest one to lead with"
       }
     };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quantify.vercel.app/sitemap.xml
+Sitemap: https://quantify-three-zeta.vercel.app/sitemap.xml

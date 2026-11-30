@@ -17,6 +17,7 @@ OUT = config.ROOT / "dist" / "tdi_research_archive.zip"
 INCLUDE = [
     "readme.md",
     "CITATION.cff",
+    ".zenodo.json",
     "config.py",
     "run_pipeline.py",
     "requirements.txt",
@@ -25,6 +26,7 @@ INCLUDE = [
     "paper/technology_disruption_index.md",
     "admissions/common_app_activity.md",
     "admissions/research_statement.md",
+    "admissions/zenodo_deposit.md",
     "results/regression_results.csv",
     "results/research_report.md",
     "results/extra_tests.json",
@@ -48,7 +50,7 @@ def main() -> None:
         readme = (
             f"Technology Disruption Index — research archive ({date.today().isoformat()})\n"
             "Predictive associations only. Reproduce with: python run_pipeline.py --offline\n"
-            "Site: https://quantify.vercel.app\n"
+            "Site: https://quantify-three-zeta.vercel.app\n"
             "Code: https://github.com/UmarovMirjalol/quantify\n"
         )
         z.writestr("ARCHIVE_README.txt", readme)

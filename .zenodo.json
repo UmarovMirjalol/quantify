@@ -1,0 +1,34 @@
+{
+  "title": "Technology Disruption Index",
+  "description": "An open, reproducible company-year proxy of technology-disruption exposure for SEC registrants, combining US patent grants and startup-ecosystem activity, with predictive panel tests for approximate Tobin's Q and related valuations. Associations are not causal; firm fixed effects are approximately zero. Reproduce with: python run_pipeline.py --offline.",
+  "upload_type": "software",
+  "publication_date": "2026-11-30",
+  "creators": [
+    {
+      "name": "Umarov, Mirjalol",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "keywords": [
+    "technological disruption",
+    "patents",
+    "Tobin's Q",
+    "startups",
+    "SEC",
+    "panel data"
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/UmarovMirjalol/quantify",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://quantify-three-zeta.vercel.app",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
