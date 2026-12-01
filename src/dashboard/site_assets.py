@@ -53,7 +53,7 @@ def og_image(path: Path, n_companies: str, years: str) -> None:
     d.text((188, 72), "Technology Disruption Index", font=font(42, True), fill=INK)
     d.text((188, 124), f"{n_companies} SEC firms  ·  {years}  ·  3.1M patents",
            font=font(24), fill=(90, 101, 120))
-    # shock split: +4.2% vs ≈0%
+    # shock split: +4.5% vs ≈0%
     d.rounded_rectangle([72, 220, 560, 520], radius=22, fill=(255, 255, 255), outline=(213, 221, 230))
     d.rounded_rectangle([640, 220, 1128, 520], radius=22, fill=INK)
     d.text((104, 260), "vs industry peers", font=font(22), fill=(90, 101, 120))
