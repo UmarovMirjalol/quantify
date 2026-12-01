@@ -8,7 +8,7 @@ Do equity markets assign higher valuations to firms with greater measured exposu
 
 ## 2. Measurement
 
-Universe: **13,825** SEC registrants (tickers + historical XBRL filers + high-patent foreign SEC issuers). Index years **2013–2024**. Patent component: **3.0M** US grants (2000–2024) linked to **4,399** companies via Ma (2025) PatentsView–Compustat links, with volume, momentum, forward-citation quality, and CPC tech-focus. Startup component: accelerator cohorts (~19,820 startups) mapped to industries through documented SIC rules plus exact legal-name matches. TDI is the average of available components on a 0–100 scale. Missing patent links are never coded as zero.
+Universe: **13,870** SEC registrants (tickers + historical XBRL filers + high-patent foreign SEC issuers). Index years **2013–2024**. Patent component: **3.0M** US grants (2000–2024) linked to **4,444** companies via Ma (2025) PatentsView–Compustat links, with volume, momentum, forward-citation quality, and CPC tech-focus. Startup component: accelerator cohorts (~19,820 startups) mapped to industries through documented SIC rules plus exact legal-name matches. TDI is the average of available components on a 0–100 scale. Missing patent links are never coded as zero.
 
 Approximate Tobin’s Q uses SEC EntityPublicFloat as market equity (SEC publishes no prices): Q = (public_float + debt − cash) / assets, winsorized in regressions.
 
@@ -18,7 +18,7 @@ Main specification (predictive): ln Q_{i,t+1} = β · (TDI_{i,t}/10) + γ ln(ass
 
 ## 4. Main result
 
-With industry×year FE, a 10-point higher TDI is associated with **+4.2%** higher next-year Tobin’s Q (coef 0.0409***, N = 54051, 8277 firms). Public float: +6.3%; market-to-book: +4.9%.
+With industry×year FE, a 10-point higher TDI is associated with **+4.5%** higher next-year Tobin’s Q (coef 0.0437***, N = 54057, 8283 firms). Public float: +5.5%; market-to-book: +4.7%.
 
 ### The result that matters for interpretation
 
@@ -30,19 +30,19 @@ Nested horse race on the same firm-years (SIC2×year FE, size control, winsorize
 
 | Spec | Regressor | Coef | Approx % | N |
 |---|---|---|---|---|
-| `rd_only` | rd_assets_10pp | 0.0354 | +3.6% | 22,932 |
-| `tdi_only_rd_sample` | technology_disruption_index | 0.0499 | +5.1% | 22,932 |
-| `tdi_and_rd` | technology_disruption_index | 0.0411 | +4.2% | 22,932 |
-| `tdi_and_rd` | rd_assets_10pp | 0.0348 | +3.5% | 22,932 |
-| `quality_and_rd` | quality_score | 0.0818 | +8.5% | 18,403 |
-| `quality_and_rd` | rd_assets_10pp | 0.0343 | +3.5% | 18,403 |
+| `rd_only` | rd_assets_10pp | 0.0354 | +3.6% | 22,937 |
+| `tdi_only_rd_sample` | technology_disruption_index | 0.0545 | +5.6% | 22,937 |
+| `tdi_and_rd` | technology_disruption_index | 0.0454 | +4.6% | 22,937 |
+| `tdi_and_rd` | rd_assets_10pp | 0.0348 | +3.5% | 22,937 |
+| `quality_and_rd` | quality_score | 0.0818 | +8.5% | 18,408 |
+| `quality_and_rd` | rd_assets_10pp | 0.0343 | +3.5% | 18,408 |
 
 If TDI survives next to R&D intensity, it is not just a relabeling of research spending. If it collapses, the honest reading is that patents/startups largely proxy the same innovative intensity markets already see in R&D.
 
 ## 6. Other diagnostics (pre-specified)
 
-- Matched peers (top vs bottom TDI tercile within industry-year, nearest neighbor on ln assets): **+31.4%** Q gap (12,487 pairs).
-- First entry into the top TDI quintile → next-year Δln Q: **+2.2%** (7,436 events).
+- Matched peers (top vs bottom TDI tercile within industry-year, nearest neighbor on ln assets): **+41.1%** Q gap (12,191 pairs).
+- First entry into the top TDI quintile → next-year Δln Q: **+2.4%** (7,404 events).
 - Firm-FE AR(1) of TDI: **0.54** (persistent ranks).
 - Placebo: TDI shuffled within industry-year; the real coefficient is an extreme outlier in 1,000 draws (see `results/extra_tests.json`).
 

@@ -57,7 +57,7 @@ def og_image(path: Path, n_companies: str, years: str) -> None:
     d.rounded_rectangle([72, 220, 560, 520], radius=22, fill=(255, 255, 255), outline=(213, 221, 230))
     d.rounded_rectangle([640, 220, 1128, 520], radius=22, fill=INK)
     d.text((104, 260), "vs industry peers", font=font(22), fill=(90, 101, 120))
-    d.text((104, 310), "+4.2%", font=font(96, True), fill=TEAL)
+    d.text((104, 310), "+4.5%", font=font(96, True), fill=TEAL)
     d.text((104, 430), "next-year Tobin's Q", font=font(26), fill=(71, 85, 105))
     d.text((672, 260), "same firm over time", font=font(22), fill=(148, 163, 184))
     d.text((672, 310), "~0%", font=font(96, True), fill=(226, 232, 240))

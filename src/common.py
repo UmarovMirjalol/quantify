@@ -72,12 +72,21 @@ class SecClient:
 # IO
 # ---------------------------------------------------------------------------
 def write_csv(df: pd.DataFrame, path: Path, **kwargs) -> None:
-    """Atomic CSV write (write to temp file, then replace)."""
+    """Atomic CSV write (write to temp file, then replace). Retries on Windows locks."""
+    import time
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     df.to_csv(tmp, index=False, **kwargs)
-    tmp.replace(path)
+    last = None
+    for i in range(8):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError as e:
+            last = e
+            time.sleep(0.4 * (i + 1))
+    raise last
 
 
 def normalize_cik(series: pd.Series) -> pd.Series:

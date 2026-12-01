@@ -8,17 +8,17 @@ Not a feature list.
 I wanted to know whether public markets already price a firm’s exposure to technological
 disruption before that exposure shows up in revenue or investment. That is a measurement
 problem first: “disruption” is not in Compustat. I built an open Technology Disruption
-Index for the SEC registrant universe — now about 13,800 companies, 2013–2024 — by
+Index for the SEC registrant universe — now about 13,870 companies, 2013–2024 — by
 combining two imperfect signals I could defend in public data: US patent grants linked to
-firms (about 3.1 million grants after expanding the window and the gvkey–CIK map) and
-accelerator startup activity in the technology domains of each firm’s industry, plus a
-small set of exact legal-name matches. Missing patent links stay missing; I never code
-them as zero.
+firms (about 3.2 million grants after expanding the window, the gvkey–CIK map, and more
+high-patent SEC filers) and accelerator startup activity in the technology domains of
+each firm’s industry, plus a small set of exact legal-name matches. Missing patent links
+stay missing; I never code them as zero.
 
 The predictive test is simple on purpose. Index at t, approximate Tobin’s Q at t+1
 (SEC public float standing in for market equity), control for size, absorb
 industry×year conditions, cluster by firm. A ten-point higher index lines up with about
-**+4.2%** higher next-year Q versus industry peers. Public float and market-to-book move
+**+4.5%** higher next-year Q versus industry peers. Public float and market-to-book move
 the same way. Placebos that shuffle the index inside industry-years do not reproduce the
 result.
 

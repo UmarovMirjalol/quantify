@@ -1,16 +1,16 @@
-# Do Markets Price Technology Exposure Before Fundamentals? Evidence from a Technology Disruption Index for 13,825 U.S.-Listed Companies
+# Do Markets Price Technology Exposure Before Fundamentals? Evidence from a Technology Disruption Index for 13,870 U.S.-Listed Companies
 
 *Draft research paper. All figures are generated automatically from the project pipeline.*
 
 ## Abstract
 
-I construct a reproducible, company-year Technology Disruption Index (TDI) for 13,825 SEC-registered
+I construct a reproducible, company-year Technology Disruption Index (TDI) for 13,870 SEC-registered
 public companies over 2013-2024. The index combines (i) patent volume and momentum and (ii) the intensity of
 startup activity, measured across 19,820 accelerator-backed startups, in the technology domains
 in which each company operates. Linking the index to SEC XBRL fundamentals, I test whether technology exposure
 predicts market valuation before it predicts revenue growth, R&D intensity and capital expenditure. A 10-point
 higher index is associated with about 3.0% higher public float one year later (p < 0.001)
-and with 0.66 percentage points higher revenue growth (p < 0.001), controlling for
+and with 0.62 percentage points higher revenue growth (p < 0.001), controlling for
 size and year effects. The robustness of these associations differs across fixed-effect specifications (see Table 1). Because patent data currently cover few firms,
 the index is mainly an industry-level exposure measure; results are predictive associations, not causal effects.
 
@@ -32,7 +32,7 @@ and documented; (3) results are reported for every specification, without select
 ## 2. Data
 
 **Company universe.** SEC's public ticker list, cleaned of ETFs, funds, warrants, units and SPAC shells, and
-collapsed to one record per Central Index Key (CIK): 13,825 companies. Industry (SIC), country and entity type
+collapsed to one record per Central Index Key (CIK): 13,870 companies. Industry (SIC), country and entity type
 come from the SEC submissions API.
 
 **Startups.** 19,820 unique startups from seven accelerators (Y Combinator, Techstars, Plug and Play,
@@ -43,11 +43,11 @@ Semiconductors, Energy, Quantum) using word-bounded keyword rules on tags and de
 **Patents.** U.S. utility patent grants from USPTO PatentsView (release 2026-04-10), linked to public firms by the
 open patent-firm linkage of Ma (2025, *Review of Financial Studies*) and from Compustat identifiers to SEC CIKs via the
 `farr` gvkey-CIK table. Patents are counted by grant year. Patent data are available for
-4,474 companies; firms without a link (mostly small or historical registrants) have a missing,
+4,519 companies; firms without a link (mostly small or historical registrants) have a missing,
 not zero, patent component.
 
 **Fundamentals.** Revenue, total assets, R&D, capital expenditure, cash, long-term debt and public float from the
-SEC XBRL frames API for 12,550 companies. Market capitalisation is not used because SEC does
+SEC XBRL frames API for 12,554 companies. Market capitalisation is not used because SEC does
 not publish prices; public float (the market value of non-affiliate equity reported by the company) is the
 valuation measure.
 
@@ -58,15 +58,15 @@ from documented SIC-to-category rules (1 = core activity, 0.5 = adjacent industr
 from the company's legal name. Category activity in year t is intensity(c,t) = log(1+n(c,t)) / log(1+N(t)), where n
 counts startups of category c in cohorts t-2..t. The company's raw activity is the exposure-weighted sum, converted to a
 within-year percentile (0-100). Companies whose industry is known but not linked to any category score 0
-(4,898 firms, flagged); companies without a usable industry code are missing
-(1,368 firms).
+(4,405 firms, flagged); companies without a usable industry code are missing
+(1,340 firms).
 
 **Patent score.** volume score = 100 * log(1+patents) / log(1+10,000); momentum = (recent 3-year mean + 1) / (previous
 3-year mean + 1), mapped to 0-100 through log2; patent score = average of the two. Only complete patent years are used.
 
 **Index.** TDI = weighted average of available components (default 50/50), with the number of available components
 and a coverage score reported for every company-year. In 2024, the index is available for
-12,754 companies (mean 27.5, median 18.0).
+12,801 companies (mean 29.2, median 23.8).
 
 **Empirical model.** For outcome Y and horizon h:
 
@@ -83,15 +83,15 @@ at 1%/99% by year. Non-operating entities are excluded.
 
 | Outcome (t+1) | Year FE | Year + SIC2 FE | SIC2 x year FE | Firm + year FE | N obs | N firms |
 |---|---|---|---|---|---|---|
-| M1: ln public float | 0.0296***<br>(0.0061) | 0.0541***<br>(0.0087) | 0.0608***<br>(0.0093) | -0.0064<br>(0.0114) | 57,689 | 8,501 |
-| M1b: valuation change | 0.0093***<br>(0.0025) | 0.0145***<br>(0.0039) | 0.0186***<br>(0.0042) | -0.0115<br>(0.0095) | 53,187 | 7,944 |
-| M2: revenue growth | 0.0066***<br>(0.0010) | 0.0071***<br>(0.0015) | 0.0070***<br>(0.0015) | -0.0071<br>(0.0056) | 55,732 | 8,626 |
-| M3: R&D / assets | 0.0204***<br>(0.0029) | 0.0225***<br>(0.0041) | 0.0227***<br>(0.0042) | 0.0125*<br>(0.0070) | 29,383 | 4,560 |
-| M4: CAPEX / assets | -0.0032***<br>(0.0001) | -0.0004**<br>(0.0002) | -0.0003*<br>(0.0002) | 0.0001<br>(0.0003) | 54,353 | 8,351 |
+| M1: ln public float | 0.0296***<br>(0.0061) | 0.0469***<br>(0.0091) | 0.0532***<br>(0.0098) | -0.0063<br>(0.0116) | 57,696 | 8,508 |
+| M1b: valuation change | 0.0090***<br>(0.0025) | 0.0110***<br>(0.0040) | 0.0148***<br>(0.0043) | -0.0109<br>(0.0097) | 53,194 | 7,951 |
+| M2: revenue growth | 0.0062***<br>(0.0010) | 0.0062***<br>(0.0016) | 0.0061***<br>(0.0016) | -0.0063<br>(0.0057) | 55,739 | 8,633 |
+| M3: R&D / assets | 0.0182***<br>(0.0030) | 0.0213***<br>(0.0044) | 0.0214***<br>(0.0045) | 0.0123*<br>(0.0070) | 29,388 | 4,565 |
+| M4: CAPEX / assets | -0.0028***<br>(0.0001) | 0.0001<br>(0.0002) | 0.0002<br>(0.0002) | 0.0001<br>(0.0003) | 54,359 | 8,357 |
 
 With year effects, a 10-point higher index is associated with about 3.0% higher public float
 one year later (p < 0.001). The valuation-change model (M1b), which conditions on current public float,
-yields a coefficient of 0.0093 (p < 0.001), i.e. the index is also associated with subsequent
+yields a coefficient of 0.0090 (p < 0.001), i.e. the index is also associated with subsequent
 valuation *changes*, not only levels. Comparing firms within the same two-digit industry, and absorbing
 industry-specific annual shocks (SIC2 x year), makes a pure sector-cycle explanation less likely, although it
 cannot rule out other omitted firm characteristics.
@@ -102,21 +102,21 @@ Table 1 shows how the associations change when comparing firms within industries
 
 | Outcome | t+1 | t+2 | t+3 |
 |---|---|---|---|
-| M1: ln public float | 0.0296***<br>(0.0061) | 0.0301***<br>(0.0066) | 0.0274***<br>(0.0073) |
-| M1b: valuation change | 0.0093***<br>(0.0025) | 0.0124***<br>(0.0037) | 0.0130***<br>(0.0048) |
-| M2: revenue growth | 0.0066***<br>(0.0010) | 0.0051***<br>(0.0010) | 0.0043***<br>(0.0011) |
-| M3: R&D / assets | 0.0204***<br>(0.0029) | 0.0194***<br>(0.0031) | 0.0186***<br>(0.0031) |
-| M4: CAPEX / assets | -0.0032***<br>(0.0001) | -0.0031***<br>(0.0001) | -0.0031***<br>(0.0001) |
+| M1: ln public float | 0.0296***<br>(0.0061) | 0.0297***<br>(0.0066) | 0.0276***<br>(0.0073) |
+| M1b: valuation change | 0.0090***<br>(0.0025) | 0.0114***<br>(0.0037) | 0.0122***<br>(0.0047) |
+| M2: revenue growth | 0.0062***<br>(0.0010) | 0.0046***<br>(0.0010) | 0.0040***<br>(0.0010) |
+| M3: R&D / assets | 0.0182***<br>(0.0030) | 0.0176***<br>(0.0032) | 0.0165***<br>(0.0032) |
+| M4: CAPEX / assets | -0.0028***<br>(0.0001) | -0.0028***<br>(0.0001) | -0.0028***<br>(0.0002) |
 
 **Table 3. Robustness** (year FE, t+1)
 
 | Outcome | Unwinsorized ratios | Excl. largest 10% | Tech-linked industries only | Startup component only |
 |---|---|---|---|---|
-| M1: ln public float | n/a | 0.0297***<br>(0.0062) | 0.0508***<br>(0.0089) | 0.0163***<br>(0.0050) |
-| M1b: valuation change | n/a | 0.0095***<br>(0.0026) | 0.0152***<br>(0.0037) | 0.0051**<br>(0.0020) |
-| M2: revenue growth | 0.0066***<br>(0.0012) | 0.0072***<br>(0.0011) | 0.0067***<br>(0.0014) | 0.0049***<br>(0.0008) |
-| M3: R&D / assets | -0.0811<br>(0.1245) | 0.0212***<br>(0.0031) | 0.0142***<br>(0.0040) | 0.0130***<br>(0.0019) |
-| M4: CAPEX / assets | -0.0182<br>(0.0173) | -0.0031***<br>(0.0001) | -0.0020***<br>(0.0002) | -0.0026***<br>(0.0001) |
+| M1: ln public float | n/a | 0.0290***<br>(0.0062) | 0.0483***<br>(0.0085) | 0.0165***<br>(0.0051) |
+| M1b: valuation change | n/a | 0.0090***<br>(0.0026) | 0.0144***<br>(0.0036) | 0.0050**<br>(0.0020) |
+| M2: revenue growth | 0.0060***<br>(0.0011) | 0.0068***<br>(0.0011) | 0.0055***<br>(0.0014) | 0.0046***<br>(0.0008) |
+| M3: R&D / assets | -0.0777<br>(0.1314) | 0.0188***<br>(0.0031) | 0.0109***<br>(0.0040) | 0.0110***<br>(0.0019) |
+| M4: CAPEX / assets | -0.0209<br>(0.0187) | -0.0027***<br>(0.0001) | -0.0020***<br>(0.0002) | -0.0023***<br>(0.0001) |
 
 ## 5. Discussion
 
@@ -124,13 +124,13 @@ The evidence does not show a uniform pattern across specifications, so it neithe
 
 First, the within-firm variation of the index comes from shifts in the composition of accelerator cohorts, an
 industry-level signal; it does not identify firm-specific innovation. Second, the R&D result is sensitive to extreme
-values: without winsorisation its coefficient is -0.081 (p = 0.515). Third, 108 of
+values: without winsorisation its coefficient is -0.078 (p = 0.554). Third, 109 of
 138 estimated coefficients have p < 0.05; consistent patterns across specifications are more informative than
 any single p-value.
 
 ## 6. Limitations
 
-1. Patent data currently cover 4474 companies, so the index is predominantly the startup component.
+1. Patent data currently cover 4519 companies, so the index is predominantly the startup component.
 2. The SIC-to-technology mapping is expert judgement, documented rule by rule, not an estimated model; SIC codes are current rather than historical.
 3. Accelerator data over-represent software and U.S. startups.
 4. The universe consists of currently listed firms (survivorship bias).
@@ -139,7 +139,7 @@ any single p-value.
 
 ## 7. Conclusion
 
-A transparent technology-exposure index covering 13,825 listed companies is associated with subsequent
+A transparent technology-exposure index covering 13,870 listed companies is associated with subsequent
 valuations and fundamentals in the ways summarised in Tables 1-3. The robustness of these associations differs across fixed-effect specifications (see Table 1). Extending patent coverage to the full universe would turn the index into a firm-specific
 measure and allow a sharper test of whether markets price technological disruption before fundamentals.
 

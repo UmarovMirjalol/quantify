@@ -6,67 +6,67 @@ Pre-specified dose–response, horse races, long differences, jump events, match
 
 | Decile | coef | 95% CI | % | N | mean TDI |
 |---|---|---|---|---|---|
-| 2 | 0.0628 | [-0.0492, 0.1748] | +6.5% | 10,815 | 0.0 |
-| 3 | 0.1645 | [0.0388, 0.2902] | +17.9% | 10,813 | 5.4 |
-| 4 | 0.1230 | [-0.0158, 0.2619] | +13.1% | 10,814 | 12.7 |
-| 5 | 0.3054 | [0.1461, 0.4648] | +35.7% | 10,816 | 21.2 |
-| 6 | -0.0338 | [-0.2784, 0.2109] | -3.3% | 10,813 | 34.0 |
-| 7 | -0.1748 | [-0.5221, 0.1725] | -16.0% | 10,812 | 39.2 |
-| 8 | -0.1263 | [-0.4140, 0.1614] | -11.9% | 10,815 | 48.0 |
-| 9 | 0.1439 | [-0.1686, 0.4564] | +15.5% | 10,813 | 59.2 |
-| 10 | 0.3392 | [0.0300, 0.6483] | +40.4% | 10,820 | 81.2 |
+| 2 | 0.1095 | [-0.0028, 0.2219] | +11.6% | 10,816 | 0.8 |
+| 3 | 0.1755 | [0.0409, 0.3102] | +19.2% | 10,815 | 7.7 |
+| 4 | 0.3568 | [0.1806, 0.5329] | +42.9% | 10,815 | 14.9 |
+| 5 | 0.1694 | [-0.0161, 0.3549] | +18.5% | 10,818 | 25.3 |
+| 6 | -0.0560 | [-0.3763, 0.2643] | -5.4% | 10,815 | 35.5 |
+| 7 | -0.1531 | [-0.4868, 0.1806] | -14.2% | 10,813 | 39.7 |
+| 8 | -0.1402 | [-0.4485, 0.1680] | -13.1% | 10,817 | 50.1 |
+| 9 | 0.2955 | [-0.0367, 0.6277] | +34.4% | 10,814 | 61.0 |
+| 10 | 0.3892 | [0.0490, 0.7293] | +47.6% | 10,822 | 83.0 |
 
 ## Horse races
 
 Nested R&D specs (`rd_only`, `tdi_only_rd_sample`, `tdi_and_rd`) share one sample. `rd_assets_10pp` is winsorized R&D/assets × 10 (per +10 percentage points).
 
-### `patent_vs_startup` (N=26,845)
-- patent_score: 0.0776 [0.0625, 0.0927] (+8.1%)
-- startup_score: 0.0043 [-0.0137, 0.0224] (+0.4%)
+### `patent_vs_startup` (N=26,851)
+- patent_score: 0.0790 [0.0638, 0.0941] (+8.2%)
+- startup_score: -0.0046 [-0.0241, 0.0149] (-0.5%)
 
-### `quality_focus_startup` (N=26,845)
-- quality_score: 0.1091 [0.0924, 0.1257] (+11.5%)
-- tech_focus_score: -0.0046 [-0.0112, 0.0020] (-0.5%)
-- startup_score: 0.0056 [-0.0122, 0.0233] (+0.6%)
+### `quality_focus_startup` (N=26,851)
+- quality_score: 0.1095 [0.0928, 0.1261] (+11.6%)
+- tech_focus_score: -0.0039 [-0.0105, 0.0027] (-0.4%)
+- startup_score: -0.0037 [-0.0230, 0.0156] (-0.4%)
 
-### `quality_focus_breadth_startup` (N=11,003)
-- quality_score: 0.0892 [0.0666, 0.1119] (+9.3%)
-- tech_focus_score: -0.0034 [-0.0186, 0.0118] (-0.3%)
-- tech_breadth_score: 0.0141 [-0.0147, 0.0430] (+1.4%)
-- startup_score: 0.0078 [-0.0169, 0.0325] (+0.8%)
+### `quality_focus_breadth_startup` (N=11,009)
+- quality_score: 0.0915 [0.0689, 0.1141] (+9.6%)
+- tech_focus_score: -0.0007 [-0.0158, 0.0144] (-0.1%)
+- tech_breadth_score: 0.0138 [-0.0150, 0.0426] (+1.4%)
+- startup_score: -0.0104 [-0.0376, 0.0168] (-1.0%)
 
-### `rd_only` (N=22,932)
+### `rd_only` (N=22,937)
 - rd_assets_10pp: 0.0354 [0.0304, 0.0404] (+3.6%)
 
-### `tdi_only_rd_sample` (N=22,932)
-- technology_disruption_index: 0.0499 [0.0270, 0.0729] (+5.1%)
+### `tdi_only_rd_sample` (N=22,937)
+- technology_disruption_index: 0.0545 [0.0299, 0.0791] (+5.6%)
 
-### `tdi_and_rd` (N=22,932)
-- technology_disruption_index: 0.0411 [0.0192, 0.0631] (+4.2%)
+### `tdi_and_rd` (N=22,937)
+- technology_disruption_index: 0.0454 [0.0218, 0.0690] (+4.6%)
 - rd_assets_10pp: 0.0348 [0.0298, 0.0398] (+3.5%)
 
-### `quality_and_rd` (N=18,403)
-- quality_score: 0.0818 [0.0633, 0.1003] (+8.5%)
+### `quality_and_rd` (N=18,408)
+- quality_score: 0.0818 [0.0634, 0.1003] (+8.5%)
 - rd_assets_10pp: 0.0343 [0.0269, 0.0417] (+3.5%)
 
-### `log_cites_and_rd` (N=18,403)
-- log_citation_count: 0.0755 [0.0585, 0.0926] (—)
+### `log_cites_and_rd` (N=18,408)
+- log_citation_count: 0.0756 [0.0585, 0.0926] (—)
 - rd_assets_10pp: 0.0343 [0.0269, 0.0417] (+3.5%)
 
 ## Long difference
 
-- `long_diff_3y_year`: -0.0020 (-0.2%), N=31,550
-- `long_diff_3y_firm_year`: -0.0131 (-1.3%), N=31,550
+- `long_diff_3y_year`: -0.0040 (-0.4%), N=31,550
+- `long_diff_3y_firm_year`: -0.0128 (-1.3%), N=31,550
 
 ## Jump into top quintile
 
-- Events: 7,436; coef 0.0218 (+2.2%), N=37,470
+- Events: 7,404; coef 0.0237 (+2.4%), N=37,470
 
 ## Matched peers (top vs bottom tercile)
 
-- 12,487 pairs; gap 0.2733 (+31.4%), caliper |Δln assets| ≤ 0.5
+- 12,191 pairs; gap 0.3445 (+41.1%), caliper |Δln assets| ≤ 0.5
 
 ## Persistence & variance
 
-- AR(1) of TDI (firm FE): 0.543 [0.537, 0.549]
-- Between-firm share of TDI variance: 93.5%; within: 6.5%
+- AR(1) of TDI (firm FE): 0.541 [0.535, 0.547]
+- Between-firm share of TDI variance: 93.9%; within: 6.1%

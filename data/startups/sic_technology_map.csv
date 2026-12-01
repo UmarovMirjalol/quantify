@@ -1,6 +1,6 @@
 sic,sic_description,n_companies,categories,rules
 0,,3,,
-100,Agricultural Production-Crops,55,,
+100,Agricultural Production-Crops,56,,
 200,Agricultural Prod-Livestock & Animal Specialties,8,,
 700,Agricultural Services,18,,
 800,Forestry,1,,
@@ -22,13 +22,13 @@ sic,sic_description,n_companies,categories,rules
 1623,"Water, Sewer, Pipeline, Comm & Power Line Construction",11,,
 1700,Construction - Special Trade Contractors,40,,
 1731,Electrical Work,6,,
-2000,Food and Kindred Products,40,,
+2000,Food and Kindred Products,41,,
 2011,Meat Packing Plants,4,,
 2013,Sausages & Other Prepared Meat Products,3,,
 2015,Poultry Slaughtering and Processing,3,,
 2020,Dairy Products,8,,
 2024,Ice Cream & Frozen Desserts,4,,
-2030,"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",9,,
+2030,"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",10,,
 2033,"Canned, Fruits, Veg, Preserves, Jams & Jellies",3,,
 2040,Grain Mill Products,13,,
 2050,Bakery Products,4,,
@@ -77,23 +77,23 @@ sic,sic_description,n_companies,categories,rules
 2761,Manifold Business Forms,1,,
 2771,Greeting Cards,2,,
 2780,"Blankbooks, Looseleaf Binders & Bookbindg & Relatd Work",2,,
-2800,Chemicals & Allied Products,28,,
-2810,Industrial Inorganic Chemicals,22,Energy=0.5; Biotech=0.5,Industrial inorganic / plastics (materials)
-2820,"Plastic Material, Synth Resin/Rubber, Cellulos (No Glass)",7,Energy=0.5; Biotech=0.5,Industrial inorganic / plastics (materials)
-2821,"Plastic Materials, Synth Resins & Nonvulcan Elastomers",21,Energy=0.5; Biotech=0.5,Industrial inorganic / plastics (materials)
+2800,Chemicals & Allied Products,29,Biotech=0.5; Energy=0.5,Chemicals & plastics (materials / specialty chem)
+2810,Industrial Inorganic Chemicals,23,Energy=0.5; Biotech=0.5,Industrial inorganic / plastics (materials) | Chemicals & plastics (materials / specialty chem)
+2820,"Plastic Material, Synth Resin/Rubber, Cellulos (No Glass)",7,Energy=0.5; Biotech=0.5,Industrial inorganic / plastics (materials) | Chemicals & plastics (materials / specialty chem)
+2821,"Plastic Materials, Synth Resins & Nonvulcan Elastomers",22,Energy=0.5; Biotech=0.5,Industrial inorganic / plastics (materials) | Chemicals & plastics (materials / specialty chem)
 2833,Medicinal Chemicals & Botanical Products,86,Biotech=1.0,"Drugs, biologicals, in-vitro diagnostics"
-2834,Pharmaceutical Preparations,997,Biotech=1.0,"Drugs, biologicals, in-vitro diagnostics"
+2834,Pharmaceutical Preparations,1002,Biotech=1.0,"Drugs, biologicals, in-vitro diagnostics"
 2835,In Vitro & In Vivo Diagnostic Substances,40,Biotech=1.0,"Drugs, biologicals, in-vitro diagnostics"
-2836,"Biological Products, (No Diagnostic Substances)",278,Biotech=1.0,"Drugs, biologicals, in-vitro diagnostics"
+2836,"Biological Products, (No Diagnostic Substances)",279,Biotech=1.0,"Drugs, biologicals, in-vitro diagnostics"
 2840,"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",13,,
 2842,"Specialty Cleaning, Polishing and Sanitation Preparations",7,,
 2844,"Perfumes, Cosmetics & Other Toilet Preparations",43,,
 2851,"Paints, Varnishes, Lacquers, Enamels & Allied Prods",8,,
 2860,Industrial Organic Chemicals,71,Energy=0.5,Industrial organic chemicals (incl. biofuels)
-2870,Agricultural Chemicals,29,,
+2870,Agricultural Chemicals,30,Biotech=0.5; Energy=0.5,Agricultural chemicals (agtech / bio inputs)
 2890,Miscellaneous Chemical Products,21,,
 2891,Adhesives & Sealants,2,,
-2911,Petroleum Refining,38,Energy=0.5,Petroleum refining
+2911,Petroleum Refining,39,Energy=0.5,Petroleum refining
 2990,Miscellaneous Products of  Petroleum & Coal,3,,
 3011,Tires & Inner Tubes,3,,
 3021,Rubber & Plastics Footwear,5,,
@@ -115,10 +115,10 @@ sic,sic_description,n_companies,categories,rules
 3272,"Concrete Products, Except Block & Brick",7,,
 3281,Cut Stone & Stone Products,2,,
 3290,"Abrasive, Asbestos & Misc Nonmetallic Mineral Prods",5,,
-3310,"Steel Works, Blast Furnaces & Rolling & Finishing Mills",9,,
+3310,"Steel Works, Blast Furnaces & Rolling & Finishing Mills",10,,
 3312,"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",20,,
 3317,Steel Pipe & Tubes,4,,
-3320,Iron & Steel Foundries,1,,
+3320,Iron & Steel Foundries,2,,
 3330,Primary Smelting & Refining of  Nonferrous Metals,3,,
 3334,Primary Production of  Aluminum,4,,
 3341,Secondary Smelting & Refining of  Nonferrous Metals,3,,
@@ -145,26 +145,27 @@ sic,sic_description,n_companies,categories,rules
 3523,Farm Machinery & Equipment,12,,
 3524,Lawn & Garden Tractors & Home Lawn & Gardens Equip,1,,
 3530,"Construction, Mining & Materials Handling Machinery & Equip",4,,
-3531,Construction Machinery & Equip,11,,
+3531,Construction Machinery & Equip,12,,
 3532,Mining Machinery & Equip (No Oil & Gas Field Mach & Equip),1,,
-3533,Oil & Gas Field Machinery & Equipment,30,,
+3533,Oil & Gas Field Machinery & Equipment,30,Energy=0.5; Robotics=0.5,Oil & gas field machinery (energy equipment)
 3537,"Industrial Trucks, Tractors, Trailors & Stackers",2,,
-3540,Metalworkg Machinery & Equipment,9,Robotics=0.5,Metalworking machinery
+3540,Metalworkg Machinery & Equipment,10,Robotics=0.5,Metalworking machinery
 3541,"Machine Tools, Metal Cutting Types",2,Robotics=0.5,Metalworking machinery
-3550,Special Industry Machinery (No Metalworking Machinery),5,,
+3550,Special Industry Machinery (No Metalworking Machinery),6,,
 3555,Printing Trades Machinery & Equipment,2,,
-3559,"Special Industry Machinery, NEC",32,Semiconductors=0.5; Robotics=0.5,Special industry machinery (incl. semiconductor equipment)
+3559,"Special Industry Machinery, NEC",33,Semiconductors=0.5; Robotics=0.5,Special industry machinery (incl. semiconductor equipment)
 3560,General Industrial Machinery & Equipment,11,Robotics=0.5,General industrial machinery
 3561,Pumps & Pumping Equipment,8,Robotics=0.5,General industrial machinery
-3562,Ball & Roller Bearings,2,Robotics=0.5,General industrial machinery
+3562,Ball & Roller Bearings,3,Robotics=0.5,General industrial machinery
 3564,Industrial & Commercial Fans & Blowers & Air Purifing Equip,10,Robotics=0.5,General industrial machinery
 3567,Industrial Process Furnaces & Ovens,1,Robotics=0.5,General industrial machinery
 3569,"General Industrial Machinery & Equipment, NEC",23,Robotics=0.5,General industrial machinery
-3570,Computer & office Equipment,8,Cloud=0.5; Semiconductors=0.5,Computer & office equipment
-3571,Electronic Computers,13,Cloud=0.5; Semiconductors=0.5; AI=0.5,Computer & office equipment | Electronic computers
-3572,Computer Storage Devices,11,Cloud=0.5; Semiconductors=0.5,Computer & office equipment | Computer storage devices
-3576,Computer Communications Equipment,25,Cloud=0.5; Semiconductors=0.5; Cybersecurity=0.5,Computer & office equipment | Computer communications equipment
-3577,"Computer Peripheral Equipment, NEC",30,Cloud=0.5; Semiconductors=0.5,Computer & office equipment
+3570,Computer & office Equipment,10,Cloud=0.5; Semiconductors=0.5,Computer & office equipment
+3571,Electronic Computers,14,Cloud=0.5; Semiconductors=0.5; AI=0.5,Computer & office equipment | Electronic computers
+3572,Computer Storage Devices,12,Cloud=0.5; Semiconductors=0.5,Computer & office equipment | Computer storage devices
+3575,Computer Terminals,1,Cloud=0.5; Semiconductors=0.5,Computer & office equipment
+3576,Computer Communications Equipment,26,Cloud=0.5; Semiconductors=0.5; Cybersecurity=0.5,Computer & office equipment | Computer communications equipment
+3577,"Computer Peripheral Equipment, NEC",31,Cloud=0.5; Semiconductors=0.5,Computer & office equipment
 3578,Calculating & Accounting Machines (No Electronic Computers),6,Cloud=0.5; Semiconductors=0.5; Fintech=0.5,"Computer & office equipment | Calculating & accounting machines (ATMs, POS)"
 3579,"Office Machines, NEC",1,Cloud=0.5; Semiconductors=0.5,Computer & office equipment
 3580,Refrigeration & Service Industry Machinery,11,,
@@ -174,26 +175,26 @@ sic,sic_description,n_companies,categories,rules
 3612,"Power, Distribution & Specialty Transformers",1,Energy=0.5,Electric transmission & distribution equipment
 3613,Switchgear & Switchboard Apparatus,3,Energy=0.5,Electric transmission & distribution equipment
 3620,Electrical Industrial Apparatus,21,Robotics=0.5; Energy=0.5,Electrical industrial apparatus
-3621,Motors & Generators,12,Robotics=0.5; Energy=0.5,Electrical industrial apparatus
+3621,Motors & Generators,13,Robotics=0.5; Energy=0.5,Electrical industrial apparatus
 3630,Household Appliances,10,,
 3634,Electric Housewares & Fans,6,,
 3640,Electric Lighting & Wiring Equipment,23,,
-3651,Household Audio & Video Equipment,16,Cloud=0.5; Semiconductors=0.5,Household audio/video & phonograph records (consumer electronics)
+3651,Household Audio & Video Equipment,18,Cloud=0.5; Semiconductors=0.5,Household audio/video & phonograph records (consumer electronics)
 3652,Phonograph Records & Prerecorded Audio Tapes & Disks,2,Cloud=0.5; Semiconductors=0.5,Household audio/video & phonograph records (consumer electronics)
-3661,Telephone & Telegraph Apparatus,23,Cloud=0.5,Communications equipment
-3663,Radio & Tv Broadcasting & Communications Equipment,53,Cloud=0.5; Semiconductors=0.5,Communications equipment | Radio & TV communications equipment
+3661,Telephone & Telegraph Apparatus,27,Cloud=0.5,Communications equipment
+3663,Radio & Tv Broadcasting & Communications Equipment,54,Cloud=0.5; Semiconductors=0.5,Communications equipment | Radio & TV communications equipment
 3669,"Communications Equipment, NEC",41,Cloud=0.5,Communications equipment
-3670,Electronic Components & Accessories,20,Semiconductors=0.5,Electronic components
+3670,Electronic Components & Accessories,21,Semiconductors=0.5,Electronic components
 3672,Printed Circuit Boards,18,Semiconductors=0.5,Electronic components
-3674,Semiconductors & Related Devices,179,Semiconductors=1.0; Energy=0.5,Semiconductors & related devices (includes solar cells) | Electronic components
+3674,Semiconductors & Related Devices,192,Semiconductors=1.0; Energy=0.5,Semiconductors & related devices (includes solar cells) | Electronic components
 3677,"Electronic Coils, Transformers & Other Inductors",3,Semiconductors=0.5,Electronic components
-3678,Electronic Connectors,4,Semiconductors=0.5,Electronic components
+3678,Electronic Connectors,5,Semiconductors=0.5,Electronic components
 3679,"Electronic Components, NEC",23,Semiconductors=0.5,Electronic components
 3690,"Miscellaneous Electrical Machinery, Equipment & Supplies",79,Energy=1.0,Misc. electrical equipment (incl. storage batteries)
 3695,Magnetic & Optical Recording Media,2,Energy=1.0,Misc. electrical equipment (incl. storage batteries)
-3711,Motor Vehicles & Passenger Car Bodies,55,Robotics=0.5; Energy=0.5,"Motor vehicles (autonomy, electrification)"
+3711,Motor Vehicles & Passenger Car Bodies,56,Robotics=0.5; Energy=0.5,"Motor vehicles (autonomy, electrification)"
 3713,Truck & Bus Bodies,8,Robotics=0.5; Energy=0.5,"Motor vehicles (autonomy, electrification)"
-3714,Motor Vehicle Parts & Accessories,75,Robotics=0.5; Energy=0.5,"Motor vehicles (autonomy, electrification)"
+3714,Motor Vehicle Parts & Accessories,76,Robotics=0.5; Energy=0.5,"Motor vehicles (autonomy, electrification)"
 3715,Truck Trailers,2,Robotics=0.5; Energy=0.5,"Motor vehicles (autonomy, electrification)"
 3716,Motor Homes,2,Robotics=0.5; Energy=0.5,"Motor vehicles (autonomy, electrification)"
 3720,Aircraft & Parts,5,Robotics=0.5,Aircraft & parts (incl. drones)
@@ -203,31 +204,31 @@ sic,sic_description,n_companies,categories,rules
 3730,Ship & Boat Building & Repairing,12,,
 3743,Railroad Equipment,7,,
 3751,"Motorcycles, Bicycles & Parts",14,,
-3760,Guided Missiles & Space Vehicles & Parts,16,Robotics=0.5,Guided missiles & space vehicles
+3760,Guided Missiles & Space Vehicles & Parts,17,Robotics=0.5,Guided missiles & space vehicles
 3790,Miscellaneous Transportation Equipment,10,,
 3812,"Search, Detection, Navigation, Guidance, Aeronautical Sys",18,Robotics=0.5,"Search, detection, navigation, guidance systems"
 3821,Laboratory Apparatus & Furniture,5,Biotech=0.5,Laboratory apparatus & furniture
-3822,Auto Controls For Regulating Residential & Comml Environments,3,,
+3822,Auto Controls For Regulating Residential & Comml Environments,3,Energy=0.5; Robotics=0.5,Environmental controls / automatic controls
 3823,"Industrial Instruments For Measurement, Display, and Control",25,Robotics=0.5,Industrial process-control instruments
 3824,Totalizing Fluid Meters & Counting Devices,2,,
-3825,Instruments For Meas & Testing of  Electricity & Elec Signals,16,Semiconductors=0.5,Instruments for measuring/testing electricity
+3825,Instruments For Meas & Testing of  Electricity & Elec Signals,17,Semiconductors=0.5,Instruments for measuring/testing electricity
 3826,Laboratory Analytical Instruments,42,Biotech=0.5,Laboratory analytical instruments
 3827,Optical Instruments & Lenses,11,Semiconductors=0.5,Optical instruments & lenses
 3829,"Measuring & Controlling Devices, NEC",28,Robotics=0.5,Measuring & controlling devices NEC
-3841,Surgical & Medical Instruments & Apparatus,249,Biotech=0.5,Medical/surgical/electromedical devices
+3841,Surgical & Medical Instruments & Apparatus,251,Biotech=0.5,Medical/surgical/electromedical devices
 3842,"Orthopedic, Prosthetic & Surgical Appliances & Supplies",54,Biotech=0.5,Medical/surgical/electromedical devices
 3843,Dental Equipment & Supplies,11,Biotech=0.5,Medical/surgical/electromedical devices
 3844,X-Ray Apparatus & Tubes & Related Irradiation Apparatus,8,Biotech=0.5,Medical/surgical/electromedical devices
 3845,Electromedical & Electrotherapeutic Apparatus,66,Biotech=0.5,Medical/surgical/electromedical devices
 3851,Ophthalmic Goods,8,,
-3861,Photographic Equipment & Supplies,8,,
+3861,Photographic Equipment & Supplies,10,,
 3873,"Watches, Clocks, Clockwork Operated Devices/Parts",2,,
 3910,"Jewelry, Silverware & Plated Ware",4,,
 3911,"Jewelry, Precious Metal",1,,
 3942,Dolls & Stuffed Toys,2,,
 3944,"Games, Toys & Children's Vehicles (No Dolls & Bicycles)",11,,
 3949,"Sporting & Athletic Goods, NEC",24,,
-3990,Miscellaneous Manufacturing Industries,27,,
+3990,Miscellaneous Manufacturing Industries,30,,
 4011,"Railroads, Line-Haul Operating",12,,
 4013,Railroad Switching & Terminal Establishments,1,,
 4100,Local & Suburban Transit & Interurban Hwy Passenger Trans,2,,
@@ -243,18 +244,18 @@ sic,sic_description,n_companies,categories,rules
 4610,Pipe Lines (No Natural Gas),26,,
 4700,Transportation Services,46,,
 4731,Arrangement of  Transportation of  Freight & Cargo,24,,
-4812,Radiotelephone Communications,23,Cloud=0.5,Telephone communications
-4813,Telephone Communications (No Radiotelephone),70,Cloud=0.5,Telephone communications
+4812,Radiotelephone Communications,25,Cloud=0.5,Telephone communications
+4813,Telephone Communications (No Radiotelephone),72,Cloud=0.5,Telephone communications
 4822,Telegraph & Other Message Communications,10,,
 4832,Radio Broadcasting Stations,23,Cloud=0.5,Radio & television broadcasting
 4833,Television Broadcasting Stations,23,Cloud=0.5,Radio & television broadcasting
-4841,Cable & Other Pay Television Services,43,Cloud=0.5,Cable & other pay TV
+4841,Cable & Other Pay Television Services,44,Cloud=0.5,Cable & other pay TV
 4899,"Communications Services, NEC",63,Cloud=0.5,Communications services NEC
 4900,"Electric, Gas & Sanitary Services",5,,
 4911,Electric Services,130,Energy=0.5,Electric services
-4922,Natural Gas Transmission,56,,
-4923,Natural Gas Transmisison & Distribution,16,,
-4924,Natural Gas Distribution,27,,
+4922,Natural Gas Transmission,56,Energy=0.5,Natural gas transmission & distribution
+4923,Natural Gas Transmisison & Distribution,16,Energy=0.5,Natural gas transmission & distribution
+4924,Natural Gas Distribution,27,Energy=0.5,Natural gas transmission & distribution
 4931,Electric & Other Services Combined,47,Energy=0.5,Combination utilities
 4932,Gas & Other Services Combined,12,Energy=0.5,Combination utilities
 4941,Water Supply,16,,
@@ -268,7 +269,7 @@ sic,sic_description,n_companies,categories,rules
 5020,Wholesale-Furniture & Home Furnishings,2,,
 5030,Wholesale-Lumber & Other Construction Materials,11,,
 5031,"Wholesale-Lumber, Plywood, Millwork & Wood Panels",3,,
-5040,Wholesale-Professional & Commercial Equipment & Supplies,5,,
+5040,Wholesale-Professional & Commercial Equipment & Supplies,5,Cloud=0.5; Semiconductors=0.5,Professional & commercial equipment wholesale
 5045,Wholesale-Computers & Peripheral Equipment & Software,15,Cloud=0.5; Semiconductors=0.5,Computers & software wholesale
 5047,"Wholesale-Medical, Dental & Hospital Equipment & Supplies",7,,
 5050,Wholesale-Metals & Minerals (No Petroleum),3,,
@@ -299,7 +300,7 @@ sic,sic_description,n_companies,categories,rules
 5311,Retail-Department Stores,9,,
 5331,Retail-Variety Stores,15,,
 5400,Retail-Food Stores,8,,
-5411,Retail-Grocery Stores,22,,
+5411,Retail-Grocery Stores,23,,
 5412,Retail-Convenience Stores,2,,
 5500,Retail-Auto Dealers & Gasoline Stations,36,,
 5531,Retail-Auto & Home Supply Stores,9,,
@@ -319,7 +320,7 @@ sic,sic_description,n_companies,categories,rules
 5940,Retail-Miscellaneous Shopping Goods Stores,15,,
 5944,Retail-Jewelry Stores,6,,
 5945,"Retail-Hobby, Toy & Game Shops",4,,
-5960,Retail-Nonstore Retailers,28,,
+5960,Retail-Nonstore Retailers,28,Cloud=0.5; AI=0.5,Nonstore retailers (e-commerce)
 5961,Retail-Catalog & Mail-Order Houses,52,Cloud=0.5; AI=0.5,Catalog / mail-order (e-commerce)
 5990,"Retail-Retail Stores, NEC",45,,
 6021,National Commercial Banks,160,Fintech=0.5,Depository institutions
@@ -329,7 +330,7 @@ sic,sic_description,n_companies,categories,rules
 6036,"Savings Institutions, Not Federally Chartered",65,Fintech=0.5,Depository institutions
 6099,"Functions Related To Depository Banking, NEC",4,Fintech=0.5,Depository institutions
 6111,Federal & Federally-Sponsored Credit Agencies,14,Fintech=0.5,Non-depository credit institutions
-6141,Personal Credit Institutions,24,Fintech=0.5,Non-depository credit institutions
+6141,Personal Credit Institutions,25,Fintech=0.5,Non-depository credit institutions
 6153,Short-Term Business Credit Institutions,13,Fintech=0.5,Non-depository credit institutions
 6159,Miscellaneous Business Credit Institution,12,Fintech=0.5,Non-depository credit institutions
 6162,Mortgage Bankers & Loan Correspondents,17,Fintech=0.5,Non-depository credit institutions
@@ -366,8 +367,8 @@ sic,sic_description,n_companies,categories,rules
 7000,"Hotels, Rooming Houses, Camps & Other Lodging Places",7,,
 7011,Hotels & Motels,58,,
 7200,Services-Personal Services,52,,
-7310,Services-Advertising,57,,
-7311,Services-Advertising Agencies,23,,
+7310,Services-Advertising,57,AI=0.5; Cloud=0.5,Advertising (adtech / digital media platforms)
+7311,Services-Advertising Agencies,23,AI=0.5; Cloud=0.5,Advertising (adtech / digital media platforms)
 7320,"Services-Consumer Credit Reporting, Collection Agencies",12,,
 7330,"Services-Mailing, Reproduction, Commercial Art & Photography",4,,
 7331,Services-Direct Mail Advertising Services,2,,
@@ -378,8 +379,8 @@ sic,sic_description,n_companies,categories,rules
 7363,Services-Help Supply Services,34,,
 7370,"Services-Computer Programming, Data Processing, Etc.",158,AI=1.0; Cloud=1.0; Cybersecurity=0.5,Computer programming & services
 7371,Services-Computer Programming Services,108,AI=1.0; Cloud=1.0; Cybersecurity=0.5,Computer programming & services
-7372,Services-Prepackaged Software,566,AI=1.0; Cloud=1.0; Cybersecurity=0.5,Prepackaged software
-7373,Services-Computer Integrated Systems Design,95,AI=0.5; Cloud=1.0; Cybersecurity=0.5,Computer integrated systems design
+7372,Services-Prepackaged Software,568,AI=1.0; Cloud=1.0; Cybersecurity=0.5,Prepackaged software
+7373,Services-Computer Integrated Systems Design,96,AI=0.5; Cloud=1.0; Cybersecurity=0.5,Computer integrated systems design
 7374,Services-Computer Processing & Data Preparation,214,AI=0.5; Cloud=1.0; Fintech=0.5,Computer processing & data preparation (incl. payment processing)
 7377,Services-Computer Rental & Leasing,1,AI=0.5; Cloud=0.5; Cybersecurity=0.5,Information retrieval & other computer services
 7380,Services-Miscellaneous Business Services,31,,
@@ -390,25 +391,25 @@ sic,sic_description,n_companies,categories,rules
 7500,"Services-Automotive Repair, Services & Parking",11,,
 7510,Services-Auto Rental & Leasing (No Drivers),12,,
 7600,Services-Miscellaneous Repair Services,5,,
-7812,Services-Motion Picture & Video Tape Production,30,,
-7819,Services-Allied To Motion Picture Production,9,,
-7822,Services-Motion Picture & Video Tape Distribution,7,,
-7830,Services-Motion Picture Theaters,9,,
+7812,Services-Motion Picture & Video Tape Production,30,Cloud=0.5; AI=0.5,Motion picture / video production & distribution (streaming-adjacent)
+7819,Services-Allied To Motion Picture Production,9,Cloud=0.5; AI=0.5,Motion picture / video production & distribution (streaming-adjacent)
+7822,Services-Motion Picture & Video Tape Distribution,7,Cloud=0.5; AI=0.5,Motion picture / video production & distribution (streaming-adjacent)
+7830,Services-Motion Picture Theaters,9,Cloud=0.5; AI=0.5,Motion picture / video production & distribution (streaming-adjacent)
 7841,Services-Video Tape Rental,6,,
 7900,Services-Amusement & Recreation Services,56,,
 7948,"Services-Racing, Including Track Operation",8,,
 7990,Services-Miscellaneous Amusement & Recreation,56,,
 7997,Services-Membership Sports & Recreation Clubs,10,,
-8000,Services-Health Services,37,,
-8011,Services-Offices & Clinics of  Doctors of  Medicine,21,,
-8050,Services-Nursing & Personal Care Facilities,8,,
-8051,Services-Skilled Nursing Care Facilities,7,,
-8060,Services-Hospitals,7,,
-8062,"Services-General Medical & Surgical Hospitals, NEC",15,,
-8071,Services-Medical Laboratories,49,Biotech=0.5,Medical laboratories
-8082,Services-Home Health Care Services,16,,
-8090,"Services-Misc Health & Allied Services, NEC",30,,
-8093,"Services-Specialty Outpatient Facilities, NEC",11,,
+8000,Services-Health Services,37,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8011,Services-Offices & Clinics of  Doctors of  Medicine,21,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8050,Services-Nursing & Personal Care Facilities,8,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8051,Services-Skilled Nursing Care Facilities,7,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8060,Services-Hospitals,7,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8062,"Services-General Medical & Surgical Hospitals, NEC",15,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8071,Services-Medical Laboratories,49,Biotech=0.5; AI=0.5,Medical laboratories | Health services (healthtech / clinical analytics adjacent)
+8082,Services-Home Health Care Services,16,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8090,"Services-Misc Health & Allied Services, NEC",30,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
+8093,"Services-Specialty Outpatient Facilities, NEC",11,Biotech=0.5; AI=0.5,Health services (healthtech / clinical analytics adjacent)
 8111,Services-Legal Services,1,,
 8200,Services-Educational Services,84,,
 8300,Services-Social Services,3,,
@@ -420,6 +421,6 @@ sic,sic_description,n_companies,categories,rules
 8741,Services-Management Services,20,,
 8742,Services-Management Consulting Services,111,AI=0.5; Cloud=0.5,Management consulting services
 8744,Services-Facilities Support Management Services,5,,
-8880,American Depositary Receipts,54,,
+8880,American Depositary Receipts,98,,
 8900,"Services-Services, NEC",2,,
 9995,Non-Operating Establishments,4,,

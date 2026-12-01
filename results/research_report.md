@@ -8,15 +8,15 @@ Do financial markets price technological disruption before it shows up in tradit
 
 ## 2. Data coverage
 
-- Company universe: **13825** SEC registrants (unique CIK).
-- Startup-ecosystem component available: 12457 (90.1%).
-- Patent component available: 4474 (32.36%).
-- Index available (>=1 component): 12754 (92.25%); both components: 4177.
-- Regression sample (operating firms, 2013-2024): 152616 company-years; index non-missing in 139713.
+- Company universe: **13870** SEC registrants (unique CIK).
+- Startup-ecosystem component available: 12530 (90.34%).
+- Patent component available: 4519 (32.58%).
+- Index available (>=1 component): 12801 (92.29%); both components: 4248.
+- Regression sample (operating firms, 2013-2024): 153156 company-years; index non-missing in 140277.
 
 ## 3. Index distribution (regression sample)
 
-- mean 30.4, sd 28.6, median 24.8, share exactly 0 (industry not linked to tracked technologies): 23.5%
+- mean 32.4, sd 28.8, median 30.8, share exactly 0 (industry not linked to tracked technologies): 20.5%
 
 ## 4. Main results (t -> t+1)
 
@@ -24,44 +24,44 @@ Coefficients are per 10 index points; SEs clustered by company; * p<0.10, ** p<0
 
 | Model | Spec | h | Coef (per 10 pts) | SE | p | 95% CI | N obs | N firms | R2 | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M1 | main_year | 1 | 0.0296*** | 0.0061 | 0.000 | [0.018, 0.042] | 57689 | 8501 | 0.650 |  |
-| M1 | main_year_sic2 | 1 | 0.0541*** | 0.0087 | 0.000 | [0.037, 0.071] | 57689 | 8501 | 0.683 |  |
-| M1 | main_sic2xyear | 1 | 0.0608*** | 0.0093 | 0.000 | [0.043, 0.079] | 57689 | 8501 | 0.689 |  |
-| M1 | main_firm_year | 1 | -0.0064 | 0.0114 | 0.574 | [-0.029, 0.016] | 57689 | 8501 | 0.051 |  |
-| M1q | main_year | 1 | -0.0030 | 0.0055 | 0.588 | [-0.014, 0.008] | 54051 | 8277 | 0.200 |  |
-| M1q | main_year_sic2 | 1 | 0.0354*** | 0.0077 | 0.000 | [0.020, 0.050] | 54051 | 8277 | 0.317 |  |
-| M1q | main_sic2xyear | 1 | 0.0409*** | 0.0082 | 0.000 | [0.025, 0.057] | 54051 | 8277 | 0.327 |  |
-| M1q | main_firm_year | 1 | -0.0159 | 0.0097 | 0.102 | [-0.035, 0.003] | 54051 | 8277 | 0.018 |  |
-| M1mb | main_year | 1 | 0.0077 | 0.0057 | 0.175 | [-0.003, 0.019] | 56178 | 8370 | 0.187 |  |
-| M1mb | main_year_sic2 | 1 | 0.0425*** | 0.0079 | 0.000 | [0.027, 0.058] | 56178 | 8370 | 0.325 |  |
-| M1mb | main_sic2xyear | 1 | 0.0478*** | 0.0085 | 0.000 | [0.031, 0.064] | 56178 | 8370 | 0.336 |  |
-| M1mb | main_firm_year | 1 | -0.0133 | 0.0096 | 0.165 | [-0.032, 0.005] | 56178 | 8370 | 0.015 |  |
-| M1b | main_year | 1 | 0.0093*** | 0.0025 | 0.000 | [0.005, 0.014] | 53187 | 7944 | 0.825 |  |
-| M1b | main_year_sic2 | 1 | 0.0145*** | 0.0039 | 0.000 | [0.007, 0.022] | 53187 | 7944 | 0.828 |  |
-| M1b | main_sic2xyear | 1 | 0.0186*** | 0.0042 | 0.000 | [0.010, 0.027] | 53187 | 7944 | 0.832 |  |
-| M1b | main_firm_year | 1 | -0.0115 | 0.0095 | 0.227 | [-0.030, 0.007] | 53187 | 7944 | 0.126 |  |
-| M2 | main_year | 1 | 0.0066*** | 0.0010 | 0.000 | [0.005, 0.009] | 55732 | 8626 | 0.015 |  |
-| M2 | main_year_sic2 | 1 | 0.0071*** | 0.0015 | 0.000 | [0.004, 0.010] | 55732 | 8626 | 0.017 |  |
-| M2 | main_sic2xyear | 1 | 0.0070*** | 0.0015 | 0.000 | [0.004, 0.010] | 55732 | 8626 | 0.042 |  |
-| M2 | main_firm_year | 1 | -0.0071 | 0.0056 | 0.206 | [-0.018, 0.004] | 55732 | 8626 | 0.012 |  |
-| M3 | main_year | 1 | 0.0204*** | 0.0029 | 0.000 | [0.015, 0.026] | 29383 | 4560 | 0.153 |  |
-| M3 | main_year_sic2 | 1 | 0.0225*** | 0.0041 | 0.000 | [0.014, 0.031] | 29383 | 4560 | 0.168 |  |
-| M3 | main_sic2xyear | 1 | 0.0227*** | 0.0042 | 0.000 | [0.015, 0.031] | 29383 | 4560 | 0.188 |  |
-| M3 | main_firm_year | 1 | 0.0125* | 0.0070 | 0.076 | [-0.001, 0.026] | 29383 | 4560 | 0.004 |  |
-| M4 | main_year | 1 | -0.0032*** | 0.0001 | 0.000 | [-0.003, -0.003] | 54353 | 8351 | 0.045 |  |
-| M4 | main_year_sic2 | 1 | -0.0004** | 0.0002 | 0.046 | [-0.001, -0.000] | 54353 | 8351 | 0.174 |  |
-| M4 | main_sic2xyear | 1 | -0.0003* | 0.0002 | 0.099 | [-0.001, 0.000] | 54353 | 8351 | 0.196 |  |
-| M4 | main_firm_year | 1 | 0.0001 | 0.0003 | 0.734 | [-0.001, 0.001] | 54353 | 8351 | 0.005 |  |
+| M1 | main_year | 1 | 0.0296*** | 0.0061 | 0.000 | [0.018, 0.042] | 57696 | 8508 | 0.650 |  |
+| M1 | main_year_sic2 | 1 | 0.0469*** | 0.0091 | 0.000 | [0.029, 0.065] | 57696 | 8508 | 0.683 |  |
+| M1 | main_sic2xyear | 1 | 0.0532*** | 0.0098 | 0.000 | [0.034, 0.072] | 57696 | 8508 | 0.689 |  |
+| M1 | main_firm_year | 1 | -0.0063 | 0.0116 | 0.588 | [-0.029, 0.016] | 57696 | 8508 | 0.051 |  |
+| M1q | main_year | 1 | 0.0041 | 0.0054 | 0.444 | [-0.006, 0.015] | 54057 | 8283 | 0.200 |  |
+| M1q | main_year_sic2 | 1 | 0.0378*** | 0.0081 | 0.000 | [0.022, 0.054] | 54057 | 8283 | 0.317 |  |
+| M1q | main_sic2xyear | 1 | 0.0437*** | 0.0087 | 0.000 | [0.027, 0.061] | 54057 | 8283 | 0.327 |  |
+| M1q | main_firm_year | 1 | -0.0163* | 0.0099 | 0.100 | [-0.036, 0.003] | 54057 | 8283 | 0.018 |  |
+| M1mb | main_year | 1 | 0.0126** | 0.0056 | 0.025 | [0.002, 0.024] | 56184 | 8376 | 0.187 |  |
+| M1mb | main_year_sic2 | 1 | 0.0403*** | 0.0083 | 0.000 | [0.024, 0.057] | 56184 | 8376 | 0.325 |  |
+| M1mb | main_sic2xyear | 1 | 0.0455*** | 0.0089 | 0.000 | [0.028, 0.063] | 56184 | 8376 | 0.336 |  |
+| M1mb | main_firm_year | 1 | -0.0139 | 0.0097 | 0.151 | [-0.033, 0.005] | 56184 | 8376 | 0.015 |  |
+| M1b | main_year | 1 | 0.0090*** | 0.0025 | 0.000 | [0.004, 0.014] | 53194 | 7951 | 0.825 |  |
+| M1b | main_year_sic2 | 1 | 0.0110*** | 0.0040 | 0.007 | [0.003, 0.019] | 53194 | 7951 | 0.828 |  |
+| M1b | main_sic2xyear | 1 | 0.0148*** | 0.0043 | 0.001 | [0.006, 0.023] | 53194 | 7951 | 0.832 |  |
+| M1b | main_firm_year | 1 | -0.0109 | 0.0097 | 0.259 | [-0.030, 0.008] | 53194 | 7951 | 0.126 |  |
+| M2 | main_year | 1 | 0.0062*** | 0.0010 | 0.000 | [0.004, 0.008] | 55739 | 8633 | 0.015 |  |
+| M2 | main_year_sic2 | 1 | 0.0062*** | 0.0016 | 0.000 | [0.003, 0.009] | 55739 | 8633 | 0.017 |  |
+| M2 | main_sic2xyear | 1 | 0.0061*** | 0.0016 | 0.000 | [0.003, 0.009] | 55739 | 8633 | 0.041 |  |
+| M2 | main_firm_year | 1 | -0.0063 | 0.0057 | 0.268 | [-0.017, 0.005] | 55739 | 8633 | 0.012 |  |
+| M3 | main_year | 1 | 0.0182*** | 0.0030 | 0.000 | [0.012, 0.024] | 29388 | 4565 | 0.152 |  |
+| M3 | main_year_sic2 | 1 | 0.0213*** | 0.0044 | 0.000 | [0.013, 0.030] | 29388 | 4565 | 0.167 |  |
+| M3 | main_sic2xyear | 1 | 0.0214*** | 0.0045 | 0.000 | [0.013, 0.030] | 29388 | 4565 | 0.187 |  |
+| M3 | main_firm_year | 1 | 0.0123* | 0.0070 | 0.079 | [-0.001, 0.026] | 29388 | 4565 | 0.004 |  |
+| M4 | main_year | 1 | -0.0028*** | 0.0001 | 0.000 | [-0.003, -0.003] | 54359 | 8357 | 0.038 |  |
+| M4 | main_year_sic2 | 1 | 0.0001 | 0.0002 | 0.556 | [-0.000, 0.000] | 54359 | 8357 | 0.174 |  |
+| M4 | main_sic2xyear | 1 | 0.0002 | 0.0002 | 0.344 | [-0.000, 0.001] | 54359 | 8357 | 0.196 |  |
+| M4 | main_firm_year | 1 | 0.0001 | 0.0003 | 0.729 | [-0.001, 0.001] | 54359 | 8357 | 0.005 |  |
 
 ### Reading the main results
 
-- **M1 (Market valuation (ln public float))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0296 in the t+1 outcome (p = 0.000, N = 57689); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0541 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0608 (p = 0.000). With company + year FE: -0.0064 (p = 0.574). Across the other 18 specifications with >= 30 firms, 17 have the same sign and 17 of those have p < 0.05.
-- **M1q (Approx Tobin's Q (ln Q; Q=(float+debt-cash)/assets))**: with year FE, a 10-point higher index at t is associated with a negative difference of -0.0030 in the t+1 outcome (p = 0.588, N = 54051); not statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0354 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0409 (p = 0.000). With company + year FE: -0.0159 (p = 0.102). Across the other 20 specifications with >= 30 firms, 7 have the same sign and 1 of those have p < 0.05.
-- **M1mb (Market-to-book (ln; float / (assets-debt)))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0077 in the t+1 outcome (p = 0.175, N = 56178); not statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0425 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0478 (p = 0.000). With company + year FE: -0.0133 (p = 0.165). Across the other 18 specifications with >= 30 firms, 17 have the same sign and 10 of those have p < 0.05.
-- **M1b (Valuation change (ln public float, controlling ln public float_t))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0093 in the t+1 outcome (p = 0.000, N = 53187); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0145 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0186 (p = 0.000). With company + year FE: -0.0115 (p = 0.227). Across the other 18 specifications with >= 30 firms, 17 have the same sign and 17 of those have p < 0.05.
-- **M2 (Revenue growth (dln revenue))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0066 in the t+1 outcome (p = 0.000, N = 55732); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0071 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0070 (p = 0.000). With company + year FE: -0.0071 (p = 0.206). Across the other 19 specifications with >= 30 firms, 18 have the same sign and 17 of those have p < 0.05.
-- **M3 (R&D / assets)**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0204 in the t+1 outcome (p = 0.000, N = 29383); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0225 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0227 (p = 0.000). With company + year FE: 0.0125 (p = 0.076). Across the other 19 specifications with >= 30 firms, 18 have the same sign and 16 of those have p < 0.05.
-- **M4 (CAPEX / assets)**: with year FE, a 10-point higher index at t is associated with a negative difference of -0.0032 in the t+1 outcome (p = 0.000, N = 54353); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: -0.0004 (p = 0.046). With SIC2 x year FE (sector cycles absorbed): -0.0003 (p = 0.099). With company + year FE: 0.0001 (p = 0.734). Across the other 19 specifications with >= 30 firms, 17 have the same sign and 14 of those have p < 0.05.
+- **M1 (Market valuation (ln public float))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0296 in the t+1 outcome (p = 0.000, N = 57696); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0469 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0532 (p = 0.000). With company + year FE: -0.0063 (p = 0.588). Across the other 18 specifications with >= 30 firms, 17 have the same sign and 17 of those have p < 0.05.
+- **M1q (Approx Tobin's Q (ln Q; Q=(float+debt-cash)/assets))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0041 in the t+1 outcome (p = 0.444, N = 54057); not statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0378 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0437 (p = 0.000). With company + year FE: -0.0163 (p = 0.100). Across the other 20 specifications with >= 30 firms, 16 have the same sign and 11 of those have p < 0.05.
+- **M1mb (Market-to-book (ln; float / (assets-debt)))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0126 in the t+1 outcome (p = 0.025, N = 56184); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0403 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0455 (p = 0.000). With company + year FE: -0.0139 (p = 0.151). Across the other 18 specifications with >= 30 firms, 17 have the same sign and 13 of those have p < 0.05.
+- **M1b (Valuation change (ln public float, controlling ln public float_t))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0090 in the t+1 outcome (p = 0.000, N = 53194); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0110 (p = 0.007). With SIC2 x year FE (sector cycles absorbed): 0.0148 (p = 0.001). With company + year FE: -0.0109 (p = 0.259). Across the other 18 specifications with >= 30 firms, 17 have the same sign and 17 of those have p < 0.05.
+- **M2 (Revenue growth (dln revenue))**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0062 in the t+1 outcome (p = 0.000, N = 55739); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0062 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0061 (p = 0.000). With company + year FE: -0.0063 (p = 0.268). Across the other 19 specifications with >= 30 firms, 18 have the same sign and 16 of those have p < 0.05.
+- **M3 (R&D / assets)**: with year FE, a 10-point higher index at t is associated with a positive difference of 0.0182 in the t+1 outcome (p = 0.000, N = 29388); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0213 (p = 0.000). With SIC2 x year FE (sector cycles absorbed): 0.0214 (p = 0.000). With company + year FE: 0.0123 (p = 0.079). Across the other 19 specifications with >= 30 firms, 18 have the same sign and 16 of those have p < 0.05.
+- **M4 (CAPEX / assets)**: with year FE, a 10-point higher index at t is associated with a negative difference of -0.0028 in the t+1 outcome (p = 0.000, N = 54359); statistically distinguishable from zero at 5%. Adding SIC2 industry FE: 0.0001 (p = 0.556). With SIC2 x year FE (sector cycles absorbed): 0.0002 (p = 0.344). With company + year FE: 0.0001 (p = 0.729). Across the other 19 specifications with >= 30 firms, 15 have the same sign and 13 of those have p < 0.05.
 
 How to read the fixed-effect columns: the year-FE estimate mixes differences *between* industries with differences within them. SIC2 FE keep only variation across 4-digit SIC codes and name evidence inside a 2-digit industry. SIC2 x year FE additionally remove industry-wide valuation/fundamental cycles (e.g. the 2020-21 technology boom). Company + year FE use only within-firm changes in the index, which for the startup component come from shifts in accelerator category composition over time - i.e. industry-level variation, not firm-specific news.
 
@@ -71,13 +71,13 @@ Year-FE coefficients per 10 index points by horizon (index at t, outcome at t+h)
 
 | Model | h = 1 | h = 2 | h = 3 |
 |---|---|---|---|
-| M1 | 0.0296*** (N=57689) | 0.0301*** (N=50589) | 0.0274*** (N=43045) |
-| M1q | -0.0030 (N=54051) | -0.0054 (N=47326) | -0.0070 (N=40237) |
-| M1mb | 0.0077 (N=56178) | 0.0060 (N=49219) | 0.0047 (N=41872) |
-| M1b | 0.0093*** (N=53187) | 0.0124*** (N=45565) | 0.0130*** (N=38485) |
-| M2 | 0.0066*** (N=55732) | 0.0051*** (N=48684) | 0.0043*** (N=41750) |
-| M3 | 0.0204*** (N=29383) | 0.0194*** (N=25249) | 0.0186*** (N=21291) |
-| M4 | -0.0032*** (N=54353) | -0.0031*** (N=46793) | -0.0031*** (N=39573) |
+| M1 | 0.0296*** (N=57696) | 0.0297*** (N=50589) | 0.0276*** (N=43045) |
+| M1q | 0.0041 (N=54057) | 0.0015 (N=47326) | -0.0002 (N=40237) |
+| M1mb | 0.0126** (N=56184) | 0.0103* (N=49219) | 0.0091 (N=41872) |
+| M1b | 0.0090*** (N=53194) | 0.0114*** (N=45565) | 0.0122*** (N=38485) |
+| M2 | 0.0062*** (N=55739) | 0.0046*** (N=48684) | 0.0040*** (N=41750) |
+| M3 | 0.0182*** (N=29388) | 0.0176*** (N=25249) | 0.0165*** (N=21291) |
+| M4 | -0.0028*** (N=54359) | -0.0028*** (N=46793) | -0.0028*** (N=39573) |
 
 These are separate regressions on different samples; they describe predictive patterns and are not a formal test of lead-lag ordering.
 
@@ -85,122 +85,122 @@ These are separate regressions on different samples; they describe predictive pa
 
 | Model | Spec | h | Coef (per 10 pts) | SE | p | 95% CI | N obs | N firms | R2 | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M1 | weights_w25_75 | 1 | 0.0233*** | 0.0056 | 0.000 | [0.012, 0.034] | 57689 | 8501 | 0.650 |  |
-| M1 | weights_w50_50 | 1 | 0.0296*** | 0.0061 | 0.000 | [0.018, 0.042] | 57689 | 8501 | 0.650 |  |
-| M1 | weights_w75_25 | 1 | 0.0343*** | 0.0063 | 0.000 | [0.022, 0.047] | 57689 | 8501 | 0.650 |  |
-| M1 | exclude_largest_10pct | 1 | 0.0297*** | 0.0062 | 0.000 | [0.018, 0.042] | 51838 | 8041 | 0.588 |  |
-| M1 | horizon_t+2 | 2 | 0.0301*** | 0.0066 | 0.000 | [0.017, 0.043] | 50589 | 8118 | 0.624 |  |
-| M1 | horizon_t+3 | 3 | 0.0274*** | 0.0073 | 0.000 | [0.013, 0.042] | 43045 | 7220 | 0.613 |  |
-| M1 | startup_component_only | 1 | 0.0163*** | 0.0050 | 0.001 | [0.006, 0.026] | 57105 | 8425 | 0.649 |  |
-| M1 | startup_within_sic2 | 1 | 0.0347*** | 0.0127 | 0.006 | [0.010, 0.060] | 38060 | 5622 | 0.627 |  |
-| M1 | patent_component_only | 1 | 0.1576*** | 0.0088 | 0.000 | [0.140, 0.175] | 28728 | 3680 | 0.694 |  |
-| M1 | patent_quality_only | 1 | 0.1823*** | 0.0092 | 0.000 | [0.164, 0.200] | 28728 | 3680 | 0.697 |  |
-| M1 | patent_tech_focus_only | 1 | 0.0459*** | 0.0039 | 0.000 | [0.038, 0.054] | 28728 | 3680 | 0.688 |  |
-| M1 | log_patent_count | 1 | 2.4672*** | 0.1315 | 0.000 | [2.209, 2.725] | 28728 | 3680 | 0.698 |  |
-| M1 | log_citation_count | 1 | 1.6840*** | 0.0847 | 0.000 | [1.518, 1.850] | 28728 | 3680 | 0.697 |  |
-| M1 | tech_linked_industries_only | 1 | 0.0508*** | 0.0089 | 0.000 | [0.033, 0.068] | 38187 | 5638 | 0.629 |  |
-| M1 | both_components_only | 1 | 0.1072*** | 0.0093 | 0.000 | [0.089, 0.125] | 28144 | 3604 | 0.688 |  |
-| M1q | weights_w25_75 | 1 | -0.0064 | 0.0050 | 0.199 | [-0.016, 0.003] | 54051 | 8277 | 0.200 |  |
-| M1q | weights_w50_50 | 1 | -0.0030 | 0.0055 | 0.588 | [-0.014, 0.008] | 54051 | 8277 | 0.200 |  |
-| M1q | weights_w75_25 | 1 | 0.0020 | 0.0057 | 0.727 | [-0.009, 0.013] | 54051 | 8277 | 0.200 |  |
-| M1q | exclude_largest_10pct | 1 | -0.0014 | 0.0056 | 0.807 | [-0.012, 0.010] | 48367 | 7822 | 0.210 |  |
-| M1q | horizon_t+2 | 2 | -0.0054 | 0.0058 | 0.352 | [-0.017, 0.006] | 47326 | 7866 | 0.180 |  |
-| M1q | horizon_t+3 | 3 | -0.0070 | 0.0062 | 0.260 | [-0.019, 0.005] | 40237 | 6968 | 0.164 |  |
-| M1q | startup_component_only | 1 | -0.0093** | 0.0045 | 0.038 | [-0.018, -0.001] | 53487 | 8201 | 0.203 |  |
-| M1q | startup_within_sic2 | 1 | 0.0294*** | 0.0111 | 0.008 | [0.008, 0.051] | 35196 | 5485 | 0.212 |  |
-| M1q | patent_component_only | 1 | 0.1079*** | 0.0077 | 0.000 | [0.093, 0.123] | 27409 | 3653 | 0.081 |  |
-| M1q | patent_quality_only | 1 | 0.1273*** | 0.0079 | 0.000 | [0.112, 0.143] | 27409 | 3653 | 0.089 |  |
-| M1q | patent_tech_focus_only | 1 | 0.0298*** | 0.0034 | 0.000 | [0.023, 0.036] | 27409 | 3653 | 0.068 |  |
-| M1q | log_patent_count | 1 | 1.7688*** | 0.1132 | 0.000 | [1.547, 1.991] | 27409 | 3653 | 0.093 |  |
-| M1q | log_citation_count | 1 | 1.1756*** | 0.0730 | 0.000 | [1.032, 1.319] | 27409 | 3653 | 0.089 |  |
-| M1q | delta_tdi_to_delta_q | 1 | 0.0160* | 0.0095 | 0.091 | [-0.003, 0.035] | 44947 | 7477 | 0.021 |  |
-| M1q | delta_tdi_to_delta_q_firm | 1 | 0.0243** | 0.0112 | 0.030 | [0.002, 0.046] | 44947 | 7477 | 0.042 |  |
-| M1q | tech_linked_industries_only | 1 | 0.0280*** | 0.0080 | 0.000 | [0.012, 0.044] | 35320 | 5499 | 0.214 |  |
-| M1q | both_components_only | 1 | 0.0597*** | 0.0081 | 0.000 | [0.044, 0.075] | 26845 | 3577 | 0.072 |  |
-| M1mb | weights_w25_75 | 1 | 0.0040 | 0.0052 | 0.436 | [-0.006, 0.014] | 56178 | 8370 | 0.187 |  |
-| M1mb | weights_w50_50 | 1 | 0.0077 | 0.0057 | 0.175 | [-0.003, 0.019] | 56178 | 8370 | 0.187 |  |
-| M1mb | weights_w75_25 | 1 | 0.0115* | 0.0059 | 0.050 | [-0.000, 0.023] | 56178 | 8370 | 0.187 |  |
-| M1mb | exclude_largest_10pct | 1 | 0.0105* | 0.0058 | 0.067 | [-0.001, 0.022] | 50386 | 7912 | 0.194 |  |
-| M1mb | horizon_t+2 | 2 | 0.0060 | 0.0060 | 0.318 | [-0.006, 0.018] | 49219 | 7963 | 0.168 |  |
-| M1mb | horizon_t+3 | 3 | 0.0047 | 0.0065 | 0.469 | [-0.008, 0.017] | 41872 | 7065 | 0.156 |  |
-| M1mb | startup_component_only | 1 | 0.0003 | 0.0046 | 0.946 | [-0.009, 0.009] | 55605 | 8294 | 0.190 |  |
-| M1mb | startup_within_sic2 | 1 | 0.0271** | 0.0115 | 0.018 | [0.005, 0.050] | 37120 | 5555 | 0.208 |  |
-| M1mb | patent_component_only | 1 | 0.1304*** | 0.0080 | 0.000 | [0.115, 0.146] | 28212 | 3664 | 0.093 |  |
-| M1mb | patent_quality_only | 1 | 0.1484*** | 0.0084 | 0.000 | [0.132, 0.165] | 28212 | 3664 | 0.101 |  |
-| M1mb | patent_tech_focus_only | 1 | 0.0404*** | 0.0035 | 0.000 | [0.034, 0.047] | 28212 | 3664 | 0.078 |  |
-| M1mb | log_patent_count | 1 | 2.0232*** | 0.1220 | 0.000 | [1.784, 2.262] | 28212 | 3664 | 0.105 |  |
-| M1mb | log_citation_count | 1 | 1.3707*** | 0.0774 | 0.000 | [1.219, 1.522] | 28212 | 3664 | 0.101 |  |
-| M1mb | tech_linked_industries_only | 1 | 0.0372*** | 0.0082 | 0.000 | [0.021, 0.053] | 37237 | 5570 | 0.211 |  |
-| M1mb | both_components_only | 1 | 0.0798*** | 0.0083 | 0.000 | [0.064, 0.096] | 27639 | 3588 | 0.080 |  |
-| M1b | weights_w25_75 | 1 | 0.0074*** | 0.0022 | 0.001 | [0.003, 0.012] | 53187 | 7944 | 0.825 |  |
-| M1b | weights_w50_50 | 1 | 0.0093*** | 0.0025 | 0.000 | [0.005, 0.014] | 53187 | 7944 | 0.825 |  |
-| M1b | weights_w75_25 | 1 | 0.0108*** | 0.0026 | 0.000 | [0.006, 0.016] | 53187 | 7944 | 0.825 |  |
-| M1b | exclude_largest_10pct | 1 | 0.0095*** | 0.0026 | 0.000 | [0.004, 0.015] | 47493 | 7490 | 0.783 |  |
-| M1b | horizon_t+2 | 2 | 0.0124*** | 0.0037 | 0.001 | [0.005, 0.020] | 45565 | 7398 | 0.763 |  |
-| M1b | horizon_t+3 | 3 | 0.0130*** | 0.0048 | 0.006 | [0.004, 0.022] | 38485 | 6558 | 0.732 |  |
-| M1b | startup_component_only | 1 | 0.0051** | 0.0020 | 0.010 | [0.001, 0.009] | 52632 | 7871 | 0.824 |  |
-| M1b | startup_within_sic2 | 1 | 0.0103** | 0.0052 | 0.045 | [0.000, 0.020] | 35009 | 5277 | 0.810 |  |
-| M1b | patent_component_only | 1 | 0.0528*** | 0.0050 | 0.000 | [0.043, 0.063] | 27074 | 3588 | 0.825 |  |
-| M1b | patent_quality_only | 1 | 0.0642*** | 0.0052 | 0.000 | [0.054, 0.074] | 27074 | 3588 | 0.826 |  |
-| M1b | patent_tech_focus_only | 1 | 0.0154*** | 0.0021 | 0.000 | [0.011, 0.020] | 27074 | 3588 | 0.825 |  |
-| M1b | log_patent_count | 1 | 0.8721*** | 0.0703 | 0.000 | [0.734, 1.010] | 27074 | 3588 | 0.826 |  |
-| M1b | log_citation_count | 1 | 0.5932*** | 0.0482 | 0.000 | [0.499, 0.688] | 27074 | 3588 | 0.826 |  |
-| M1b | tech_linked_industries_only | 1 | 0.0152*** | 0.0037 | 0.000 | [0.008, 0.022] | 35125 | 5289 | 0.810 |  |
-| M1b | both_components_only | 1 | 0.0366*** | 0.0044 | 0.000 | [0.028, 0.045] | 26519 | 3515 | 0.824 |  |
-| M2 | unwinsorized | 1 | 0.0066*** | 0.0012 | 0.000 | [0.004, 0.009] | 55732 | 8626 | 0.010 |  |
-| M2 | weights_w25_75 | 1 | 0.0058*** | 0.0009 | 0.000 | [0.004, 0.008] | 55732 | 8626 | 0.015 |  |
-| M2 | weights_w50_50 | 1 | 0.0066*** | 0.0010 | 0.000 | [0.005, 0.009] | 55732 | 8626 | 0.015 |  |
-| M2 | weights_w75_25 | 1 | 0.0069*** | 0.0010 | 0.000 | [0.005, 0.009] | 55732 | 8626 | 0.015 |  |
-| M2 | exclude_largest_10pct | 1 | 0.0072*** | 0.0011 | 0.000 | [0.005, 0.009] | 48976 | 8036 | 0.014 |  |
-| M2 | horizon_t+2 | 2 | 0.0051*** | 0.0010 | 0.000 | [0.003, 0.007] | 48684 | 8131 | 0.017 |  |
-| M2 | horizon_t+3 | 3 | 0.0043*** | 0.0011 | 0.000 | [0.002, 0.006] | 41750 | 7251 | 0.017 |  |
-| M2 | startup_component_only | 1 | 0.0049*** | 0.0008 | 0.000 | [0.003, 0.006] | 55122 | 8547 | 0.015 |  |
-| M2 | startup_within_sic2 | 1 | 0.0035** | 0.0017 | 0.039 | [0.000, 0.007] | 34184 | 5389 | 0.013 |  |
-| M2 | patent_component_only | 1 | 0.0082*** | 0.0017 | 0.000 | [0.005, 0.012] | 28075 | 3765 | 0.014 |  |
-| M2 | patent_quality_only | 1 | 0.0053*** | 0.0014 | 0.000 | [0.003, 0.008] | 28075 | 3765 | 0.013 |  |
-| M2 | patent_tech_focus_only | 1 | 0.0040*** | 0.0009 | 0.000 | [0.002, 0.006] | 28075 | 3765 | 0.014 |  |
-| M2 | log_patent_count | 1 | 0.0123 | 0.0147 | 0.402 | [-0.016, 0.041] | 28075 | 3765 | 0.013 |  |
-| M2 | log_citation_count | 1 | 0.0488*** | 0.0126 | 0.000 | [0.024, 0.074] | 28075 | 3765 | 0.013 |  |
-| M2 | tech_linked_industries_only | 1 | 0.0067*** | 0.0014 | 0.000 | [0.004, 0.009] | 34297 | 5405 | 0.013 |  |
-| M2 | both_components_only | 1 | 0.0081*** | 0.0015 | 0.000 | [0.005, 0.011] | 27465 | 3686 | 0.014 |  |
-| M3 | unwinsorized | 1 | -0.0811 | 0.1245 | 0.515 | [-0.325, 0.163] | 29383 | 4560 | 0.008 |  |
-| M3 | weights_w25_75 | 1 | 0.0169*** | 0.0024 | 0.000 | [0.012, 0.022] | 29383 | 4560 | 0.153 |  |
-| M3 | weights_w50_50 | 1 | 0.0204*** | 0.0029 | 0.000 | [0.015, 0.026] | 29383 | 4560 | 0.153 |  |
-| M3 | weights_w75_25 | 1 | 0.0213*** | 0.0033 | 0.000 | [0.015, 0.028] | 29383 | 4560 | 0.153 |  |
-| M3 | exclude_largest_10pct | 1 | 0.0212*** | 0.0031 | 0.000 | [0.015, 0.027] | 27209 | 4373 | 0.161 |  |
-| M3 | horizon_t+2 | 2 | 0.0194*** | 0.0031 | 0.000 | [0.013, 0.026] | 25249 | 4286 | 0.140 |  |
-| M3 | horizon_t+3 | 3 | 0.0186*** | 0.0031 | 0.000 | [0.013, 0.025] | 21291 | 3802 | 0.142 |  |
-| M3 | startup_component_only | 1 | 0.0130*** | 0.0019 | 0.000 | [0.009, 0.017] | 29121 | 4523 | 0.152 |  |
-| M3 | startup_within_sic2 | 1 | 0.0023 | 0.0039 | 0.551 | [-0.005, 0.010] | 23247 | 3602 | 0.154 |  |
-| M3 | patent_component_only | 1 | 0.0311*** | 0.0022 | 0.000 | [0.027, 0.035] | 22149 | 3000 | 0.143 |  |
-| M3 | patent_quality_only | 1 | 0.0246*** | 0.0028 | 0.000 | [0.019, 0.030] | 22149 | 3000 | 0.139 |  |
-| M3 | patent_tech_focus_only | 1 | 0.0117*** | 0.0011 | 0.000 | [0.009, 0.014] | 22149 | 3000 | 0.141 |  |
-| M3 | log_patent_count | 1 | 0.4523*** | 0.0532 | 0.000 | [0.348, 0.556] | 22149 | 3000 | 0.144 |  |
-| M3 | log_citation_count | 1 | 0.2273*** | 0.0259 | 0.000 | [0.176, 0.278] | 22149 | 3000 | 0.139 |  |
-| M3 | tech_linked_industries_only | 1 | 0.0142*** | 0.0040 | 0.000 | [0.006, 0.022] | 23325 | 3610 | 0.155 |  |
-| M3 | both_components_only | 1 | 0.0340*** | 0.0023 | 0.000 | [0.029, 0.039] | 21887 | 2963 | 0.147 |  |
-| M4 | unwinsorized | 1 | -0.0182 | 0.0173 | 0.290 | [-0.052, 0.016] | 54353 | 8351 | 0.000 |  |
-| M4 | weights_w25_75 | 1 | -0.0029*** | 0.0001 | 0.000 | [-0.003, -0.003] | 54353 | 8351 | 0.046 |  |
-| M4 | weights_w50_50 | 1 | -0.0032*** | 0.0001 | 0.000 | [-0.003, -0.003] | 54353 | 8351 | 0.045 |  |
-| M4 | weights_w75_25 | 1 | -0.0031*** | 0.0002 | 0.000 | [-0.003, -0.003] | 54353 | 8351 | 0.041 |  |
-| M4 | exclude_largest_10pct | 1 | -0.0031*** | 0.0001 | 0.000 | [-0.003, -0.003] | 48362 | 7838 | 0.045 |  |
-| M4 | horizon_t+2 | 2 | -0.0031*** | 0.0001 | 0.000 | [-0.003, -0.003] | 46793 | 7850 | 0.046 |  |
-| M4 | horizon_t+3 | 3 | -0.0031*** | 0.0001 | 0.000 | [-0.003, -0.003] | 39573 | 6945 | 0.045 |  |
-| M4 | startup_component_only | 1 | -0.0026*** | 0.0001 | 0.000 | [-0.003, -0.002] | 53759 | 8274 | 0.045 |  |
-| M4 | startup_within_sic2 | 1 | 0.0001 | 0.0002 | 0.603 | [-0.000, 0.001] | 34774 | 5398 | 0.009 |  |
-| M4 | patent_component_only | 1 | -0.0014*** | 0.0002 | 0.000 | [-0.002, -0.001] | 28726 | 3831 | 0.020 |  |
-| M4 | patent_quality_only | 1 | -0.0006** | 0.0003 | 0.021 | [-0.001, -0.000] | 28726 | 3831 | 0.016 |  |
-| M4 | patent_tech_focus_only | 1 | -0.0011*** | 0.0001 | 0.000 | [-0.001, -0.001] | 28726 | 3831 | 0.030 |  |
-| M4 | log_patent_count | 1 | -0.0067* | 0.0038 | 0.077 | [-0.014, 0.001] | 28726 | 3831 | 0.016 |  |
-| M4 | log_citation_count | 1 | -0.0057** | 0.0024 | 0.021 | [-0.010, -0.001] | 28726 | 3831 | 0.016 |  |
-| M4 | tech_linked_industries_only | 1 | -0.0020*** | 0.0002 | 0.000 | [-0.002, -0.002] | 34875 | 5410 | 0.020 |  |
-| M4 | both_components_only | 1 | -0.0027*** | 0.0002 | 0.000 | [-0.003, -0.002] | 28132 | 3754 | 0.040 |  |
+| M1 | weights_w25_75 | 1 | 0.0234*** | 0.0056 | 0.000 | [0.012, 0.035] | 57696 | 8508 | 0.650 |  |
+| M1 | weights_w50_50 | 1 | 0.0296*** | 0.0061 | 0.000 | [0.018, 0.042] | 57696 | 8508 | 0.650 |  |
+| M1 | weights_w75_25 | 1 | 0.0340*** | 0.0063 | 0.000 | [0.022, 0.046] | 57696 | 8508 | 0.650 |  |
+| M1 | exclude_largest_10pct | 1 | 0.0290*** | 0.0062 | 0.000 | [0.017, 0.041] | 51843 | 8046 | 0.588 |  |
+| M1 | horizon_t+2 | 2 | 0.0297*** | 0.0066 | 0.000 | [0.017, 0.043] | 50589 | 8118 | 0.624 |  |
+| M1 | horizon_t+3 | 3 | 0.0276*** | 0.0073 | 0.000 | [0.013, 0.042] | 43045 | 7220 | 0.613 |  |
+| M1 | startup_component_only | 1 | 0.0165*** | 0.0051 | 0.001 | [0.007, 0.026] | 57112 | 8432 | 0.649 |  |
+| M1 | startup_within_sic2 | 1 | 0.0367*** | 0.0117 | 0.002 | [0.014, 0.060] | 40487 | 6020 | 0.630 |  |
+| M1 | patent_component_only | 1 | 0.1576*** | 0.0088 | 0.000 | [0.140, 0.175] | 28735 | 3687 | 0.694 |  |
+| M1 | patent_quality_only | 1 | 0.1822*** | 0.0092 | 0.000 | [0.164, 0.200] | 28735 | 3687 | 0.697 |  |
+| M1 | patent_tech_focus_only | 1 | 0.0459*** | 0.0039 | 0.000 | [0.038, 0.054] | 28735 | 3687 | 0.688 |  |
+| M1 | log_patent_count | 1 | 2.4655*** | 0.1313 | 0.000 | [2.208, 2.723] | 28735 | 3687 | 0.698 |  |
+| M1 | log_citation_count | 1 | 1.6829*** | 0.0846 | 0.000 | [1.517, 1.849] | 28735 | 3687 | 0.697 |  |
+| M1 | tech_linked_industries_only | 1 | 0.0483*** | 0.0085 | 0.000 | [0.032, 0.065] | 40626 | 6039 | 0.632 |  |
+| M1 | both_components_only | 1 | 0.1034*** | 0.0095 | 0.000 | [0.085, 0.122] | 28151 | 3611 | 0.688 |  |
+| M1q | weights_w25_75 | 1 | -0.0003 | 0.0050 | 0.959 | [-0.010, 0.010] | 54057 | 8283 | 0.200 |  |
+| M1q | weights_w50_50 | 1 | 0.0041 | 0.0054 | 0.444 | [-0.006, 0.015] | 54057 | 8283 | 0.200 |  |
+| M1q | weights_w75_25 | 1 | 0.0093* | 0.0056 | 0.095 | [-0.002, 0.020] | 54057 | 8283 | 0.200 |  |
+| M1q | exclude_largest_10pct | 1 | 0.0055 | 0.0055 | 0.316 | [-0.005, 0.016] | 48371 | 7826 | 0.210 |  |
+| M1q | horizon_t+2 | 2 | 0.0015 | 0.0057 | 0.799 | [-0.010, 0.013] | 47326 | 7866 | 0.180 |  |
+| M1q | horizon_t+3 | 3 | -0.0002 | 0.0062 | 0.978 | [-0.012, 0.012] | 40237 | 6968 | 0.164 |  |
+| M1q | startup_component_only | 1 | -0.0041 | 0.0045 | 0.354 | [-0.013, 0.005] | 53493 | 8207 | 0.203 |  |
+| M1q | startup_within_sic2 | 1 | 0.0340*** | 0.0102 | 0.001 | [0.014, 0.054] | 37512 | 5870 | 0.217 |  |
+| M1q | patent_component_only | 1 | 0.1079*** | 0.0077 | 0.000 | [0.093, 0.123] | 27415 | 3659 | 0.081 |  |
+| M1q | patent_quality_only | 1 | 0.1272*** | 0.0079 | 0.000 | [0.112, 0.143] | 27415 | 3659 | 0.089 |  |
+| M1q | patent_tech_focus_only | 1 | 0.0298*** | 0.0034 | 0.000 | [0.023, 0.036] | 27415 | 3659 | 0.068 |  |
+| M1q | log_patent_count | 1 | 1.7681*** | 0.1131 | 0.000 | [1.546, 1.990] | 27415 | 3659 | 0.093 |  |
+| M1q | log_citation_count | 1 | 1.1751*** | 0.0729 | 0.000 | [1.032, 1.318] | 27415 | 3659 | 0.089 |  |
+| M1q | delta_tdi_to_delta_q | 1 | 0.0136 | 0.0096 | 0.154 | [-0.005, 0.032] | 44953 | 7483 | 0.021 |  |
+| M1q | delta_tdi_to_delta_q_firm | 1 | 0.0229** | 0.0113 | 0.042 | [0.001, 0.045] | 44953 | 7483 | 0.042 |  |
+| M1q | tech_linked_industries_only | 1 | 0.0304*** | 0.0076 | 0.000 | [0.015, 0.045] | 37646 | 5887 | 0.218 |  |
+| M1q | both_components_only | 1 | 0.0588*** | 0.0082 | 0.000 | [0.043, 0.075] | 26851 | 3583 | 0.071 |  |
+| M1mb | weights_w25_75 | 1 | 0.0085 | 0.0052 | 0.102 | [-0.002, 0.019] | 56184 | 8376 | 0.187 |  |
+| M1mb | weights_w50_50 | 1 | 0.0126** | 0.0056 | 0.025 | [0.002, 0.024] | 56184 | 8376 | 0.187 |  |
+| M1mb | weights_w75_25 | 1 | 0.0164*** | 0.0058 | 0.005 | [0.005, 0.028] | 56184 | 8376 | 0.187 |  |
+| M1mb | exclude_largest_10pct | 1 | 0.0148*** | 0.0057 | 0.009 | [0.004, 0.026] | 50390 | 7916 | 0.194 |  |
+| M1mb | horizon_t+2 | 2 | 0.0103* | 0.0060 | 0.083 | [-0.001, 0.022] | 49219 | 7963 | 0.168 |  |
+| M1mb | horizon_t+3 | 3 | 0.0091 | 0.0064 | 0.156 | [-0.003, 0.022] | 41872 | 7065 | 0.156 |  |
+| M1mb | startup_component_only | 1 | 0.0041 | 0.0046 | 0.371 | [-0.005, 0.013] | 55611 | 8300 | 0.190 |  |
+| M1mb | startup_within_sic2 | 1 | 0.0290*** | 0.0106 | 0.006 | [0.008, 0.050] | 39459 | 5942 | 0.212 |  |
+| M1mb | patent_component_only | 1 | 0.1304*** | 0.0080 | 0.000 | [0.115, 0.146] | 28218 | 3670 | 0.093 |  |
+| M1mb | patent_quality_only | 1 | 0.1484*** | 0.0084 | 0.000 | [0.132, 0.165] | 28218 | 3670 | 0.101 |  |
+| M1mb | patent_tech_focus_only | 1 | 0.0404*** | 0.0035 | 0.000 | [0.034, 0.047] | 28218 | 3670 | 0.077 |  |
+| M1mb | log_patent_count | 1 | 2.0224*** | 0.1219 | 0.000 | [1.784, 2.261] | 28218 | 3670 | 0.105 |  |
+| M1mb | log_citation_count | 1 | 1.3701*** | 0.0773 | 0.000 | [1.219, 1.522] | 28218 | 3670 | 0.101 |  |
+| M1mb | tech_linked_industries_only | 1 | 0.0389*** | 0.0079 | 0.000 | [0.023, 0.054] | 39586 | 5960 | 0.215 |  |
+| M1mb | both_components_only | 1 | 0.0783*** | 0.0085 | 0.000 | [0.062, 0.095] | 27645 | 3594 | 0.079 |  |
+| M1b | weights_w25_75 | 1 | 0.0071*** | 0.0023 | 0.002 | [0.003, 0.012] | 53194 | 7951 | 0.825 |  |
+| M1b | weights_w50_50 | 1 | 0.0090*** | 0.0025 | 0.000 | [0.004, 0.014] | 53194 | 7951 | 0.825 |  |
+| M1b | weights_w75_25 | 1 | 0.0103*** | 0.0025 | 0.000 | [0.005, 0.015] | 53194 | 7951 | 0.825 |  |
+| M1b | exclude_largest_10pct | 1 | 0.0090*** | 0.0026 | 0.001 | [0.004, 0.014] | 47498 | 7495 | 0.783 |  |
+| M1b | horizon_t+2 | 2 | 0.0114*** | 0.0037 | 0.002 | [0.004, 0.019] | 45565 | 7398 | 0.763 |  |
+| M1b | horizon_t+3 | 3 | 0.0122*** | 0.0047 | 0.010 | [0.003, 0.021] | 38485 | 6558 | 0.732 |  |
+| M1b | startup_component_only | 1 | 0.0050** | 0.0020 | 0.014 | [0.001, 0.009] | 52639 | 7878 | 0.824 |  |
+| M1b | startup_within_sic2 | 1 | 0.0118** | 0.0048 | 0.013 | [0.002, 0.021] | 37213 | 5643 | 0.809 |  |
+| M1b | patent_component_only | 1 | 0.0528*** | 0.0050 | 0.000 | [0.043, 0.063] | 27081 | 3595 | 0.825 |  |
+| M1b | patent_quality_only | 1 | 0.0642*** | 0.0052 | 0.000 | [0.054, 0.074] | 27081 | 3595 | 0.826 |  |
+| M1b | patent_tech_focus_only | 1 | 0.0154*** | 0.0021 | 0.000 | [0.011, 0.020] | 27081 | 3595 | 0.825 |  |
+| M1b | log_patent_count | 1 | 0.8712*** | 0.0702 | 0.000 | [0.734, 1.009] | 27081 | 3595 | 0.826 |  |
+| M1b | log_citation_count | 1 | 0.5926*** | 0.0482 | 0.000 | [0.498, 0.687] | 27081 | 3595 | 0.826 |  |
+| M1b | tech_linked_industries_only | 1 | 0.0144*** | 0.0036 | 0.000 | [0.007, 0.021] | 37339 | 5657 | 0.810 |  |
+| M1b | both_components_only | 1 | 0.0353*** | 0.0045 | 0.000 | [0.027, 0.044] | 26526 | 3522 | 0.824 |  |
+| M2 | unwinsorized | 1 | 0.0060*** | 0.0011 | 0.000 | [0.004, 0.008] | 55739 | 8633 | 0.010 |  |
+| M2 | weights_w25_75 | 1 | 0.0055*** | 0.0009 | 0.000 | [0.004, 0.007] | 55739 | 8633 | 0.015 |  |
+| M2 | weights_w50_50 | 1 | 0.0062*** | 0.0010 | 0.000 | [0.004, 0.008] | 55739 | 8633 | 0.015 |  |
+| M2 | weights_w75_25 | 1 | 0.0064*** | 0.0010 | 0.000 | [0.004, 0.008] | 55739 | 8633 | 0.015 |  |
+| M2 | exclude_largest_10pct | 1 | 0.0068*** | 0.0011 | 0.000 | [0.005, 0.009] | 48980 | 8040 | 0.014 |  |
+| M2 | horizon_t+2 | 2 | 0.0046*** | 0.0010 | 0.000 | [0.003, 0.007] | 48684 | 8131 | 0.017 |  |
+| M2 | horizon_t+3 | 3 | 0.0040*** | 0.0010 | 0.000 | [0.002, 0.006] | 41750 | 7251 | 0.017 |  |
+| M2 | startup_component_only | 1 | 0.0046*** | 0.0008 | 0.000 | [0.003, 0.006] | 55129 | 8554 | 0.015 |  |
+| M2 | startup_within_sic2 | 1 | 0.0023 | 0.0016 | 0.159 | [-0.001, 0.005] | 36598 | 5798 | 0.013 |  |
+| M2 | patent_component_only | 1 | 0.0082*** | 0.0017 | 0.000 | [0.005, 0.012] | 28082 | 3772 | 0.014 |  |
+| M2 | patent_quality_only | 1 | 0.0053*** | 0.0014 | 0.000 | [0.003, 0.008] | 28082 | 3772 | 0.013 |  |
+| M2 | patent_tech_focus_only | 1 | 0.0040*** | 0.0009 | 0.000 | [0.002, 0.006] | 28082 | 3772 | 0.014 |  |
+| M2 | log_patent_count | 1 | 0.0120 | 0.0147 | 0.412 | [-0.017, 0.041] | 28082 | 3772 | 0.013 |  |
+| M2 | log_citation_count | 1 | 0.0485*** | 0.0126 | 0.000 | [0.024, 0.073] | 28082 | 3772 | 0.013 |  |
+| M2 | tech_linked_industries_only | 1 | 0.0055*** | 0.0014 | 0.000 | [0.003, 0.008] | 36735 | 5819 | 0.013 |  |
+| M2 | both_components_only | 1 | 0.0081*** | 0.0015 | 0.000 | [0.005, 0.011] | 27472 | 3693 | 0.014 |  |
+| M3 | unwinsorized | 1 | -0.0777 | 0.1314 | 0.554 | [-0.335, 0.180] | 29388 | 4565 | 0.008 |  |
+| M3 | weights_w25_75 | 1 | 0.0147*** | 0.0024 | 0.000 | [0.010, 0.019] | 29388 | 4565 | 0.152 |  |
+| M3 | weights_w50_50 | 1 | 0.0182*** | 0.0030 | 0.000 | [0.012, 0.024] | 29388 | 4565 | 0.152 |  |
+| M3 | weights_w75_25 | 1 | 0.0194*** | 0.0033 | 0.000 | [0.013, 0.026] | 29388 | 4565 | 0.152 |  |
+| M3 | exclude_largest_10pct | 1 | 0.0188*** | 0.0031 | 0.000 | [0.013, 0.025] | 27212 | 4376 | 0.160 |  |
+| M3 | horizon_t+2 | 2 | 0.0176*** | 0.0032 | 0.000 | [0.011, 0.024] | 25249 | 4286 | 0.139 |  |
+| M3 | horizon_t+3 | 3 | 0.0165*** | 0.0032 | 0.000 | [0.010, 0.023] | 21291 | 3802 | 0.141 |  |
+| M3 | startup_component_only | 1 | 0.0110*** | 0.0019 | 0.000 | [0.007, 0.015] | 29126 | 4528 | 0.151 |  |
+| M3 | startup_within_sic2 | 1 | 0.0005 | 0.0038 | 0.894 | [-0.007, 0.008] | 23987 | 3728 | 0.153 |  |
+| M3 | patent_component_only | 1 | 0.0311*** | 0.0022 | 0.000 | [0.027, 0.035] | 22154 | 3005 | 0.143 |  |
+| M3 | patent_quality_only | 1 | 0.0246*** | 0.0028 | 0.000 | [0.019, 0.030] | 22154 | 3005 | 0.139 |  |
+| M3 | patent_tech_focus_only | 1 | 0.0117*** | 0.0011 | 0.000 | [0.009, 0.014] | 22154 | 3005 | 0.141 |  |
+| M3 | log_patent_count | 1 | 0.4522*** | 0.0531 | 0.000 | [0.348, 0.556] | 22154 | 3005 | 0.144 |  |
+| M3 | log_citation_count | 1 | 0.2273*** | 0.0259 | 0.000 | [0.176, 0.278] | 22154 | 3005 | 0.139 |  |
+| M3 | tech_linked_industries_only | 1 | 0.0109*** | 0.0040 | 0.006 | [0.003, 0.019] | 24065 | 3736 | 0.153 |  |
+| M3 | both_components_only | 1 | 0.0323*** | 0.0023 | 0.000 | [0.028, 0.037] | 21892 | 2968 | 0.145 |  |
+| M4 | unwinsorized | 1 | -0.0209 | 0.0187 | 0.265 | [-0.058, 0.016] | 54359 | 8357 | 0.000 |  |
+| M4 | weights_w25_75 | 1 | -0.0026*** | 0.0001 | 0.000 | [-0.003, -0.002] | 54359 | 8357 | 0.039 |  |
+| M4 | weights_w50_50 | 1 | -0.0028*** | 0.0001 | 0.000 | [-0.003, -0.003] | 54359 | 8357 | 0.038 |  |
+| M4 | weights_w75_25 | 1 | -0.0027*** | 0.0002 | 0.000 | [-0.003, -0.002] | 54359 | 8357 | 0.034 |  |
+| M4 | exclude_largest_10pct | 1 | -0.0027*** | 0.0001 | 0.000 | [-0.003, -0.002] | 48365 | 7841 | 0.038 |  |
+| M4 | horizon_t+2 | 2 | -0.0028*** | 0.0001 | 0.000 | [-0.003, -0.002] | 46793 | 7850 | 0.038 |  |
+| M4 | horizon_t+3 | 3 | -0.0028*** | 0.0002 | 0.000 | [-0.003, -0.002] | 39573 | 6945 | 0.037 |  |
+| M4 | startup_component_only | 1 | -0.0023*** | 0.0001 | 0.000 | [-0.003, -0.002] | 53765 | 8280 | 0.038 |  |
+| M4 | startup_within_sic2 | 1 | 0.0004* | 0.0002 | 0.062 | [-0.000, 0.001] | 37082 | 5783 | 0.010 |  |
+| M4 | patent_component_only | 1 | -0.0014*** | 0.0002 | 0.000 | [-0.002, -0.001] | 28732 | 3837 | 0.020 |  |
+| M4 | patent_quality_only | 1 | -0.0006** | 0.0003 | 0.020 | [-0.001, -0.000] | 28732 | 3837 | 0.016 |  |
+| M4 | patent_tech_focus_only | 1 | -0.0011*** | 0.0001 | 0.000 | [-0.001, -0.001] | 28732 | 3837 | 0.030 |  |
+| M4 | log_patent_count | 1 | -0.0068* | 0.0038 | 0.074 | [-0.014, 0.001] | 28732 | 3837 | 0.016 |  |
+| M4 | log_citation_count | 1 | -0.0057** | 0.0024 | 0.019 | [-0.010, -0.001] | 28732 | 3837 | 0.016 |  |
+| M4 | tech_linked_industries_only | 1 | -0.0020*** | 0.0002 | 0.000 | [-0.002, -0.002] | 37200 | 5799 | 0.021 |  |
+| M4 | both_components_only | 1 | -0.0025*** | 0.0002 | 0.000 | [-0.003, -0.002] | 28138 | 3760 | 0.036 |  |
 
 Note: alternative index weights (25/75, 50/50, 75/25) change the index only for firms that have both components; with the current patent coverage those rows are nearly identical by construction and are not informative about weighting.
 
 Rows marked 'few clusters' (patent-based regressors) rely on fewer than 30 firms; their p-values are not reliable and should not be interpreted.
 
-In total 138 coefficients were estimated and 108 have p < 0.05. With this many tests, some nominally significant coefficients are expected by chance alone; conclusions should rest on patterns that are consistent across specifications, not on individual p-values.
+In total 138 coefficients were estimated and 109 have p < 0.05. With this many tests, some nominally significant coefficients are expected by chance alone; conclusions should rest on patterns that are consistent across specifications, not on individual p-values.
 
 ## 7. Interpretation limits
 

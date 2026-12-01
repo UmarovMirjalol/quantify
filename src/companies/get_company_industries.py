@@ -102,6 +102,19 @@ def country_from(row) -> str:
 
 def main(retry_failed: bool = False, offline: bool = False) -> None:
     companies = pd.read_csv(config.COMPANIES_ENRICHED)
+    # Preserve high-patent SEC filers added after enrich (see add_patent_filers).
+    if config.PATENT_SUPPLEMENT_COMPANIES.exists():
+        supp = pd.read_csv(config.PATENT_SUPPLEMENT_COMPANIES)
+        have = set(companies["company_id"].astype(int))
+        extra = supp[~supp["company_id"].astype(int).isin(have)].copy()
+        if not extra.empty:
+            for col in companies.columns:
+                if col not in extra.columns:
+                    extra[col] = pd.NA
+            if "cik" in companies.columns:
+                extra["cik"] = extra["company_id"]
+            companies = pd.concat([companies, extra[companies.columns]], ignore_index=True)
+            log.info("Preserved %d patent-filer supplements in master build", len(extra))
     ciks = companies["company_id"].astype(int).tolist()
     cache = load_cache()
     if not offline:

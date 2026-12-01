@@ -6,9 +6,14 @@ Build a Zenodo-ready zip of the research snapshot (no raw 1GB Ma dump).
 Uploads: create a Zenodo deposit, attach dist/tdi_research_archive.zip,
 publish → you get a DOI. Update CITATION.cff with the DOI when you have it.
 """
+import sys
 import zipfile
 from datetime import date
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import config
 

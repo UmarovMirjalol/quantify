@@ -97,7 +97,7 @@ PATENT_COUNT_YEARS = (2000, LAST_COMPLETE_PATENT_YEAR)
 PATENTS_CIK_GVKEY_DING = RAW_PATENTS / "cik_gvkey_ding.parquet"
 # SEC CIKs with many Ma-linked patents but missing from the ticker/XBRL universe
 # (typically foreign issuers / ADRs). Added so patent coverage is not truncated.
-PATENT_SUPPLEMENT_MIN_PATENTS = 1_500   # unique grants in PATENT_COUNT_YEARS
+PATENT_SUPPLEMENT_MIN_PATENTS = 1_000   # unique grants in PATENT_COUNT_YEARS (was 1,500)
 PATENT_SUPPLEMENT_COMPANIES = DATA / "companies_patent_supplement.csv"
 STARTUP_WINDOW = 3                       # cohorts t-2..t define category activity in t
 STARTUP_VALID_YEARS = (1990, 2026)
@@ -190,15 +190,17 @@ STARTUP_TECH_PATTERNS = {
 
 # Weak evidence from the company's own legal name (weight capped below SIC core links).
 COMPANY_NAME_TECH_PATTERNS = {
-    "AI": [r"\bai\b", r"artificial intelligence", r"machine learning"],
-    "Fintech": [r"fintech", r"\bpayments?\b", r"\bblockchain\b", r"\bcrypto"],
+    "AI": [r"\bai\b", r"artificial intelligence", r"machine learning", r"\bneural\b"],
+    "Fintech": [r"fintech", r"\bpayments?\b", r"\bblockchain\b", r"\bcrypto",
+                r"\bdigital bank"],
     "Cloud": [r"\bcloud\b", r"\bdata cent(er|re)s?\b", r"\bsaas\b"],
-    "Robotics": [r"robot", r"\bdrones?\b", r"autonomous"],
-    "Cybersecurity": [r"cyber", r"\bsecurity software\b"],
-    "Biotech": [r"biotech", r"therapeutics", r"genomic", r"biosciences?", r"biopharma"],
+    "Robotics": [r"robot", r"\bdrones?\b", r"autonomous", r"\bautomation\b"],
+    "Cybersecurity": [r"cyber", r"\bsecurity software\b", r"\binfosec\b"],
+    "Biotech": [r"biotech", r"therapeutics", r"genomic", r"biosciences?", r"biopharma",
+                r"\bpharma\b", r"\blife sciences?\b"],
     "Semiconductors": [r"semiconductors?", r"\bmicrochip", r"\bsemi\b"],
     "Energy": [r"\bsolar\b", r"batter(y|ies)", r"hydrogen", r"renewable",
-               r"fuel cells?", r"clean energy"],
+               r"fuel cells?", r"clean energy", r"\bcleantech\b"],
     "Quantum": [r"quantum comput", r"\bqubits?\b"],
 }
 COMPANY_NAME_EVIDENCE_WEIGHT = 0.5
@@ -292,6 +294,29 @@ SIC_TECHNOLOGY_RULES = [
      "Computer related services NEC"),
     (8748, 8748, {"AI": 0.5, "Cloud": 0.5}, "Business consulting services NEC"),
     (6794, 6794, {"Fintech": 0.5}, "Patent owners & lessors (IP holding)"),
+    # Further adjacent expansions (SIC descriptions only; weight 0.5 unless core).
+    (7310, 7319, {"AI": 0.5, "Cloud": 0.5},
+     "Advertising (adtech / digital media platforms)"),
+    (8000, 8099, {"Biotech": 0.5, "AI": 0.5},
+     "Health services (healthtech / clinical analytics adjacent)"),
+    (5960, 5960, {"Cloud": 0.5, "AI": 0.5},
+     "Nonstore retailers (e-commerce)"),
+    (2800, 2824, {"Biotech": 0.5, "Energy": 0.5},
+     "Chemicals & plastics (materials / specialty chem)"),
+    (2870, 2879, {"Biotech": 0.5, "Energy": 0.5},
+     "Agricultural chemicals (agtech / bio inputs)"),
+    (3533, 3533, {"Energy": 0.5, "Robotics": 0.5},
+     "Oil & gas field machinery (energy equipment)"),
+    (4922, 4925, {"Energy": 0.5},
+     "Natural gas transmission & distribution"),
+    (7812, 7833, {"Cloud": 0.5, "AI": 0.5},
+     "Motion picture / video production & distribution (streaming-adjacent)"),
+    (7378, 7378, {"Cloud": 0.5, "Cybersecurity": 0.5},
+     "Computer maintenance & repair"),
+    (5040, 5040, {"Cloud": 0.5, "Semiconductors": 0.5},
+     "Professional & commercial equipment wholesale"),
+    (3822, 3822, {"Energy": 0.5, "Robotics": 0.5},
+     "Environmental controls / automatic controls"),
 ]
 
 # SIC codes that carry no usable industry information. Companies with these codes are
